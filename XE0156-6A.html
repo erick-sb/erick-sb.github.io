@@ -1,0 +1,514 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>XE0156-6A</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="" />
+	<meta name="keywords" content="" />
+	<meta name="author" content="" />
+
+  <!-- Facebook and Twitter integration -->
+	<meta property="og:title" content=""/>
+	<meta property="og:image" content=""/>
+	<meta property="og:url" content=""/>
+	<meta property="og:site_name" content=""/>
+	<meta property="og:description" content=""/>
+	<meta name="twitter:title" content="" />
+	<meta name="twitter:image" content="" />
+	<meta name="twitter:url" content="" />
+	<meta name="twitter:card" content="" />
+
+	<!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<link href="https://fonts.googleapis.com/css?family=Karla:400,700" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,400i,700" rel="stylesheet">
+	
+	<!-- Animate.css -->
+	<link rel="stylesheet" href="css/animate.css">
+	<!-- Icomoon Icon Fonts-->
+	<link rel="stylesheet" href="css/icomoon.css">
+	<!-- Bootstrap  -->
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<!-- Owl Carousel -->
+	<link rel="stylesheet" href="css/owl.carousel.min.css">
+	<link rel="stylesheet" href="css/owl.theme.default.min.css">
+	<!-- Magnific Popup -->
+	<link rel="stylesheet" href="css/magnific-popup.css">
+
+	<link rel="stylesheet" href="css/style.css?v=26">
+
+
+	<!-- Modernizr JS -->
+	<script src="js/modernizr-2.6.2.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/echarts@5.3.2/dist/echarts.min.js"></script>
+
+	</head>
+	<body>
+
+	<nav id="colorlib-main-nav" role="navigation">
+		<a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle active"><i></i></a>
+		<div class="js-fullheight colorlib-table">
+			<div class="colorlib-table-cell js-fullheight">
+				<div class="row">
+					<div class="col-md-12">
+						<ul>
+							<li><a href="index.html">Página principal</a></li>
+							<li><a href="XE0156.html">Contenidos del curso</a></li>
+							<li><a href="XE0156-1A.html">1A-El problema económico y el intercambio</a></li>
+							<li><a href="XE0156-1B.html">1B-La oferta, la demanda y el equilibrio del mercado</a></li>
+							<li><a href="XE0156-2A.html">2A-La competencia perfecta, los impuestos sobre bienes y el salario mínimo</a></li>
+							<li><a href="XE0156-2B.html">2B-El poder de mercado: monopolio, oligopolio y competencia monopolística</a></li>
+							<li><a href="XE0156-3A.html">3A-Las externalidades: costos y beneficios que no se reflejan en los precios</a></li>
+							<li><a href="XE0156-3B.html">3B-Los bienes públicos y los recursos comunes</a></li>
+							<li><a href="XE0156-4A.html">4A-La pobreza y la desigualdad</a></li>
+							<li><a href="XE0156-4B.html">4B-El Estado de bienestar</a></li>
+							<li><a href="XE0156-5A.html">5A-La Macroeconomía y la medición agregada: producción, precios y [des]empleo</a></li>
+							<li><a href="XE0156-5B.html">5B-El crecimiento económico y sus fuentes, el ciclo económico y el desarrollo humano</a></li>
+							<li><a href="XE0156-6A.html">6A-El ahorro, la inversión, el sistema financiero y el modelo de oferta y demanda agregadas</a></li>
+							<li><a href="docs/6B-El dinero y la política monetaria.pdf" target="_blank">6B-El dinero, la política monetaria y las tasas de interés</a></li>
+							<li><a href="docs/6C-La política fiscal y la deuda.pdf" target="_blank">6C-La política fiscal y la deuda</a></li>
+							<li><a href="docs/7A-Comercio internacional.pdf" target="_blank">7A-El comercio internacional y las medidas de protección</a></li>
+							<li><a href="docs/7B-Balanza de pagos y tipos de cambio.pdf" target="_blank">7B-Los flujos de capital y los tipos de cambio</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</nav>
+	
+
+	<div id="colorlib-page">
+		<header>
+			<div class="container">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="colorlib-navbar-brand">
+							<a class="colorlib-logo" href="index.html"><span>EESB</span></a>
+						</div>
+						<a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle"><i></i></a>
+					</div>
+				</div>
+			</div>
+		</header>
+		<div id="colorlib-work">
+			<div class="container">
+				<div class="row text-center">
+					<h2 class="bold">XE0156</h2>
+				</div>
+				<div class="row">
+					<div class="col-md-12 col-md-offset-0 text-center animate-box intro-heading">
+						<h2>Ahorro, inversión y sistema financiero</h2>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<div class="rotate">
+							<h2 class="heading">Sistema financiero</h2>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<div class="work-entry animate-box">
+							<div class="col-md-12">
+								<div class="desc">
+									<div class="data-warning" id="avisoDatos" style="display: none;"></div>
+
+									<h2>De la subsistencia al crecimiento</h2>
+									<p>Si una familia campesina consume toda su cosecha del año, sin guardar nada para sembrar, el año siguiente no podrá producir ni siquiera para subsistir. Para que su subsistencia sea sostenible, tiene que consumir menos de lo que produce. Si lo que guarda lo invierte en semilla, herramientas o abono, podrá producir de nuevo. Y si logra ahorrar e invertir más de lo necesario para mantenerse igual, cada año producirá más: habrá crecimiento económico.</p>
+									<p>Lo mismo ocurre con un país. Como vimos en la 5B, el crecimiento depende de la inversión, y la inversión depende del ahorro. En esta lección vemos de dónde sale ese ahorro, cómo llega a quienes quieren invertir y qué papel cumple el sistema financiero.</p>
+
+									<h2>El ahorro y la inversión</h2>
+									<p>La <strong>inversión</strong> consiste en tomar recursos que podrían usarse para consumir hoy y dedicarlos a producir más en el futuro: maquinaria, edificios, infraestructura, conocimiento. Para que eso sea posible, una parte del ingreso no debe gastarse en consumo, sino ahorrarse. El <strong>ahorro</strong> es la diferencia entre el ingreso y el consumo: es la abstención del consumo, y es lo que hace posible la inversión.</p>
+									<p>¿Por qué alguien querría dejar de consumir? La primera razón es la precaución: guardar en los años buenos para mantener el consumo en los años malos, es decir, suavizar el consumo a lo largo del tiempo. Pero ahorrar implica un sacrificio y un riesgo: el dinero puede perder valor. Por eso la precaución no basta, y la gente también ahorra para tener más en el futuro: quiere que su ahorro rinda.</p>
+
+									<h3>La inversión es igual al ahorro</h3>
+									<p>Recordemos que <strong>PIB = C + I + G + (X − M)</strong>. En una economía cerrada, sin comercio exterior, PIB = C + I + G. Si despejamos la inversión: <strong>I = PIB − C − G</strong>. Lo que queda de la producción después de restar el consumo privado y el gasto del gobierno es, precisamente, lo que no se consumió: el ahorro. Por eso <strong>I = A</strong>.</p>
+									<p>Ese ahorro puede ser privado o público. El <strong>ahorro privado</strong> es la parte del ingreso de hogares y empresas que no se consume ni se paga en impuestos. El <strong>ahorro público</strong> es la parte de los ingresos del gobierno que no se gasta. Cuando el gobierno gasta menos de lo que recibe, tiene un superávit y ahorra; cuando gasta más, tiene un déficit: desahorra y se endeuda. En ese caso, el ahorro privado no solo tiene que financiar la inversión, sino también la parte del gasto público que no cubren los impuestos.</p>
+									<p>En Costa Rica, el Gobierno Central tuvo en <span data-dato="anio_fiscal">2025</span> un déficit financiero de <strong><span data-dato="deficit_fiscal">3.4%</span> del PIB</strong> (frente a <span data-dato="deficit_fiscal_prev">3.7%</span> el año anterior), y su deuda cerró en <span data-dato="deuda_gc">60.4%</span> del PIB. Es decir, el sector público sigue usando parte del ahorro de la economía en lugar de aportarlo.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p>El país imaginario de Valle Verde no comercia con el resto del mundo. Este año, el ahorro privado fue de ₡15 000 millones. El gobierno recaudó ₡5 000 millones en impuestos, pero gastó ₡15 000 millones. ¿De cuánto fue la inversión nacional? ¿Qué pasaría con la inversión si el gobierno lograra equilibrar sus cuentas?</p>
+										</div>
+									</div>
+
+									<h3>El ahorro externo</h3>
+									<p>En una economía abierta, la inversión también puede financiarse con <strong>ahorro externo</strong>: el ahorro de personas y empresas de otros países que llega como préstamos o como inversión extranjera. Y el ahorro nacional también puede salir a financiar inversión en otros países. El <strong>flujo neto de capital</strong> es la diferencia entre lo que entra y lo que sale: es positivo cuando entra más capital del que sale. En la práctica, el ahorro externo que usa un país equivale a su déficit en la cuenta corriente de la balanza de pagos, que veremos en la 7B.</p>
+									<div style="flex: 1; margin: 10px;">
+										<canvas id="ahorroChart" style="width: 100%; height: 340px;"></canvas>
+									</div>
+									<p>En Costa Rica, el ahorro nacional ronda el <span data-dato="aho_ult">13.6%</span> del PIB y la inversión el <span data-dato="inv_ult">15.8%</span> (<span data-dato="anio_ai">2025</span>). Durante buena parte de este siglo, el país invirtió bastante más de lo que ahorraba, y la diferencia se cubrió con ahorro externo; en 2008, por ejemplo, el déficit de cuenta corriente llegó a <span data-dato="cc_2008">8.4%</span> del PIB. Una parte importante de ese ahorro externo llega como <strong>inversión extranjera directa</strong>, que en <span data-dato="anio_ai">2025</span> fue de <span data-dato="ied_ult">5.4%</span> del PIB. En los datos, la suma no calza exacta, porque cada componente se mide por separado.</p>
+
+									<h2>El mercado de fondos prestables</h2>
+									<p>El crecimiento depende de la inversión, y la inversión se financia con ahorro privado y público, interno y externo. Pero ¿cómo llega el ahorro de unos a las manos de quienes quieren invertir? A través del <strong>mercado financiero</strong>, y su precio es la <strong>tasa de interés</strong>.</p>
+									<p>La tasa de interés es lo que paga quien pide prestado por usar el dinero de otro, y lo que recibe quien presta su ahorro. Incluso quien invierte con su propio dinero enfrenta ese costo: es lo que habría ganado si lo hubiera prestado en lugar de invertirlo. Por eso todo inversionista compara la tasa de interés (su costo financiero) con la rentabilidad esperada de su proyecto.</p>
+									<p>La <strong>demanda de fondos prestables</strong> tiene pendiente negativa: a tasas de interés altas, pocos proyectos son lo bastante rentables como para pagar ese costo; a tasas más bajas, más proyectos valen la pena. La <strong>oferta de fondos prestables</strong> tiene pendiente positiva: cuanto más alta la tasa de interés, más dispuesta está la gente a sacrificar consumo presente a cambio de un ingreso mayor en el futuro.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejemplo</div>
+										<div class="exercise-content">
+											<div style="margin: 10px 0;">
+												<canvas id="fondosChart" style="width: 100%; height: 360px;"></canvas>
+											</div>
+											<p>En el equilibrio, la tasa de interés es de 8%. Se financian los proyectos que rinden más de 8% (el tramo sólido de la demanda) y prestan los ahorrantes que aceptan recibir 8% o menos (el tramo sólido de la oferta). Los proyectos menos rentables no consiguen financiamiento, y quienes solo prestarían a una tasa mayor se quedan con su dinero. Así, el mercado financia los proyectos más rentables con los fondos más baratos.</p>
+										</div>
+									</div>
+
+									<h3>Cuando el gobierno se endeuda: el efecto expulsión</h3>
+									<p>Cuando el gobierno tiene déficit, pide prestado en el mismo mercado que las empresas. Eso reduce los fondos disponibles para la inversión privada y presiona la tasa de interés al alza. Algunos proyectos privados que antes eran rentables dejan de serlo y quedan fuera: es el <strong>efecto expulsión</strong> o <em>crowding-out</em>.</p>
+									<div style="flex: 1; margin: 10px;">
+										<canvas id="crowdingChart" style="width: 100%; height: 340px;"></canvas>
+									</div>
+									<p>Por eso, para un país con déficit, importa mucho poder endeudarse también en el exterior: así no compite tanto por el ahorro interno. Costa Rica lo ha hecho con <strong>eurobonos</strong>, bonos colocados en los mercados internacionales. En 2025 la Asamblea Legislativa rechazó una nueva autorización, y Hacienda optó por colocar en el mercado local bonos denominados en euros (€1 000 millones en noviembre de 2025) para atender los vencimientos de deuda en moneda extranjera.</p>
+									<p>Pero el endeudamiento público no tiene solo efectos negativos. Si financia inversión pública en carreteras, puertos, agua, electricidad, educación, salud o investigación, puede ser complementario e incluso indispensable para la inversión privada: muchas inversiones privadas no funcionarían sin esa infraestructura.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p>Si las empresas se vuelven más optimistas sobre la rentabilidad de sus inversiones futuras, ¿qué pasa con la demanda de fondos prestables? Al tipo de interés inicial, ¿se genera un exceso de oferta o de demanda de fondos? ¿Qué pasa con la tasa de interés? Dibuje el cambio.</p>
+										</div>
+									</div>
+
+									<h2>El sistema financiero</h2>
+									<p>El <strong>sistema financiero</strong> es el conjunto de reglas e instituciones que estimulan el ahorro y lo canalizan hacia la inversión. Lo hace creando <strong>activos financieros</strong>: títulos que dan a su comprador el derecho a recibir un ingreso futuro de quien se lo vendió. Quien compra el título le está prestando a quien lo vende. También se puede ahorrar en <strong>activos físicos</strong>, como una casa, un terreno o maquinaria. En general, un activo es algo que nos pertenece y de lo que podemos disponer; un pasivo es una deuda que tenemos que pagar.</p>
+									<p>El sistema financiero existe para resolver tres problemas:</p>
+									<p>1. <strong>Los costos de transacción:</strong> buscar a alguien que quiera prestar justo el monto y el plazo que uno necesita, negociar y firmar un contrato cuesta tiempo y dinero. Los intermediarios sustituyen miles de negociaciones individuales. Un ejemplo cotidiano es SINPE Móvil: en <span data-dato="sinpe_anio">2025</span> se hicieron más de <span data-dato="sinpe_trans">745</span> millones de transferencias por más de ₡<span data-dato="sinpe_monto">12.6</span> billones, prácticamente sin costo para quien las hace.</p>
+									<p>2. <strong>El riesgo:</strong> las personas tienen aversión al riesgo, y suelen valorar más perder lo que tienen que ganar lo mismo. Si un inversionista pone todo su dinero en una sola apuesta, puede perderlo todo, y quizá prefiera no invertir. El sistema financiero permite <strong>diversificar</strong>: repartir el dinero en varias inversiones con riesgos independientes. El costo es que también se comparte la ganancia.</p>
+									<p>3. <strong>La preferencia por la liquidez:</strong> un activo es líquido si se puede convertir rápido en efectivo y sin perder valor. La gente quiere liquidez para sus transacciones, por precaución y para aprovechar oportunidades. Pero muchos proyectos necesitan préstamos a largo plazo. El sistema financiero hace el calce: crea activos que se pueden vender con facilidad mientras financia proyectos largos.</p>
+
+									<h3>Bonos y acciones</h3>
+									<p>Un <strong>bono</strong> es un préstamo: quien lo compra le presta dinero a quien lo emite, que se compromete a pagarle un interés periódico y a devolverle el principal en una fecha fija. Los bonos del gobierno y de empresas sólidas son seguros y líquidos, y por eso mismo no pagan intereses muy altos. Una <strong>acción</strong>, en cambio, es una parte de la propiedad de una empresa: quien la compra se vuelve dueño de un porcentaje y comparte sus ganancias, que puede recibir como <strong>dividendos</strong>, y sus pérdidas. Si la empresa vale más con el tiempo, la acción sube de precio y su dueño obtiene una <strong>ganancia de capital</strong>; si vale menos, pierde. Las acciones suelen rendir más, pero son más riesgosas.</p>
+									<p>Bonos, acciones y depósitos son sustitutos: si los bonos se vuelven más atractivos, la gente vende acciones para comprar bonos, y al revés. En esa decisión pesan el rendimiento, el precio al que se puede comprar y vender y, por supuesto, el riesgo.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p>¿Cuáles de estas afirmaciones son correctas? (1) Si un bono tiene un valor nominal de ₡100 000 y paga ₡10 000 de intereses al año, su tasa de interés anual es 10%. (2) Los gobiernos emiten acciones para financiarse. (3) Las acciones son un instrumento que usan las empresas para financiarse. (4) Para financiarse, los bonos siempre son mejores que las acciones. (5) El valor de una acción se le devuelve a su dueño cuando la acción vence. (6) Quien posee un bono emitido por una empresa es acreedor de esa empresa.</p>
+										</div>
+									</div>
+
+									<h3>Los intermediarios financieros</h3>
+									<p>Un intermediario financiero recibe fondos y los transforma en activos financieros. Los <strong>bancos</strong> atienden dos necesidades complementarias: la de quienes quieren guardar sus ahorros de forma segura y con más liquidez que un bono o una acción, y la de quienes necesitan préstamos pero no pueden emitir bonos ni acciones. Al depositar, el cliente le presta al banco; al prestar, el banco convierte ese dinero en préstamos a plazos más largos. Esto funciona porque no todos los ahorrantes retiran su dinero al mismo tiempo, y existen seguros de depósitos por si eso pasa.</p>
+									<p>Los <strong>fondos de inversión</strong> juntan el dinero de muchos clientes y lo invierten en carteras diversificadas, algo que un pequeño ahorrante no podría armar por su cuenta. Los <strong>fondos de pensiones</strong> administran los ahorros de sus afiliados para la jubilación, buscando un balance entre rentabilidad y seguridad. Las <strong>aseguradoras</strong> permiten compartir el riesgo de eventos como accidentes o la muerte. Y las <strong>cooperativas de ahorro y crédito</strong>, muy importantes en Costa Rica, cumplen un papel similar al de los bancos con sus asociados, con un tratamiento preferencial para estimular el ahorro de pequeños agentes.</p>
+
+									<h3>El sistema financiero costarricense</h3>
+									<p>El Consejo Nacional de Supervisión del Sistema Financiero (CONASSIF) coordina la regulación y la supervisión, que ejercen cuatro superintendencias:</p>
+									<div class="mapa-sf" id="mapaSF">
+										<div class="mapa-raiz">CONASSIF</div>
+										<div class="mapa-ramas"></div>
+									</div>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p>Ana tiene una empresa de bebidas naturales y quiere comprar dos máquinas caras que podrían mejorar la calidad y aumentar sus ventas. Quiere reducir el riesgo de perder su patrimonio si las cosas salen mal. ¿Cuál de estas opciones es la menos riesgosa para su patrimonio personal, y por qué? (a) Usar sus ahorros del banco; (b) pedir un préstamo con su casa como garantía; (c) vender acciones de su empresa en la Bolsa Nacional de Valores; (d) vender bonos de su empresa en la Bolsa Nacional de Valores.</p>
+										</div>
+									</div>
+
+									<h3>Temas de actualidad</h3>
+									<p><strong>Las tasas máximas de interés.</strong> Desde 2020, la ley fija un tope a las tasas de interés que se pueden cobrar, conocido como "tasa de usura". El Banco Central lo calcula cada seis meses a partir de las tasas activas promedio. Para el <span data-dato="usura_periodo">segundo semestre de 2026</span>, el tope es de <span data-dato="usura_colones">36.48%</span> anual en colones y <span data-dato="usura_dolares">30.11%</span> en dólares, y aplica también a las tarjetas de crédito; para microcréditos es de <span data-dato="usura_micro_colones">51.51%</span> en colones. Sus defensores dicen que protege a los deudores de abusos; sus críticos, que deja sin crédito formal a quienes tienen más riesgo, que terminan acudiendo a prestamistas informales.</p>
+									<p><strong>El retiro del ROP.</strong> El Régimen Obligatorio de Pensiones Complementarias es un ahorro individual para la jubilación, que administran las operadoras de pensiones. En 2026 se discuten en la Asamblea Legislativa proyectos para permitir retirarlo de forma total o acelerada. Quienes los impulsan argumentan que es dinero de los trabajadores y que muchos lo necesitan ahora; el Banco Central, la Superintendencia de Pensiones, la CCSS y las operadoras advierten que reduciría las pensiones futuras y que liquidar tantos recursos de golpe podría afectar los precios de los títulos y el tipo de cambio. Es un buen ejemplo del dilema entre liquidez y ahorro de largo plazo.</p>
+									<p><strong>Las criptomonedas.</strong> Se pueden comprar y vender como un activo más, pero no son dinero de curso legal en Costa Rica, no las respalda ningún banco central, no están cubiertas por seguros de depósitos y su precio puede subir o caer con mucha fuerza. Desde la lógica de esta lección, son un activo muy riesgoso y nada diversificado.</p>
+
+									<h2>La demanda y la oferta agregadas</h2>
+									<p>Hasta aquí vimos cómo se financia la inversión. Ahora juntamos todas las piezas para ver cómo se determinan la producción total y el nivel de precios en el corto plazo.</p>
+									<p>La <strong>demanda agregada</strong> es la demanda por el PIB: C + I + G + (X − M). Su curva muestra cuánto demandan en total los hogares, las empresas, el gobierno y el resto del mundo a cada nivel general de precios. Aquí la elección no es entre un bien u otro, sino entre consumir o ahorrar. La demanda agregada se desplaza por cambios en las expectativas, en la riqueza, en la <strong>política monetaria</strong> (el Banco Central cambia la cantidad de dinero y las tasas de interés) y en la <strong>política fiscal</strong> (cambios en impuestos, gasto y transferencias del gobierno; en Costa Rica, los impuestos los aprueba la Asamblea Legislativa).</p>
+									<p>La <strong>oferta agregada</strong> muestra cuánto producen en total las empresas a cada nivel de precios. En el corto plazo tiene pendiente positiva, porque no todos los recursos están plenamente ocupados: si los precios suben, se puede producir más. Se desplaza por cambios en el precio de las materias primas, en los salarios nominales y en la productividad. En el largo plazo, en cambio, la oferta agregada es vertical: la economía está en su <strong>producción potencial</strong>, el máximo que puede producir con todos sus recursos empleados y la tecnología disponible.</p>
+
+									<div class="oada">
+										<p class="oada-tit">Pruebe usted: ¿qué pasa si…?</p>
+										<div class="oada-botones" id="oadaBotones">
+											<button type="button" data-caso="mon_exp">Política monetaria expansiva</button>
+											<button type="button" data-caso="mon_con">Política monetaria contractiva</button>
+											<button type="button" data-caso="fis_exp">Más gasto o menos impuestos</button>
+											<button type="button" data-caso="fis_con">Menos gasto o más impuestos</button>
+											<button type="button" data-caso="mp_baja">Bajan las materias primas</button>
+											<button type="button" data-caso="mp_sube">Suben las materias primas</button>
+											<button type="button" data-caso="sal_sube">Suben los salarios nominales</button>
+											<button type="button" data-caso="prod_sube">Aumenta la productividad</button>
+										</div>
+										<div style="margin: 10px 0;">
+											<canvas id="oadaChart" style="width: 100%; height: 360px;"></canvas>
+										</div>
+										<p class="oada-texto" id="oadaTexto">Elija una situación para ver cómo se desplaza la curva.</p>
+									</div>
+
+									<h3>Las brechas</h3>
+									<p>El equilibrio de corto plazo, donde se cruzan la demanda y la oferta agregadas, no tiene por qué coincidir con la producción potencial. Si la demanda agregada es insuficiente, la economía produce menos de su potencial y hay desempleo: es una <strong>brecha recesiva</strong>. Si la demanda es excesiva, la economía produce por encima de su potencial y los precios suben: es una <strong>brecha inflacionaria</strong>. Lo ideal es que el equilibrio de corto plazo coincida con la producción potencial, sin desempleo ni inflación.</p>
+									<div class="oada">
+										<div class="oada-botones" id="brechaBotones">
+											<button type="button" data-caso="eq" class="activo">Equilibrio en el potencial</button>
+											<button type="button" data-caso="rec">Brecha recesiva</button>
+											<button type="button" data-caso="inf">Brecha inflacionaria</button>
+										</div>
+										<div style="margin: 10px 0;">
+											<canvas id="brechaChart" style="width: 100%; height: 340px;"></canvas>
+										</div>
+									</div>
+
+									<div class="principles-section">
+										<div class="principles-tag">Principio No. 15: El principio macroeconómico</div>
+										<div class="principles-content">
+											<p>El equilibrio de corto plazo puede no coincidir con el nivel potencial de producción, y se genera una disyuntiva entre inflación y desempleo. Por eso, en el corto plazo, hay un papel para la política macroeconómica: lograr que el equilibrio coincida con el nivel potencial, de manera que se maximice el crecimiento, se minimice el desempleo y se evite la presión inflacionaria.</p>
+										</div>
+									</div>
+									<p> </p>
+
+						<div class="profundizar">
+							<p class="profundizar-tit">Para profundizar</p>
+							<ul>
+								<li><a href="https://www.youtube.com/watch?v=HLIJkmy3vy8" target="_blank">Entender el sistema financiero</a> <span>· TED, Hernán Casciari</span></li>
+							</ul>
+						</div>
+
+						<div class="references-section" style="margin-top: 50px; border-top: 1px solid #eee; padding-top: 20px;">
+							<div class="row">
+								<div class="col-md-8">
+									<h3>Bibliografía</h3>
+									<ul class="references-list" style="list-style-type: none; padding-left: 0;">
+										<li style="margin-bottom: 10px;">
+											<span style="font-weight: bold;">Sala-i-Martin, X.</span>
+											<span>Economía en colores. Capítulo 6, Rosa: el mono adiestrado.</span>
+										</li>
+									</ul>
+									<p style="font-size: 13px;">Datos: ahorro, inversión y flujos de capital: Banco Mundial, Indicadores del Desarrollo Mundial (consulta de <span data-dato="fecha_bm">noviembre de 2026</span>). Déficit y deuda: Ministerio de Hacienda. Tasas máximas y SINPE Móvil: Banco Central de Costa Rica. Los datos de esta página se actualizan desde el archivo <a href="datos/6A-datos.xlsx">6A-datos.xlsx</a>.</p>
+								</div>
+							</div>
+							<div class="nav-temas">
+								<a href="XE0156-5B.html" class="btn btn-outline-secondary btn-lg">← Tema anterior</a>
+								<a href="docs/6A-Ahorro e inversión.pdf" target="_blank" class="btn btn-primary btn-pdf"><i class="icon-file-pdf"></i> Ver presentación (PDF)</a>
+								<a href="docs/6B-El dinero y la política monetaria.pdf" class="btn btn-outline-secondary btn-lg" target="_blank">Siguiente tema →</a>
+							</div>
+						</div>
+
+						<script>
+						(function () {
+							var NAVY = '#1f345c', TURQ = '#004350', TURQ2 = 'rgba(64, 160, 170, 0.6)', GRIS = 'rgba(120, 130, 140, 0.6)', ROJO = 'rgba(139, 0, 0, 0.7)';
+							var leyendaLinea = { usePointStyle: true, pointStyle: 'line', pointStyleWidth: 26, font: { size: 12 } };
+							function titulo(t) { return { display: true, text: t, font: { size: 16, weight: 'bold' } }; }
+							function lin(f, a, b, paso) { var d = []; for (var x = a; x <= b + 1e-9; x += (paso || 1)) d.push({ x: x, y: f(x) }); return d; }
+
+							// ---------- Gráficos teóricos (no dependen del Excel) ----------
+							function fondos() {
+								var D = function (q) { return 16 - 0.1 * q; }, S = function (q) { return 0.1 * q; };
+								var etq = { id: 'etqF', afterDatasetsDraw: function (c) {
+									var x = c.scales.x, y = c.scales.y, ctx = c.ctx; ctx.save();
+									ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.moveTo(x.getPixelForValue(0), y.getPixelForValue(8)); ctx.lineTo(x.getPixelForValue(80), y.getPixelForValue(8)); ctx.lineTo(x.getPixelForValue(80), y.getPixelForValue(0)); ctx.stroke(); ctx.setLineDash([]);
+									ctx.font = '12px Arial'; ctx.textAlign = 'left';
+									function dos(t1, t2, px, py, col, al) { ctx.fillStyle = col; ctx.textAlign = al; ctx.fillText(t1, x.getPixelForValue(px), y.getPixelForValue(py)); ctx.fillText(t2, x.getPixelForValue(px), y.getPixelForValue(py) + 15); }
+									dos('Proyectos que rinden', 'más de 8%: se financian', 3, 11.6, TURQ, 'left');
+									dos('Ahorrantes que aceptan', '8% o menos: prestan', 32, 1.6, NAVY, 'left');
+									dos('Proyectos menos rentables:', 'no se financian', 158, 7.4, '#777', 'right');
+									dos('Quieren más de 8%:', 'no prestan', 158, 17.6, '#777', 'right');
+									ctx.restore();
+								} };
+								new Chart(document.getElementById('fondosChart').getContext('2d'), {
+									type: 'line',
+									data: { datasets: [
+										{ label: 'Demanda de fondos', data: lin(D, 0, 80, 5), borderColor: TURQ, borderWidth: 3, pointRadius: 0 },
+										{ label: '_d2', data: lin(D, 80, 160, 5), borderColor: 'rgba(0,67,80,0.3)', borderWidth: 2, borderDash: [5, 4], pointRadius: 0 },
+										{ label: 'Oferta de fondos', data: lin(S, 0, 80, 5), borderColor: NAVY, borderWidth: 3, pointRadius: 0 },
+										{ label: '_s2', data: lin(S, 80, 160, 5), borderColor: 'rgba(31,52,92,0.3)', borderWidth: 2, borderDash: [5, 4], pointRadius: 0 },
+										{ label: '_eq', data: [{ x: 80, y: 8 }], borderColor: '#23394a', backgroundColor: '#23394a', pointRadius: 5, showLine: false }
+									] },
+									options: { maintainAspectRatio: false, animation: false, plugins: { title: titulo('Mercado de fondos prestables'), legend: { position: 'bottom', labels: Object.assign({}, leyendaLinea, { filter: function (i) { return i.text.charAt(0) !== '_'; } }) }, tooltip: { enabled: false } },
+										scales: { x: { type: 'linear', min: 0, max: 160, title: { display: true, text: 'Cantidad de fondos prestables' }, ticks: { display: false } }, y: { min: 0, max: 18, title: { display: true, text: 'Tasa de interés' }, ticks: { callback: function (v) { return v + '%'; } } } } },
+									plugins: [etq]
+								});
+							}
+							function crowding() {
+								var D = function (q) { return 16 - 0.1 * q; }, S = function (q) { return 0.1 * q; }, S2 = function (q) { return 0.1 * q + 3; };
+								var etq = { id: 'etqC', afterDatasetsDraw: function (c) {
+									var x = c.scales.x, y = c.scales.y, ctx = c.ctx; ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+									[[80, 8], [65, 9.5]].forEach(function (p) { ctx.beginPath(); ctx.moveTo(x.getPixelForValue(0), y.getPixelForValue(p[1])); ctx.lineTo(x.getPixelForValue(p[0]), y.getPixelForValue(p[1])); ctx.lineTo(x.getPixelForValue(p[0]), y.getPixelForValue(0)); ctx.stroke(); });
+									ctx.setLineDash([]); ctx.font = '12px Arial'; ctx.fillStyle = '#23394a'; ctx.textAlign = 'left';
+									ctx.fillText('La tasa sube de 8% a 9,5%', x.getPixelForValue(88), y.getPixelForValue(10.6));
+									ctx.fillText('y la inversión privada baja', x.getPixelForValue(88), y.getPixelForValue(10.6) + 15);
+									ctx.restore();
+								} };
+								new Chart(document.getElementById('crowdingChart').getContext('2d'), {
+									type: 'line',
+									data: { datasets: [
+										{ label: 'Demanda de fondos (inversión privada)', data: lin(D, 0, 160, 5), borderColor: TURQ, borderWidth: 2.5, pointRadius: 0 },
+										{ label: 'Oferta inicial', data: lin(S, 0, 160, 5), borderColor: 'rgba(31,52,92,0.4)', borderWidth: 2, borderDash: [6, 4], pointRadius: 0 },
+										{ label: 'Oferta disponible cuando el gobierno pide prestado', data: lin(S2, 0, 130, 5), borderColor: NAVY, borderWidth: 2.5, pointRadius: 0 },
+										{ label: '_eq', data: [{ x: 80, y: 8 }, { x: 65, y: 9.5 }], borderColor: '#23394a', backgroundColor: ['#999', '#23394a'], pointRadius: 5, showLine: false }
+									] },
+									options: { maintainAspectRatio: false, animation: false, plugins: { title: titulo('El efecto expulsión (crowding-out)'), legend: { position: 'bottom', labels: Object.assign({}, leyendaLinea, { filter: function (i) { return i.text.charAt(0) !== '_'; } }) }, tooltip: { enabled: false } },
+										scales: { x: { type: 'linear', min: 0, max: 160, title: { display: true, text: 'Cantidad de fondos prestables' }, ticks: { display: false } }, y: { min: 0, max: 16, title: { display: true, text: 'Tasa de interés' }, ticks: { callback: function (v) { return v + '%'; } } } } },
+									plugins: [etq]
+								});
+							}
+
+							// DA: P = ad - 0.5Y ; OA: P = as + 0.5Y ; equilibrio Y = ad - as, P = (ad + as)/2
+							function grafOADA(id, tituloTxt, conOALP) {
+								var chart = new Chart(document.getElementById(id).getContext('2d'), {
+									type: 'line', data: { datasets: [] },
+									options: { maintainAspectRatio: false, animation: { duration: 500 },
+										plugins: { title: titulo(tituloTxt), legend: { position: 'bottom', labels: Object.assign({}, leyendaLinea, { filter: function (i) { return i.text.charAt(0) !== '_'; } }) }, tooltip: { enabled: false } },
+										scales: { x: { type: 'linear', min: 40, max: 160, title: { display: true, text: 'PIB real (Y)' }, ticks: { display: false } }, y: { min: 40, max: 160, title: { display: true, text: 'Nivel de precios (P)' }, ticks: { display: false } } } },
+									plugins: [{ id: 'eqLbl' + id, afterDatasetsDraw: function (c) {
+										var x = c.scales.x, y = c.scales.y, ctx = c.ctx, ptos = c.$puntos || []; ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+										ptos.forEach(function (p) { ctx.beginPath(); ctx.moveTo(x.getPixelForValue(40), y.getPixelForValue(p.P)); ctx.lineTo(x.getPixelForValue(p.Y), y.getPixelForValue(p.P)); ctx.lineTo(x.getPixelForValue(p.Y), y.getPixelForValue(40)); ctx.stroke(); });
+										ctx.setLineDash([]); ctx.font = '12px Arial'; ctx.fillStyle = '#23394a';
+										ptos.forEach(function (p) { ctx.textAlign = 'left'; ctx.fillText(p.n, x.getPixelForValue(p.Y) + 8, y.getPixelForValue(p.P) - 8); });
+										if (conOALP) { ctx.textAlign = 'center'; ctx.fillStyle = '#6E5C88'; ctx.fillText('Producción potencial', x.getPixelForValue(100), y.getPixelForValue(156)); }
+										ctx.restore();
+									} }]
+								});
+								return chart;
+							}
+							function curvas(ad, as, estilo) {
+								var c = estilo === 'viejo' ? { da: 'rgba(0,67,80,0.3)', oa: 'rgba(31,52,92,0.3)', w: 2, dash: [6, 4] } : { da: TURQ, oa: NAVY, w: 2.5, dash: [] };
+								var pre = estilo === 'viejo' ? '_' : '';
+								return [
+									{ label: pre + 'Demanda agregada', data: lin(function (y) { return ad - 0.5 * y; }, 40, 160, 5).filter(function (p) { return p.y >= 40 && p.y <= 160; }), borderColor: c.da, borderWidth: c.w, borderDash: c.dash, pointRadius: 0 },
+									{ label: pre + 'Oferta agregada de corto plazo', data: lin(function (y) { return as + 0.5 * y; }, 40, 160, 5).filter(function (p) { return p.y >= 40 && p.y <= 160; }), borderColor: c.oa, borderWidth: c.w, borderDash: c.dash, pointRadius: 0 }
+								];
+							}
+							var CASOS = {
+								mon_exp: [20, 0, 'El Banco Central aumenta la cantidad de dinero: bajan las tasas de interés, aumentan la inversión y el consumo, y la demanda agregada se desplaza a la derecha. Suben la producción y los precios.'],
+								mon_con: [-20, 0, 'El Banco Central reduce la cantidad de dinero: suben las tasas de interés, se frena la inversión y la demanda agregada se contrae. Bajan la producción y los precios.'],
+								fis_exp: [20, 0, 'El gobierno gasta más o cobra menos impuestos: la demanda agregada aumenta. Suben la producción y los precios.'],
+								fis_con: [-20, 0, 'El gobierno gasta menos o cobra más impuestos: la demanda agregada se contrae. Bajan la producción y los precios.'],
+								mp_baja: [0, -20, 'Bajan los precios de las materias primas: producir es más barato y la oferta agregada aumenta. Sube la producción y bajan los precios.'],
+								mp_sube: [0, 20, 'Suben los precios de las materias primas (por ejemplo, el petróleo): producir es más caro y la oferta agregada se contrae. Baja la producción y suben los precios: estanflación.'],
+								sal_sube: [0, 20, 'Suben los salarios nominales: aumentan los costos de las empresas y la oferta agregada se contrae. Baja la producción y suben los precios.'],
+								prod_sube: [0, -20, 'Aumenta la productividad de los trabajadores: con los mismos recursos se produce más y la oferta agregada aumenta. Sube la producción y bajan los precios.']
+							};
+							function oada() {
+								var ch = grafOADA('oadaChart', 'Demanda y oferta agregadas', false);
+								function pintar(caso) {
+									var ad0 = 150, as0 = 50, ds = caso ? CASOS[caso] : [0, 0], ad1 = ad0 + ds[0], as1 = as0 + ds[1];
+									var e0 = { Y: ad0 - as0, P: (ad0 + as0) / 2, n: 'E₀' }, e1 = { Y: ad1 - as1, P: (ad1 + as1) / 2, n: 'E₁' };
+									var sets = caso ? curvas(ad0, as0, 'viejo').concat(curvas(ad1, as1)) : curvas(ad0, as0);
+									var pts = caso ? [e0, e1] : [e0];
+									sets.push({ label: '_eq', data: pts.map(function (p) { return { x: p.Y, y: p.P }; }), backgroundColor: pts.map(function (p, i) { return i === 0 && caso ? '#999' : '#23394a'; }), borderColor: 'transparent', pointRadius: 5, showLine: false });
+									ch.data.datasets = sets; ch.$puntos = pts; ch.update();
+									document.getElementById('oadaTexto').textContent = caso ? CASOS[caso][2] : 'Elija una situación para ver cómo se desplaza la curva.';
+								}
+								document.querySelectorAll('#oadaBotones button').forEach(function (b) {
+									b.addEventListener('click', function () {
+										document.querySelectorAll('#oadaBotones button').forEach(function (x) { x.classList.remove('activo'); });
+										b.classList.add('activo'); pintar(b.getAttribute('data-caso'));
+									});
+								});
+								pintar(null);
+							}
+							function brechas() {
+								var ch = grafOADA('brechaChart', 'Equilibrio de corto plazo y producción potencial', true);
+								var B = { eq: 150, rec: 130, inf: 170 };
+								function pintar(caso) {
+									var ad = B[caso], as = 50, e = { Y: ad - as, P: (ad + as) / 2, n: caso === 'eq' ? 'Equilibrio' : (caso === 'rec' ? 'Desempleo' : 'Presión inflacionaria') };
+									var sets = curvas(ad, as);
+									sets.push({ label: 'Oferta agregada de largo plazo', data: [{ x: 100, y: 40 }, { x: 100, y: 152 }], borderColor: '#6E5C88', borderWidth: 2.5, pointRadius: 0 });
+									sets.push({ label: '_eq', data: [{ x: e.Y, y: e.P }], backgroundColor: '#23394a', borderColor: 'transparent', pointRadius: 5, showLine: false });
+									ch.data.datasets = sets; ch.$puntos = [e]; ch.update();
+								}
+								document.querySelectorAll('#brechaBotones button').forEach(function (b) {
+									b.addEventListener('click', function () {
+										document.querySelectorAll('#brechaBotones button').forEach(function (x) { x.classList.remove('activo'); });
+										b.classList.add('activo'); pintar(b.getAttribute('data-caso'));
+									});
+								});
+								pintar('eq');
+							}
+							fondos(); crowding(); oada(); brechas();
+
+							// ---------- Datos del Excel ----------
+							var RESPALDO = {
+								general: { fecha_bm: 'noviembre de 2026', anio_fiscal: 2025, deficit_fiscal: 3.4, deficit_fiscal_prev: 3.7, deuda_gc: 60.4, deuda_gc_prev: 59.8, usura_periodo: 'segundo semestre de 2026', usura_colones: 36.48, usura_dolares: 30.11, usura_micro_colones: 51.51, sinpe_anio: 2025, sinpe_trans: 745, sinpe_monto: 12.6 },
+								ai: [[2000,20.7,15.8,-4.6,4.8],[2001,20.1,16.6,-3.2,3.9],[2002,19.9,14.4,-5.2,4.4],[2003,19.0,13.4,-5.2,4.5],[2004,18.9,14.9,-3.6,5.8],[2005,19.0,14.2,-4.2,7.6],[2006,21.1,16.4,-4.1,7.9],[2007,23.3,17.1,-5.6,8.3],[2008,24.6,15.2,-8.4,7.9],[2009,18.5,15.8,-1.8,5.3],[2010,19.8,15.8,-3.2,5.1],[2011,20.0,13.8,-5.3,6.4],[2012,19.9,13.8,-5.1,5.7],[2013,19.6,13.8,-4.8,6.3],[2014,19.2,13.5,-4.7,6.2],[2015,18.9,14.6,-3.4,5.2],[2016,18.9,15.9,-2.1,4.5],[2017,18.1,14.2,-3.6,4.8],[2018,18.2,14.2,-3.0,4.8],[2019,15.7,13.5,-1.2,4.2],[2020,15.5,14.3,-1.0,3.3],[2021,17.8,13.8,-3.3,5.5],[2022,18.4,14.1,-2.6,7.3],[2023,15.8,13.2,-1.4,6.1],[2024,16.2,13.8,-0.9,5.6],[2025,15.8,13.6,-0.5,5.4]],
+								entidades: [['Bancos públicos','SUGEF','Banco Nacional, Banco de Costa Rica'],['Bancos creados por leyes especiales','SUGEF','Banco Popular, Banco Hipotecario de la Vivienda'],['Bancos privados','SUGEF','BAC Credomatic, Davivienda, Davibank (antes Scotiabank), Promerica, Lafise, Improsa, Cathay'],['Cooperativas de ahorro y crédito','SUGEF','Coopenae, Coopeservidores, Coopealianza, Coocique, Coopeande'],['Mutuales de vivienda','SUGEF','Grupo Mutual, Mucap'],['Bolsa y puestos de bolsa','SUGEVAL','Bolsa Nacional de Valores y sus puestos de bolsa'],['Fondos de inversión','SUGEVAL','Sociedades administradoras de fondos de los bancos y grupos financieros'],['Aseguradoras','SUGESE','Instituto Nacional de Seguros (INS), ASSA, Mapfre'],['Operadoras de pensiones','SUPEN','Popular Pensiones, BN Vital, BCR Pensiones, BAC Pensiones, Vida Plena']]
+							};
+							function num(v) { if (v === null || v === undefined || v === '') return null; var n = (typeof v === 'number') ? v : parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+							function pct(v, d) { var n = num(v); return n === null ? '–' : n.toFixed(d === undefined ? 1 : d) + '%'; }
+							function filas(wb, nombre) {
+								var ws = wb.Sheets[nombre]; if (!ws) return [];
+								var todas = XLSX.utils.sheet_to_json(ws, { header: 1, blankrows: true }), out = [];
+								for (var i = 1; i < todas.length; i++) { var f = todas[i]; if (!f || f[0] === undefined || f[0] === null || String(f[0]).trim() === '') break; out.push(f); }
+								return out;
+							}
+							function desdeExcel(wb) {
+								var g = {}; filas(wb, 'General').forEach(function (f) { g[String(f[0]).trim()] = (f[1] === undefined ? '' : f[1]); });
+								return { general: g,
+									ai: filas(wb, 'AhorroInversion').map(function (f) { return [num(f[0]), num(f[1]), num(f[2]), num(f[3]), num(f[4])]; }),
+									entidades: filas(wb, 'Entidades').map(function (f) { return [String(f[0]).trim(), String(f[1] || '').trim().toUpperCase(), String(f[2] || '').trim()]; }) };
+							}
+							function aplicar(D) {
+								var g = D.general, ai = D.ai.slice().sort(function (a, b) { return a[0] - b[0]; }), u = ai[ai.length - 1];
+								var f08 = ai.filter(function (f) { return f[0] === 2008; })[0];
+								var v = { fecha_bm: g.fecha_bm, anio_fiscal: g.anio_fiscal, deficit_fiscal: pct(g.deficit_fiscal), deficit_fiscal_prev: pct(g.deficit_fiscal_prev), deuda_gc: pct(g.deuda_gc),
+									usura_periodo: g.usura_periodo, usura_colones: pct(g.usura_colones, 2), usura_dolares: pct(g.usura_dolares, 2), usura_micro_colones: pct(g.usura_micro_colones, 2),
+									sinpe_anio: g.sinpe_anio, sinpe_trans: g.sinpe_trans, sinpe_monto: num(g.sinpe_monto) !== null ? String(num(g.sinpe_monto)) : '',
+									anio_ai: u[0], inv_ult: pct(u[1]), aho_ult: pct(u[2]), ied_ult: pct(u[4]), cc_2008: f08 ? pct(-f08[3]) : '–' };
+								document.querySelectorAll('[data-dato]').forEach(function (el) { var k = el.getAttribute('data-dato'); if (v[k] !== undefined && v[k] !== null && v[k] !== '') el.textContent = v[k]; });
+								// Gráfico ahorro-inversión
+								new Chart(document.getElementById('ahorroChart').getContext('2d'), {
+									type: 'bar',
+									data: { labels: ai.map(function (f) { return f[0]; }), datasets: [
+										{ type: 'line', label: 'Inversión', data: ai.map(function (f) { return f[1]; }), borderColor: '#8B0000', backgroundColor: '#8B0000', pointRadius: 2.5, borderWidth: 2.5, tension: 0 },
+										{ label: 'Ahorro nacional', data: ai.map(function (f) { return f[2]; }), backgroundColor: 'rgba(31, 52, 92, 0.65)', stack: 'a', borderWidth: 0 },
+										{ label: 'Ahorro externo (déficit de cuenta corriente)', data: ai.map(function (f) { return Math.max(0, -f[3]); }), backgroundColor: 'rgba(64, 160, 170, 0.55)', stack: 'a', borderWidth: 0 }
+									] },
+									options: { maintainAspectRatio: false, plugins: { title: titulo('Costa Rica: inversión y sus fuentes de financiamiento (% del PIB)'), legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } }, tooltip: { mode: 'index', intersect: false, callbacks: { label: function (it) { return it.dataset.label + ': ' + it.raw.toFixed(1) + '%'; } } } },
+										scales: { x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 9 } }, y: { stacked: true, beginAtZero: true, ticks: { callback: function (x) { return x + '%'; } } } } }
+								});
+								// Mapa del sistema financiero
+								var sup = ['SUGEF', 'SUGEVAL', 'SUGESE', 'SUPEN'], nombres = { SUGEF: 'Entidades financieras', SUGEVAL: 'Mercado de valores', SUGESE: 'Seguros', SUPEN: 'Pensiones' };
+								document.querySelector('#mapaSF .mapa-ramas').innerHTML = sup.map(function (s) {
+									var ent = D.entidades.filter(function (e) { return e[1] === s; });
+									return '<div class="mapa-rama"><div class="mapa-sup">' + s + '<span>' + nombres[s] + '</span></div>' + ent.map(function (e) { return '<div class="mapa-ent"><strong>' + e[0] + '</strong>' + e[2] + '</div>'; }).join('') + '</div>';
+								}).join('');
+							}
+							function respaldo(motivo) {
+								var aviso = document.getElementById('avisoDatos');
+								aviso.textContent = 'No se pudo leer el archivo de datos actualizado; se muestran los datos de respaldo.'; aviso.style.display = 'block';
+								if (window.console) console.warn('6A: usando datos de respaldo', motivo);
+								aplicar(RESPALDO);
+							}
+							if (typeof XLSX === 'undefined' || !window.fetch) { respaldo('sin XLSX/fetch'); return; }
+							fetch('datos/6A-datos.xlsx?t=' + Date.now(), { cache: 'no-store' })
+								.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+								.then(function (buf) { var D = desdeExcel(XLSX.read(buf, { type: 'array' })); if (!D.ai.length || !D.entidades.length) throw new Error('Excel incompleto'); aplicar(D); })
+								.catch(respaldo);
+						})();
+						</script>
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- jQuery -->
+	<script src="js/jquery.min.js"></script>
+	<!-- jQuery Easing -->
+	<script src="js/jquery.easing.1.3.js"></script>
+	<!-- Bootstrap -->
+	<script src="js/bootstrap.min.js"></script>
+	<!-- Waypoints -->
+	<script src="js/jquery.waypoints.min.js"></script>
+	<!-- Owl Carousel -->
+	<script src="js/owl.carousel.min.js"></script>
+	<!-- Magnific Popup -->
+	<script src="js/jquery.magnific-popup.min.js"></script>
+	<script src="js/magnific-popup-options.js"></script>
+
+	<!-- Main JS (Do not remove) -->
+	<script src="js/main.js"></script>
+
+	</body>
+</html>
+

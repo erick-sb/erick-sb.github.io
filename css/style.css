@@ -1779,3 +1779,21 @@ html, body { max-width: 100%; overflow-x: hidden; }
 }
 #colorlib-work .exercise-content.lado-a-lado { display: flex; flex-wrap: wrap !important; }
 #colorlib-work .exercise-content.lado-a-lado > div { min-width: 280px; flex-basis: 300px; }
+/* 6A: mapa del sistema financiero y gráficos interactivos */
+#colorlib-work .mapa-sf { margin: 20px 0 30px; text-align: center; }
+#colorlib-work .mapa-raiz { display: inline-block; background: #1f345c; color: #fff; font-weight: bold; padding: 8px 22px; border-radius: 5px; letter-spacing: 1px; position: relative; margin-bottom: 22px; }
+#colorlib-work .mapa-raiz:after { content: ''; position: absolute; left: 50%; bottom: -22px; height: 22px; border-left: 1px solid rgba(31, 52, 92, 0.4); }
+#colorlib-work .mapa-ramas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; border-top: 1px solid rgba(31, 52, 92, 0.4); padding-top: 16px; text-align: left; }
+#colorlib-work .mapa-rama { display: flex; flex-direction: column; gap: 8px; }
+#colorlib-work .mapa-sup { background: rgba(0, 67, 80, 0.10); border: 1px solid rgba(0, 67, 80, 0.4); border-radius: 5px; padding: 8px 10px; font-weight: bold; color: #004350; text-align: center; }
+#colorlib-work .mapa-sup span { display: block; font-weight: normal; font-size: 12px; color: #555; margin: 0; }
+#colorlib-work .mapa-ent { border: 1px solid rgba(0, 0, 0, 0.1); background: #fff; border-radius: 5px; padding: 8px 10px; font-size: 13px; line-height: 1.5; color: #666; }
+#colorlib-work .mapa-ent strong { display: block; color: #23394a; font-size: 13px; }
+@media (max-width: 768px) { #colorlib-work .mapa-ramas { grid-template-columns: 1fr 1fr; } }
+#colorlib-work .oada { border: 1px solid rgba(31, 52, 92, 0.15); border-radius: 6px; padding: 16px 18px; margin: 20px 0; background: #fff; }
+#colorlib-work .oada-tit { font-weight: bold; color: #23394a; margin-bottom: 10px; }
+#colorlib-work .oada-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+#colorlib-work .oada-botones button { border: 1px solid rgba(31, 52, 92, 0.3); background: #fff; color: #23394a; border-radius: 4px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+#colorlib-work .oada-botones button:hover { border-color: #1f345c; }
+#colorlib-work .oada-botones button.activo { background: #1f345c; color: #fff; border-color: #1f345c; }
+#colorlib-work .oada-texto { font-size: 14px; margin: 6px 0 0; min-height: 3em; }
