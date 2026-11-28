@@ -38,7 +38,7 @@
 	<!-- Magnific Popup -->
 	<link rel="stylesheet" href="css/magnific-popup.css">
 
-	<link rel="stylesheet" href="css/style.css?v=27">
+	<link rel="stylesheet" href="css/style.css?v=28">
 
 
 	<!-- Modernizr JS -->
@@ -152,7 +152,8 @@
 												<thead><tr><th>Año</th><th>PIB real per cápita</th></tr></thead>
 												<tbody></tbody>
 											</table>
-											<p>¿En qué año cayó la producción por habitante? ¿Cuál fue el año de mayor crecimiento y por qué cree que fue tan alto?</p>
+											<p>¿Cuál afirmación es correcta?</p>
+											<ol class="opciones"><li>El PIB real per cápita creció todos los años del periodo.</li><li>En 2020 el PIB real per cápita cayó cerca de 4,8%, y en 2021 creció cerca de 7,7%, por el rebote después de la pandemia.</li><li>En 2020 cayó cerca de 4,8%, y en 2021 recuperó exactamente lo perdido, ni más ni menos.</li><li>El año de mayor crecimiento fue 2025.</li></ol>
 										</div>
 									</div>
 
@@ -233,7 +234,8 @@
 									<div class="exercise-section">
 										<div class="exercise-tag">Ejercicio</div>
 										<div class="exercise-content">
-											<p>En 1960, el PIB per cápita de Corea del Sur era menor que el de Costa Rica. Hoy es más del doble. Usando las fuentes del crecimiento de esta lección, proponga tres explicaciones posibles. ¿Cuál de los dos círculos describe mejor la situación de Costa Rica? ¿Puede un país estar en ambos a la vez, en sectores distintos?</p>
+											<p>En 1960, el PIB per cápita de Corea del Sur era menor que el de Costa Rica; hoy es más del doble. Según las fuentes del crecimiento vistas en esta lección, ¿cuál es la explicación más consistente?</p>
+											<ol class="opciones"><li>Corea tiene más recursos naturales, y por eso su producción por habitante creció más rápido.</li><li>Corea invirtió de forma sostenida en capital humano, capital físico y tecnología, lo que elevó la productividad del trabajo.</li><li>Corea emitió más dinero, lo que aumentó la demanda y la producción a largo plazo.</li><li>Corea tiene más población, y un PIB total más grande implica un PIB per cápita más alto.</li></ol>
 										</div>
 									</div>
 
@@ -278,7 +280,8 @@
 									<div class="exercise-section">
 										<div class="exercise-tag">Ejercicio</div>
 										<div class="exercise-content">
-											<p>¿Puede un país tener un PIB per cápita alto y un desarrollo humano bajo? ¿Y al revés? Busque un ejemplo en el cuadro del IDH. Luego discuta: si crecer más implica usar más energía, ¿cómo se puede conciliar el crecimiento con la sostenibilidad ambiental?</p>
+											<p>Con los datos de las tarjetas del IDH, ¿cuál afirmación es correcta?</p>
+											<ol class="opciones"><li>El IDH solo mide el ingreso, por lo que ordena a los países igual que el PIB per cápita.</li><li>Un mayor ingreso per cápita siempre implica una mayor esperanza de vida.</li><li>Costa Rica tiene una esperanza de vida mayor que el promedio mundial, pero su escolaridad promedio apenas lo alcanza, lo que muestra que el desarrollo humano no depende solo del ingreso.</li><li>Como la escolaridad de Costa Rica es igual al promedio mundial, su IDH es igual al promedio mundial.</li></ol>
 										</div>
 									</div>
 
@@ -377,7 +380,7 @@
 									var k = el.getAttribute('data-dato'); if (v[k] !== undefined && v[k] !== null && v[k] !== '') el.textContent = v[k];
 								});
 								// Tabla del ejercicio: últimos 6 años
-								document.querySelector('#tablaEjercicio tbody').innerHTML = cr.slice(-6).map(function (f) { return '<tr><td>' + f[0] + '</td><td>US$' + miles(f[1]) + '</td></tr>'; }).join('');
+								document.querySelector('#tablaEjercicio tbody').innerHTML = cr.filter(function (f) { return f[0] >= 2019 && f[0] <= 2025; }).map(function (f) { return '<tr><td>' + f[0] + '</td><td>US$' + miles(f[1]) + '</td></tr>'; }).join('');
 								
 								graficos(D, g, cr, rk, ini, fin);
 							}

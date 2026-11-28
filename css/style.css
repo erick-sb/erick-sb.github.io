@@ -1825,3 +1825,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 #colorlib-work .cadena-tag.exp { background: #004350; }
 #colorlib-work .cadena-tag.con { background: #7A1828; }
 #colorlib-work .oada-botones button.aplicar { border-color: #7A1828; color: #7A1828; font-weight: bold; }
+#colorlib-work ol.opciones { list-style: upper-alpha; padding-left: 26px; margin: 0 0 14px; }
+#colorlib-work ol.opciones li { margin: 4px 0; line-height: 1.6; }
+#colorlib-work .afirmaciones { padding-left: 16px; border-left: 2px solid rgba(31, 52, 92, 0.2); }
+#colorlib-work .exercise-content p:has(+ ol.opciones), #colorlib-work .exercise-content p:has(+ p.afirmaciones) { margin-bottom: 0.4em; }
