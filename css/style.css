@@ -1770,3 +1770,10 @@ html, body { max-width: 100%; overflow-x: hidden; }
   #colorlib-work .tema-cab { flex-direction: column; gap: 2px; }
   #colorlib-work .tema-titulo { font-size: 21px; }
 }
+@media (max-width: 768px) {
+  #colorlib-work .exercise-content[style*="display: flex"] { flex-direction: column; }
+  #colorlib-work .exercise-content[style*="display: flex"] > div { margin: 6px 0 !important; flex: none !important; width: 100%; }
+}
+@media (max-width: 768px) {
+  #colorlib-work .exercise-content[style*="display: flex"] p { text-align: left !important; }
+}
