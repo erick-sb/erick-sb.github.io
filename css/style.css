@@ -1777,3 +1777,5 @@ html, body { max-width: 100%; overflow-x: hidden; }
 @media (max-width: 768px) {
   #colorlib-work .exercise-content[style*="display: flex"] p { text-align: left !important; }
 }
+#colorlib-work .exercise-content.lado-a-lado { display: flex; flex-wrap: wrap !important; }
+#colorlib-work .exercise-content.lado-a-lado > div { min-width: 280px; flex-basis: 300px; }
