@@ -144,7 +144,7 @@
 									<div style="flex: 1; margin: 10px;">
 										<canvas id="ahorroChart" style="width: 100%; height: 340px;"></canvas>
 									</div>
-									<p>En Costa Rica, el ahorro nacional ronda el <span data-dato="aho_ult">13.6%</span> del PIB y la inversión el <span data-dato="inv_ult">15.8%</span> (<span data-dato="anio_ai">2025</span>). Durante buena parte de este siglo, el país invirtió bastante más de lo que ahorraba, y la diferencia se cubrió con ahorro externo; en 2008, por ejemplo, el déficit de cuenta corriente llegó a <span data-dato="cc_2008">8.4%</span> del PIB. Una parte importante de ese ahorro externo llega como <strong>inversión extranjera directa</strong>, que en <span data-dato="anio_ai">2025</span> fue de <span data-dato="ied_ult">5.4%</span> del PIB. En los datos, la suma no calza exacta, porque cada componente se mide por separado.</p>
+									<p>En Costa Rica, el ahorro nacional ronda el <span data-dato="aho_ult">13.6%</span> del PIB y la inversión el <span data-dato="inv_ult">15.8%</span> (<span data-dato="anio_ai">2025</span>). Durante buena parte de este siglo, el país invirtió bastante más de lo que ahorraba, y la diferencia se cubrió con ahorro externo; en 2008, por ejemplo, el déficit de cuenta corriente llegó a <span data-dato="cc_2008">8.4%</span> del PIB. Una parte importante de ese ahorro externo llega como <strong>inversión extranjera directa</strong>, que en <span data-dato="anio_ai">2025</span> fue de <span data-dato="ied_ult">5.4%</span> del PIB. La pequeña franja gris es la diferencia estadística: en teoría la inversión es exactamente igual al ahorro nacional más el externo, pero en la práctica cada pieza se mide con fuentes distintas (las cuentas nacionales por un lado y la balanza de pagos por otro), y siempre queda una brecha por errores y omisiones, transferencias de capital y revisiones de los datos.</p>
 
 									<h2>El mercado de fondos prestables</h2>
 									<p>El crecimiento depende de la inversión, y la inversión se financia con ahorro privado y público, interno y externo. Pero ¿cómo llega el ahorro de unos a las manos de quienes quieren invertir? A través del <strong>mercado financiero</strong>, y su precio es la <strong>tasa de interés</strong>.</p>
@@ -235,7 +235,7 @@
 											<button type="button" data-caso="prod_sube">Aumenta la productividad</button>
 										</div>
 										<div style="margin: 10px 0;">
-											<canvas id="oadaChart" style="width: 100%; height: 360px;"></canvas>
+											<div style="max-width: 680px; margin: 0 auto;"><canvas id="oadaChart" style="width: 100%; height: 430px;"></canvas></div>
 										</div>
 										<p class="oada-texto" id="oadaTexto">Elija una situación para ver cómo se desplaza la curva.</p>
 									</div>
@@ -249,7 +249,7 @@
 											<button type="button" data-caso="inf">Brecha inflacionaria</button>
 										</div>
 										<div style="margin: 10px 0;">
-											<canvas id="brechaChart" style="width: 100%; height: 340px;"></canvas>
+											<div style="max-width: 680px; margin: 0 auto;"><canvas id="brechaChart" style="width: 100%; height: 430px;"></canvas></div>
 										</div>
 									</div>
 
@@ -347,47 +347,47 @@
 								});
 							}
 
-							// DA: P = ad - 0.5Y ; OA: P = as + 0.5Y ; equilibrio Y = ad - as, P = (ad + as)/2
+							// DA: P = ad - 2.5Y ; OA: P = as + 2.5Y ; equilibrio Y = (ad - as)/5, P = (ad + as)/2
 							function grafOADA(id, tituloTxt, conOALP) {
 								var chart = new Chart(document.getElementById(id).getContext('2d'), {
 									type: 'line', data: { datasets: [] },
 									options: { maintainAspectRatio: false, animation: { duration: 500 },
 										plugins: { title: titulo(tituloTxt), legend: { position: 'bottom', labels: Object.assign({}, leyendaLinea, { filter: function (i) { return i.text.charAt(0) !== '_'; } }) }, tooltip: { enabled: false } },
-										scales: { x: { type: 'linear', min: 40, max: 160, title: { display: true, text: 'PIB real (Y)' }, ticks: { display: false } }, y: { min: 40, max: 160, title: { display: true, text: 'Nivel de precios (P)' }, ticks: { display: false } } } },
+										scales: { x: { type: 'linear', min: 40, max: 160, title: { display: true, text: 'PIB real (Y)' }, ticks: { display: false } }, y: { min: 0, max: 200, title: { display: true, text: 'Nivel de precios (P)' }, ticks: { display: false } } } },
 									plugins: [{ id: 'eqLbl' + id, afterDatasetsDraw: function (c) {
 										var x = c.scales.x, y = c.scales.y, ctx = c.ctx, ptos = c.$puntos || []; ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(0,0,0,0.3)';
-										ptos.forEach(function (p) { ctx.beginPath(); ctx.moveTo(x.getPixelForValue(40), y.getPixelForValue(p.P)); ctx.lineTo(x.getPixelForValue(p.Y), y.getPixelForValue(p.P)); ctx.lineTo(x.getPixelForValue(p.Y), y.getPixelForValue(40)); ctx.stroke(); });
+										ptos.forEach(function (p) { ctx.beginPath(); ctx.moveTo(x.getPixelForValue(40), y.getPixelForValue(p.P)); ctx.lineTo(x.getPixelForValue(p.Y), y.getPixelForValue(p.P)); ctx.lineTo(x.getPixelForValue(p.Y), y.getPixelForValue(0)); ctx.stroke(); });
 										ctx.setLineDash([]); ctx.font = '12px Arial'; ctx.fillStyle = '#23394a';
-										ptos.forEach(function (p) { ctx.textAlign = 'left'; ctx.fillText(p.n, x.getPixelForValue(p.Y) + 8, y.getPixelForValue(p.P) - 8); });
-										if (conOALP) { ctx.textAlign = 'center'; ctx.fillStyle = '#6E5C88'; ctx.fillText('Producción potencial', x.getPixelForValue(100), y.getPixelForValue(156)); }
+										ctx.font = '13px Arial'; ctx.textBaseline = 'middle'; ptos.forEach(function (p) { var tx = x.getPixelForValue(p.Y) + 14, ty = y.getPixelForValue(p.P), w = ctx.measureText(p.n).width; ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(tx - 4, ty - 10, w + 8, 20); ctx.fillStyle = '#23394a'; ctx.textAlign = 'left'; ctx.fillText(p.n, tx, ty); }); ctx.textBaseline = 'alphabetic';
+										if (conOALP) { ctx.textAlign = 'center'; ctx.fillStyle = '#6E5C88'; ctx.fillText('Producción potencial', x.getPixelForValue(100), y.getPixelForValue(193)); }
 										ctx.restore();
 									} }]
 								});
 								return chart;
 							}
 							function curvas(ad, as, estilo) {
-								var c = estilo === 'viejo' ? { da: 'rgba(0,67,80,0.3)', oa: 'rgba(31,52,92,0.3)', w: 2, dash: [6, 4] } : { da: TURQ, oa: NAVY, w: 2.5, dash: [] };
+								var c = estilo === 'viejo' ? { da: 'rgba(122,24,40,0.3)', oa: 'rgba(31,52,92,0.3)', w: 2, dash: [6, 4] } : { da: '#7A1828', oa: NAVY, w: 2.5, dash: [] };
 								var pre = estilo === 'viejo' ? '_' : '';
 								return [
-									{ label: pre + 'Demanda agregada', data: lin(function (y) { return ad - 0.5 * y; }, 40, 160, 5).filter(function (p) { return p.y >= 40 && p.y <= 160; }), borderColor: c.da, borderWidth: c.w, borderDash: c.dash, pointRadius: 0 },
-									{ label: pre + 'Oferta agregada de corto plazo', data: lin(function (y) { return as + 0.5 * y; }, 40, 160, 5).filter(function (p) { return p.y >= 40 && p.y <= 160; }), borderColor: c.oa, borderWidth: c.w, borderDash: c.dash, pointRadius: 0 }
+									{ label: pre + 'Demanda agregada', data: lin(function (y) { return ad - 2.5 * y; }, 40, 160, 2).filter(function (p) { return p.y >= 0 && p.y <= 200; }), borderColor: c.da, borderWidth: c.w, borderDash: c.dash, pointRadius: 0 },
+									{ label: pre + 'Oferta agregada de corto plazo', data: lin(function (y) { return as + 2.5 * y; }, 40, 160, 2).filter(function (p) { return p.y >= 0 && p.y <= 200; }), borderColor: c.oa, borderWidth: c.w, borderDash: c.dash, pointRadius: 0 }
 								];
 							}
 							var CASOS = {
-								mon_exp: [20, 0, 'El Banco Central aumenta la cantidad de dinero: bajan las tasas de interés, aumentan la inversión y el consumo, y la demanda agregada se desplaza a la derecha. Suben la producción y los precios.'],
-								mon_con: [-20, 0, 'El Banco Central reduce la cantidad de dinero: suben las tasas de interés, se frena la inversión y la demanda agregada se contrae. Bajan la producción y los precios.'],
-								fis_exp: [20, 0, 'El gobierno gasta más o cobra menos impuestos: la demanda agregada aumenta. Suben la producción y los precios.'],
-								fis_con: [-20, 0, 'El gobierno gasta menos o cobra más impuestos: la demanda agregada se contrae. Bajan la producción y los precios.'],
-								mp_baja: [0, -20, 'Bajan los precios de las materias primas: producir es más barato y la oferta agregada aumenta. Sube la producción y bajan los precios.'],
-								mp_sube: [0, 20, 'Suben los precios de las materias primas (por ejemplo, el petróleo): producir es más caro y la oferta agregada se contrae. Baja la producción y suben los precios: estanflación.'],
-								sal_sube: [0, 20, 'Suben los salarios nominales: aumentan los costos de las empresas y la oferta agregada se contrae. Baja la producción y suben los precios.'],
-								prod_sube: [0, -20, 'Aumenta la productividad de los trabajadores: con los mismos recursos se produce más y la oferta agregada aumenta. Sube la producción y bajan los precios.']
+								mon_exp: [50, 0, 'El Banco Central aumenta la cantidad de dinero: bajan las tasas de interés, aumentan la inversión y el consumo, y la demanda agregada se desplaza a la derecha. Suben la producción y los precios.'],
+								mon_con: [-50, 0, 'El Banco Central reduce la cantidad de dinero: suben las tasas de interés, se frena la inversión y la demanda agregada se contrae. Bajan la producción y los precios.'],
+								fis_exp: [50, 0, 'El gobierno gasta más o cobra menos impuestos: la demanda agregada aumenta. Suben la producción y los precios.'],
+								fis_con: [-50, 0, 'El gobierno gasta menos o cobra más impuestos: la demanda agregada se contrae. Bajan la producción y los precios.'],
+								mp_baja: [0, -50, 'Bajan los precios de las materias primas: producir es más barato y la oferta agregada aumenta. Sube la producción y bajan los precios.'],
+								mp_sube: [0, 50, 'Suben los precios de las materias primas (por ejemplo, el petróleo): producir es más caro y la oferta agregada se contrae. Baja la producción y suben los precios: estanflación.'],
+								sal_sube: [0, 50, 'Suben los salarios nominales: aumentan los costos de las empresas y la oferta agregada se contrae. Baja la producción y suben los precios.'],
+								prod_sube: [0, -50, 'Aumenta la productividad de los trabajadores: con los mismos recursos se produce más y la oferta agregada aumenta. Sube la producción y bajan los precios.']
 							};
 							function oada() {
 								var ch = grafOADA('oadaChart', 'Demanda y oferta agregadas', false);
 								function pintar(caso) {
-									var ad0 = 150, as0 = 50, ds = caso ? CASOS[caso] : [0, 0], ad1 = ad0 + ds[0], as1 = as0 + ds[1];
-									var e0 = { Y: ad0 - as0, P: (ad0 + as0) / 2, n: 'E₀' }, e1 = { Y: ad1 - as1, P: (ad1 + as1) / 2, n: 'E₁' };
+									var ad0 = 350, as0 = -150, ds = caso ? CASOS[caso] : [0, 0], ad1 = ad0 + ds[0], as1 = as0 + ds[1];
+									var e0 = { Y: (ad0 - as0) / 5, P: (ad0 + as0) / 2, n: 'E₀' }, e1 = { Y: (ad1 - as1) / 5, P: (ad1 + as1) / 2, n: 'E₁' };
 									var sets = caso ? curvas(ad0, as0, 'viejo').concat(curvas(ad1, as1)) : curvas(ad0, as0);
 									var pts = caso ? [e0, e1] : [e0];
 									sets.push({ label: '_eq', data: pts.map(function (p) { return { x: p.Y, y: p.P }; }), backgroundColor: pts.map(function (p, i) { return i === 0 && caso ? '#999' : '#23394a'; }), borderColor: 'transparent', pointRadius: 5, showLine: false });
@@ -404,11 +404,11 @@
 							}
 							function brechas() {
 								var ch = grafOADA('brechaChart', 'Equilibrio de corto plazo y producción potencial', true);
-								var B = { eq: 150, rec: 130, inf: 170 };
+								var B = { eq: 350, rec: 300, inf: 400 };
 								function pintar(caso) {
-									var ad = B[caso], as = 50, e = { Y: ad - as, P: (ad + as) / 2, n: caso === 'eq' ? 'Equilibrio' : (caso === 'rec' ? 'Desempleo' : 'Presión inflacionaria') };
+									var ad = B[caso], as = -150, e = { Y: (ad - as) / 5, P: (ad + as) / 2, n: caso === 'eq' ? 'Equilibrio' : (caso === 'rec' ? 'Desempleo' : 'Presión inflacionaria') };
 									var sets = curvas(ad, as);
-									sets.push({ label: 'Oferta agregada de largo plazo', data: [{ x: 100, y: 40 }, { x: 100, y: 152 }], borderColor: '#6E5C88', borderWidth: 2.5, pointRadius: 0 });
+									sets.push({ label: 'Oferta agregada de largo plazo', data: [{ x: 100, y: 0 }, { x: 100, y: 185 }], borderColor: '#6E5C88', borderWidth: 2.5, pointRadius: 0 });
 									sets.push({ label: '_eq', data: [{ x: e.Y, y: e.P }], backgroundColor: '#23394a', borderColor: 'transparent', pointRadius: 5, showLine: false });
 									ch.data.datasets = sets; ch.$puntos = [e]; ch.update();
 								}
@@ -456,7 +456,8 @@
 									data: { labels: ai.map(function (f) { return f[0]; }), datasets: [
 										{ type: 'line', label: 'Inversión', data: ai.map(function (f) { return f[1]; }), borderColor: '#8B0000', backgroundColor: '#8B0000', pointRadius: 2.5, borderWidth: 2.5, tension: 0 },
 										{ label: 'Ahorro nacional', data: ai.map(function (f) { return f[2]; }), backgroundColor: 'rgba(31, 52, 92, 0.65)', stack: 'a', borderWidth: 0 },
-										{ label: 'Ahorro externo (déficit de cuenta corriente)', data: ai.map(function (f) { return Math.max(0, -f[3]); }), backgroundColor: 'rgba(64, 160, 170, 0.55)', stack: 'a', borderWidth: 0 }
+										{ label: 'Ahorro externo (déficit de cuenta corriente)', data: ai.map(function (f) { return Math.max(0, -f[3]); }), backgroundColor: 'rgba(64, 160, 170, 0.55)', stack: 'a', borderWidth: 0 },
+										{ label: 'Diferencia estadística', data: ai.map(function (f) { return Math.max(0, +(f[1] - f[2] - Math.max(0, -f[3])).toFixed(1)); }), backgroundColor: 'rgba(160, 160, 160, 0.35)', stack: 'a', borderWidth: 0 }
 									] },
 									options: { maintainAspectRatio: false, plugins: { title: titulo('Costa Rica: inversión y sus fuentes de financiamiento (% del PIB)'), legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } }, tooltip: { mode: 'index', intersect: false, callbacks: { label: function (it) { return it.dataset.label + ': ' + it.raw.toFixed(1) + '%'; } } } },
 										scales: { x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 9 } }, y: { stacked: true, beginAtZero: true, ticks: { callback: function (x) { return x + '%'; } } } } }
