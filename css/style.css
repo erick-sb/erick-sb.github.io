@@ -1749,3 +1749,9 @@ input[type="text"] {
 #colorlib-work .profundizar ul { list-style: none; padding: 0; margin: 0; }
 #colorlib-work .profundizar li { font-size: 15px; padding: 3px 0; text-align: left; }
 #colorlib-work .profundizar li span { color: #999; font-size: 13px; margin: 0; }
+.nav-temas { align-items: center; }
+.nav-temas .btn-pdf { padding: 9px 18px !important; font-size: 12px; letter-spacing: 1px; border-width: 1px; }
+.nav-temas > a:first-child { flex: 1; text-align: left; }
+.nav-temas > a:last-child { flex: 1; text-align: right; }
+.nav-temas > a:first-child, .nav-temas > a:last-child { max-width: 34%; }
+@media (max-width: 600px) { .nav-temas { flex-wrap: wrap; justify-content: center; } .nav-temas > a:first-child, .nav-temas > a:last-child { max-width: none; } .nav-temas .btn-pdf { order: 3; flex-basis: 100%; } }

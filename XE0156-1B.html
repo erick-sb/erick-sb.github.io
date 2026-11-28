@@ -29,7 +29,7 @@
 	<!-- Magnific Popup -->
 	<link rel="stylesheet" href="css/magnific-popup.css">
 
-	<link rel="stylesheet" href="css/style.css?v=20">
+	<link rel="stylesheet" href="css/style.css?v=21">
 
 
 	<!-- Modernizr JS -->
@@ -465,6 +465,53 @@
 						<p>La demanda refleja la disposición de los consumidores a pagar por un bien, y, al precio de equilibrio, algunos consumidores terminan pagando menos de lo que estarían dispuestos a pagar. Gráficamente, el excedente del consumidor es el área entre la curva de demanda y el precio de equilibrio. La intuición detrás de esto es que, al precio de equilibrio, hay consumidores que, aunque podrían haber estado dispuestos a pagar un precio más alto por una unidad del bien, no lo necesitan hacer. El excedente refleja el beneficio que obtienen al pagar un precio más bajo del que originalmente estarían dispuestos a pagar.</p>
 						<h4>Excedente del productor</h4>
 						<p>Por otro lado, los productores están dispuestos a vender a diferentes precios, y, al precio de equilibrio, algunos logran vender a un precio más alto que el costo de producción. El excedente del productor se representa como el área entre el precio de equilibrio y la curva de oferta. Esto significa que hay unidades que han sido producidas a un precio más bajo, pero, al precio de equilibrio, los productores logran obtener un beneficio mayor, ya que es suficiente para cubrir sus costos y generar una ganancia.</p>
+						<div class="exercise-section">
+							<div class="exercise-tag">Ejemplo</div>
+							<div class="exercise-content">
+								<p>En el mercado de cafés de un barrio, la demanda es P = 2 000 − 20Q y la oferta es P = 600 + 15Q. El equilibrio está donde se cruzan: Q = 40 cafés a un precio de ₡1 200.</p>
+								<div style="margin: 10px 0;">
+									<canvas id="excedentesChart" style="width: 100%; height: 360px;"></canvas>
+								</div>
+								<p>El <strong>excedente del consumidor</strong> es el triángulo turquesa, entre la demanda y el precio: ½ × 40 × (2 000 − 1 200) = <strong>₡16 000</strong>. El primer consumidor estaba dispuesto a pagar casi ₡2 000 y pagó ₡1 200; el último, justo ₡1 200. El <strong>excedente del productor</strong> es el triángulo azul, entre el precio y la oferta: ½ × 40 × (1 200 − 600) = <strong>₡12 000</strong>. El excedente total es ₡28 000, y no hay otra cantidad que lo haga más grande.</p>
+							</div>
+						</div>
+						<script>
+						(function () {
+							var el = document.getElementById('excedentesChart'); if (!el || typeof Chart === 'undefined') return;
+							var Qe = 40, Pe = 1200;
+							var areas = { id: 'areasExcedente', beforeDatasetsDraw: function (c) {
+								var x = c.scales.x, y = c.scales.y, ctx = c.ctx;
+								function tri(pts, color) { ctx.beginPath(); pts.forEach(function (p, i) { var px = x.getPixelForValue(p[0]), py = y.getPixelForValue(p[1]); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); }); ctx.closePath(); ctx.fillStyle = color; ctx.fill(); }
+								ctx.save();
+								tri([[0, 2000], [Qe, Pe], [0, Pe]], 'rgba(64, 160, 170, 0.35)');
+								tri([[0, Pe], [Qe, Pe], [0, 600]], 'rgba(31, 52, 92, 0.25)');
+								ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1;
+								ctx.beginPath(); ctx.moveTo(x.getPixelForValue(0), y.getPixelForValue(Pe)); ctx.lineTo(x.getPixelForValue(Qe), y.getPixelForValue(Pe)); ctx.lineTo(x.getPixelForValue(Qe), y.getPixelForValue(0)); ctx.stroke();
+								ctx.setLineDash([]); ctx.font = 'bold 13px Arial'; ctx.textAlign = 'center';
+								ctx.fillStyle = '#004350'; ctx.fillText('Excedente del', x.getPixelForValue(11), y.getPixelForValue(1520)); ctx.fillText('consumidor', x.getPixelForValue(11), y.getPixelForValue(1520) + 16);
+								ctx.fillStyle = '#1f345c'; ctx.fillText('Excedente del', x.getPixelForValue(10), y.getPixelForValue(1110)); ctx.fillText('productor', x.getPixelForValue(10), y.getPixelForValue(1110) + 16);
+								ctx.font = '12px Arial'; ctx.fillStyle = '#23394a'; ctx.textAlign = 'left';
+								var tx = x.getPixelForValue(Qe) + 12, ty = y.getPixelForValue(350), tw = ctx.measureText('Equilibrio: Q = 40, P = ₡1 200').width; ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(tx - 4, ty - 13, tw + 8, 18); ctx.fillStyle = '#23394a'; ctx.fillText('Equilibrio: Q = 40, P = ₡1 200', tx, ty);
+								ctx.restore();
+							} };
+							function linea(f) { var d = []; for (var q = 0; q <= 90; q += 5) { var v = f(q); if (v >= 0 && v <= 2200) d.push({ x: q, y: v }); } return d; }
+							new Chart(el.getContext('2d'), {
+								type: 'line',
+								data: { datasets: [
+									{ label: 'Demanda: P = 2 000 − 20Q', data: linea(function (q) { return 2000 - 20 * q; }), borderColor: '#004350', borderWidth: 2.5, pointRadius: 0, tension: 0 },
+									{ label: 'Oferta: P = 600 + 15Q', data: linea(function (q) { return 600 + 15 * q; }), borderColor: '#1f345c', borderWidth: 2.5, borderDash: [7, 4], pointRadius: 0, tension: 0 },
+									{ label: '_eq', data: [{ x: Qe, y: Pe }], borderColor: '#23394a', backgroundColor: '#23394a', pointRadius: 5, showLine: false }
+								] },
+								options: { maintainAspectRatio: false, animation: false,
+									plugins: { title: { display: true, text: 'Excedente del consumidor y del productor', font: { size: 16, weight: 'bold' } },
+										legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'line', pointStyleWidth: 26, filter: function (it) { return it.text !== '_eq'; } } },
+										tooltip: { enabled: false } },
+									scales: { x: { type: 'linear', min: 0, max: 90, title: { display: true, text: 'Cantidad de cafés (Q)' } },
+										y: { min: 0, max: 2200, title: { display: true, text: 'Precio (₡)' }, ticks: { stepSize: 400, callback: function (v) { return '₡' + v.toLocaleString('es-CR'); } } } } },
+								plugins: [areas]
+							});
+						})();
+						</script>
 						<h4>Resultado eficiente</h4>
 						<p>La eficiencia se alcanza cuando el costo marginal de producir la última unidad es igual al precio que los consumidores están dispuestos a pagar. Este es el punto de equilibrio donde el mercado ha alcanzado el nivel óptimo de producción y consumo. A cantidades inferiores, el valor que los consumidores otorgan al bien es mayor que el costo de producirlo, lo que implica que se debe producir más para satisfacer esa demanda. A cantidades superiores, el costo de producción es mayor que la valoración de los consumidores, lo que indica que se debe reducir la producción. En este equilibrio, tanto el excedente del consumidor como el excedente del productor se maximizan, lo que genera el mayor bienestar posible para la sociedad. En resumen, el equilibrio de mercado no solo maximiza el excedente de consumidores y productores, sino que también asegura que se logre el excedente total, lo que refleja la eficiencia económica y el bienestar general - al menos dada la distribución del ingreso. </p>
 
@@ -474,14 +521,6 @@
 						<p>¿Qué pasaría si los productores tratan de vender a un precio más alto?</p>
 						<p>Si fueran los únicos productores en el mercado, podrían imponer ese precio. Pero en un mercado competitivo con muchos productores, esto generaría un exceso de oferta, es decir, los productores ofrecerían más unidades de las que los consumidores estarían dispuestos a comprar a ese precio. Este exceso de oferta presionaría a bajar el precio hasta que se alcance el equilibrio, donde la cantidad ofrecida es igual a la cantidad demandada.</p>
 						<p>En resumen, la competencia en el mercado actúa como un mecanismo para garantizar que los precios se ajusten y se alcance la eficiencia, llevando a los consumidores y productores a tomar decisiones que maximizan el bienestar general.</p>
-
-
-
-						<div class="text-center" style="margin-top: 40px;">
-							<a href="docs/1B-Oferta y demanda.pdf" target="_blank" class="btn btn-primary btn-lg">
-								<i class="icon-file-pdf"></i> Ver presentación antigua (PDF)
-							</a>
-						</div>
 
 						<div class="references-section" style="margin-top: 50px; border-top: 1px solid #eee; padding-top: 20px;">
 							<div class="row">
@@ -498,6 +537,7 @@
 								
 							<div class="nav-temas">
 										<a href="XE0156-1A.html" class="btn btn-outline-secondary btn-lg">← Tema anterior</a>
+										<a href="docs/1B-Oferta y demanda.pdf" target="_blank" class="btn btn-primary btn-pdf"><i class="icon-file-pdf"></i> Ver presentación (PDF)</a>
 										<a href="XE0156-2A.html" class="btn btn-outline-secondary btn-lg">Siguiente tema →</a>
 									</div>
 						</div>
