@@ -1742,3 +1742,4 @@ input[type="text"] {
 #colorlib-work .comp-tipo { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #6E5C88; margin: 0 0 4px; font-family: inherit; }
 #colorlib-work .comp-tit { font-size: 15px; color: #23394a; line-height: 1.4; font-weight: bold; margin: 0; font-family: inherit; text-align: left; }
 #colorlib-work .comp-fuente { font-size: 12px; color: #999; margin: 6px 0 0; font-family: inherit; }
+#colorlib-work .rotate .heading { white-space: nowrap; }
