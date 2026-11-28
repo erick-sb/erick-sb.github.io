@@ -1757,3 +1757,16 @@ input[type="text"] {
 @media (max-width: 600px) { .nav-temas { flex-wrap: wrap; justify-content: center; } .nav-temas > a:first-child, .nav-temas > a:last-child { max-width: none; } .nav-temas .btn-pdf { order: 3; flex-basis: 100%; } }
 #colorlib-work blockquote, #colorlib-work blockquote p { font-size: 15px; line-height: 1.8; }
 #colorlib-work blockquote { color: #666; }
+/* Ajustes para celular */
+.rotate { width: 0; }
+.rotate .heading { width: max-content; }
+html, body { max-width: 100%; overflow-x: hidden; }
+@media (max-width: 768px) {
+  .rotate { display: none; }
+  #colorlib-work .tabla-sobria { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #colorlib-work canvas { max-width: 100% !important; }
+}
+@media (max-width: 768px) {
+  #colorlib-work .tema-cab { flex-direction: column; gap: 2px; }
+  #colorlib-work .tema-titulo { font-size: 21px; }
+}
