@@ -1686,11 +1686,12 @@ input[type="text"] {
 #colorlib-work .idh-sub { font-size: 13px; color: #666; }
 #colorlib-work .idh-ref { font-size: 13px; color: #23394a; margin-top: 8px; border-top: 1px solid rgba(0, 0, 0, 0.08); padding-top: 8px; }
 #colorlib-work details.desplegable { border: 1px solid rgba(31, 52, 92, 0.3); border-radius: 6px; background: rgba(31, 52, 92, 0.03); margin: 25px 0; }
-#colorlib-work details.desplegable summary { cursor: pointer; padding: 14px 18px; font-weight: bold; color: #23394a; font-size: 15px; list-style: none; }
+#colorlib-work details.desplegable summary { position: relative; cursor: pointer; padding: 14px 18px; font-weight: bold; color: #23394a; font-size: 15px; list-style: none; }
 #colorlib-work details.desplegable summary::-webkit-details-marker { display: none; }
-#colorlib-work details.desplegable summary::after { content: "+"; float: right; font-size: 20px; line-height: 1; color: #1f345c; }
+#colorlib-work details.desplegable summary::after { content: "+"; position: absolute; right: 18px; bottom: 16px; font-size: 20px; line-height: 1; color: #1f345c; }
 #colorlib-work details.desplegable[open] summary::after { content: "−"; }
-#colorlib-work .desp-tag { display: inline-block; background: #000; color: #fff; font-size: 14px; font-weight: bold; padding: 5px 10px; border-radius: 5px; margin-right: 10px; vertical-align: middle; }
+#colorlib-work .desp-tag { display: inline-block; background: #1f345c; color: #fff; font-size: 14px; font-weight: bold; padding: 5px 10px; border-radius: 5px; }
+#colorlib-work .desp-titulo { display: block; margin-top: 12px; padding-right: 30px; }
 #colorlib-work details.desplegable summary:focus { outline: none; }
 #colorlib-work details.desplegable summary:focus-visible { outline: 2px solid rgba(31, 52, 92, 0.4); outline-offset: 2px; }
 #colorlib-work .desp-contenido { padding: 0 18px 14px; }
