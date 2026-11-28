@@ -1,0 +1,441 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>XE0156-6B</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="" />
+	<meta name="keywords" content="" />
+	<meta name="author" content="" />
+
+  <!-- Facebook and Twitter integration -->
+	<meta property="og:title" content=""/>
+	<meta property="og:image" content=""/>
+	<meta property="og:url" content=""/>
+	<meta property="og:site_name" content=""/>
+	<meta property="og:description" content=""/>
+	<meta name="twitter:title" content="" />
+	<meta name="twitter:image" content="" />
+	<meta name="twitter:url" content="" />
+	<meta name="twitter:card" content="" />
+
+	<!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<link href="https://fonts.googleapis.com/css?family=Karla:400,700" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,400i,700" rel="stylesheet">
+	
+	<!-- Animate.css -->
+	<link rel="stylesheet" href="css/animate.css">
+	<!-- Icomoon Icon Fonts-->
+	<link rel="stylesheet" href="css/icomoon.css">
+	<!-- Bootstrap  -->
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<!-- Owl Carousel -->
+	<link rel="stylesheet" href="css/owl.carousel.min.css">
+	<link rel="stylesheet" href="css/owl.theme.default.min.css">
+	<!-- Magnific Popup -->
+	<link rel="stylesheet" href="css/magnific-popup.css">
+
+	<link rel="stylesheet" href="css/style.css?v=27">
+
+
+	<!-- Modernizr JS -->
+	<script src="js/modernizr-2.6.2.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/echarts@5.3.2/dist/echarts.min.js"></script>
+
+	</head>
+	<body>
+
+	<nav id="colorlib-main-nav" role="navigation">
+		<a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle active"><i></i></a>
+		<div class="js-fullheight colorlib-table">
+			<div class="colorlib-table-cell js-fullheight">
+				<div class="row">
+					<div class="col-md-12">
+						<ul>
+							<li><a href="index.html">Página principal</a></li>
+							<li><a href="XE0156.html">Contenidos del curso</a></li>
+							<li><a href="XE0156-1A.html">1A-El problema económico y el intercambio</a></li>
+							<li><a href="XE0156-1B.html">1B-La oferta, la demanda y el equilibrio del mercado</a></li>
+							<li><a href="XE0156-2A.html">2A-La competencia perfecta, los impuestos sobre bienes y el salario mínimo</a></li>
+							<li><a href="XE0156-2B.html">2B-El poder de mercado: monopolio, oligopolio y competencia monopolística</a></li>
+							<li><a href="XE0156-3A.html">3A-Las externalidades: costos y beneficios que no se reflejan en los precios</a></li>
+							<li><a href="XE0156-3B.html">3B-Los bienes públicos y los recursos comunes</a></li>
+							<li><a href="XE0156-4A.html">4A-La pobreza y la desigualdad</a></li>
+							<li><a href="XE0156-4B.html">4B-El Estado de bienestar</a></li>
+							<li><a href="XE0156-5A.html">5A-La Macroeconomía y la medición agregada: producción, precios y [des]empleo</a></li>
+							<li><a href="XE0156-5B.html">5B-El crecimiento económico y sus fuentes, el ciclo económico y el desarrollo humano</a></li>
+							<li><a href="XE0156-6A.html">6A-El ahorro, la inversión, el sistema financiero y el modelo de oferta y demanda agregadas</a></li>
+							<li><a href="XE0156-6B.html">6B-El dinero, la política monetaria y las tasas de interés</a></li>
+							<li><a href="docs/6C-La política fiscal y la deuda.pdf" target="_blank">6C-La política fiscal y la deuda</a></li>
+							<li><a href="docs/7A-Comercio internacional.pdf" target="_blank">7A-El comercio internacional y las medidas de protección</a></li>
+							<li><a href="docs/7B-Balanza de pagos y tipos de cambio.pdf" target="_blank">7B-Los flujos de capital y los tipos de cambio</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</nav>
+	
+
+	<div id="colorlib-page">
+		<header>
+			<div class="container">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="colorlib-navbar-brand">
+							<a class="colorlib-logo" href="index.html"><span>EESB</span></a>
+						</div>
+						<a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle"><i></i></a>
+					</div>
+				</div>
+			</div>
+		</header>
+		<div id="colorlib-work">
+			<div class="container">
+				<div class="row text-center">
+					<h2 class="bold">XE0156</h2>
+				</div>
+				<div class="row">
+					<div class="col-md-12 col-md-offset-0 text-center animate-box intro-heading">
+						<h2>El dinero y la política monetaria</h2>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<div class="rotate">
+							<h2 class="heading">Política monetaria</h2>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<div class="work-entry animate-box">
+							<div class="col-md-12">
+								<div class="desc">
+									<div class="data-warning" id="avisoDatos" style="display: none;"></div>
+
+									<h2>Del trueque al dinero</h2>
+									<p>Pasar del trueque al dinero fue un proceso histórico muy largo. Los granos y el ganado se usaron como medio de cambio hace más de 9 000 años; el cobre y la plata, hace unos 5 000. En el Imperio Romano se pagaba a los soldados con sal, y de ahí viene la palabra <em>salario</em>. Poco a poco, esos medios de pago fueron tomando vida propia hasta convertirse en lo que hoy llamamos dinero.</p>
+									<p>El dinero se define por lo que hace: es <strong>cualquier activo que se puede usar fácilmente para comprar bienes y servicios</strong>. Por eso el efectivo es líquido por definición.</p>
+
+									<h3>Tres tipos de dinero</h3>
+									<p>1. <strong>Dinero mercancía:</strong> un bien que se usa como medio de pago y que vale por sí mismo, como el oro o la plata. Las monedas surgieron para resolver el problema de medirlo: cada una tenía un valor oficial según el metal que contenía.</p>
+									<p>2. <strong>Dinero respaldado por una mercancía:</strong> billetes o notas que representan un valor y que se pueden cambiar por oro o plata. Así funcionaron los billetes hasta mediados del siglo XX.</p>
+									<p>3. <strong>Dinero fiduciario:</strong> el dinero actual. No es una mercancía ni está respaldado por una: vale porque la ley lo establece y porque la gente confía en que vale. Su ventaja es que cumple sus funciones sin depender del valor de un metal; sus riesgos van desde la falsificación hasta el abuso de quien lo emite.</p>
+
+									<h3>Tres funciones del dinero</h3>
+									<p>1. <strong>Medio de pago:</strong> permite comprar sin tener que encontrar a alguien que quiera exactamente lo que uno ofrece a cambio.</p>
+									<p>2. <strong>Depósito de valor:</strong> antes la riqueza se acumulaba en silos de trigo, cabezas de ganado o lingotes; hoy se acumula, sobre todo, en dinero. Cuando se dice qué tan rica es una persona, se dice cuántos millones de dólares tiene, no cuántas hectáreas.</p>
+									<p>3. <strong>Unidad de cuenta:</strong> es la medida común que permite sumar y comparar cosas distintas. El PIB, por ejemplo, no es una lista de bienes, sino su valor en dinero.</p>
+
+									<h2>¿Qué cuenta como dinero?</h2>
+									<p>En la práctica, es dinero el efectivo en manos del público y también los depósitos a la vista o en cuenta corriente, contra los que se paga con tarjeta de débito o transferencia. Hay otros activos muy líquidos, como las cuentas de ahorro, que en general no se consideran dinero en sentido estricto. Por eso se definen dos medidas de la <strong>oferta monetaria</strong>:</p>
+									<p>1. <strong>M1:</strong> efectivo en poder del público + depósitos a la vista.</p>
+									<p>2. <strong>M2:</strong> M1 + <strong>cuasidinero</strong>, es decir, activos que no sirven directamente para pagar pero que se convierten fácilmente en efectivo: cuentas de ahorro, depósitos a corto plazo, certificados de inversión. Quedan por fuera los bonos, las acciones y los activos como tierras, joyas u obras de arte.</p>
+									<p>No hay que confundir la oferta monetaria con la <strong>base monetaria</strong>, que es todo el dinero que emitió el Banco Central: el efectivo en manos del público más las reservas que guardan los bancos.</p>
+									<div class="base-oferta">
+										<div class="bo-fila bo-etq"><span class="bo-base">Base monetaria</span></div>
+										<div class="bo-cajas">
+											<div class="bo-caja bo-solo-base"><strong>Reservas de los bancos</strong>Están en la base, pero no en la oferta monetaria</div>
+											<div class="bo-caja bo-ambas"><strong>Efectivo en manos del público</strong>Está en las dos</div>
+											<div class="bo-caja bo-solo-oferta"><strong>Depósitos a la vista</strong>Están en la oferta monetaria, pero no en la base</div>
+										</div>
+										<div class="bo-fila bo-etq bo-abajo"><span class="bo-oferta">Oferta monetaria (M1)</span></div>
+									</div>
+
+									<h3>La oferta monetaria y la tasa de interés</h3>
+									<p>La cantidad de dinero no importa por sí misma, sino por su efecto sobre su precio: la tasa de interés. Dada la demanda de dinero, si aumenta la oferta monetaria, la tasa de interés baja; si se reduce, sube. Y como vimos en la 6A, tasas más bajas estimulan la inversión y tasas más altas premian el ahorro.</p>
+									<p>Pero hay un límite. La <strong>teoría cuantitativa del dinero</strong> dice que, si aumenta la cantidad de dinero sin que aumente la cantidad de bienes, ese dinero adicional empuja todos los precios hacia arriba: más dinero persiguiendo la misma cantidad de bienes es inflación.</p>
+
+									<h2>¿De dónde sale el dinero?</h2>
+									<p>Durante mucho tiempo, los bancos privados emitían sus propios billetes, respaldados con sus reservas de oro y plata. Eso tenía dos problemas: el riesgo de que emitieran más de lo que podían respaldar, con estafas y crisis, y que nada garantizaba que la cantidad de dinero correspondiera a lo que necesitaba la economía. Por eso la emisión se concentró en los <strong>bancos centrales</strong>, que tienen el derecho exclusivo de emitir dinero. Con el dinero fiduciario, ya no necesitan respaldo en oro: deben decidir cuánto emitir según la liquidez que necesita la economía, buscando a la vez crecimiento y estabilidad de precios.</p>
+
+									<h3>Los bancos también crean dinero</h3>
+									<p>Los bancos comerciales ya no emiten billetes, pero sí tienen un poder indirecto para crear dinero. Reciben depósitos, guardan una parte como reserva (el <strong>encaje</strong>) y prestan el resto. Quien recibe el préstamo lo gasta; quien recibe ese pago lo deposita en otro banco; ese banco guarda una parte y presta el resto, y así sucesivamente. Cada vuelta crea nuevos depósitos. Es el <strong>multiplicador bancario</strong>.</p>
+									<p>Si el encaje es <em>e</em> y el depósito inicial es <em>d</em>, la suma de todos los depósitos es d + d(1 − e) + d(1 − e)² + …, una serie que converge a <strong>d / e</strong>. Con un encaje de 10%, un depósito de ₡100 000 puede terminar convertido en ₡1 000 000 de dinero bancario.</p>
+
+									<div class="simulador">
+										<p class="oada-tit">Simulador del multiplicador bancario</p>
+										<div class="sim-controles">
+											<div><label for="simDep">Depósito inicial (colones)</label><input type="number" id="simDep" value="100000" min="1000" step="1000"></div>
+											<div class="sim-slider"><label for="simEnc">Encaje: <strong id="simEncTxt">10%</strong></label><input type="range" id="simEnc" min="5" max="50" step="1" value="10"></div>
+										</div>
+										<div style="margin: 10px 0;"><canvas id="simChart" style="width: 100%; height: 300px;"></canvas></div>
+										<div class="sim-resultados">
+											<div>Multiplicador (1 / encaje): <strong id="simMult">10,0</strong></div>
+											<div>Dinero bancario total: <strong id="simTotal">₡1 000 000</strong></div>
+											<div>Después de 10 vueltas ya se creó: <strong id="simDiez">₡651 322</strong></div>
+										</div>
+										<p class="oada-texto" id="simTexto"></p>
+									</div>
+									<p>El multiplicador real es menor, porque la gente se queda con parte de su dinero en efectivo y los bancos a veces guardan más reservas de las exigidas. Y funciona también en reversa: si la gente se asusta y saca su dinero de los bancos para guardarlo en el colchón, cada colón retirado reduce varias veces la liquidez de la economía.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p>(1) Mientras mayor sea el encaje que los bancos deben guardar, ¿el multiplicador es mayor o menor? (2) Si el encaje es de 10% y una persona deposita ₡100 000, ¿cuánto puede llegar a aumentar la oferta monetaria? ¿Cuánto vale el multiplicador? (3) ¿Por qué la oferta monetaria es mayor que la base monetaria?</p>
+										</div>
+									</div>
+
+									<h3>El riesgo de pánico bancario</h3>
+									<p>Normalmente, poca gente retira su dinero al mismo tiempo, y las reservas alcanzan. Pero si por alguna razón la gente empieza a desconfiar de un banco, todos quieren sacar sus depósitos a la vez, el banco no tiene suficientes reservas y se produce un <strong>pánico bancario</strong>, que puede contagiar a todo el sistema. Por eso existen la regulación y las herramientas del banco central.</p>
+
+									<h2>Las herramientas del Banco Central</h2>
+									<p>1. <strong>Capital reglamentario y garantía de depósitos.</strong> A los bancos se les exige un capital mínimo que respalde sus deudas, para que no asuman riesgos excesivos. Además, desde 2021 funciona en Costa Rica el Fondo de Garantía de Depósitos (Ley 9816), que devuelve hasta ₡<span data-dato="garantia_monto">6 000 000</span> por persona y por entidad si una entidad quiebra. El Banco Nacional y el Banco de Costa Rica, además, tienen la garantía ilimitada del Estado.</p>
+									<p>2. <strong>El encaje mínimo legal.</strong> Es el porcentaje de los depósitos que los bancos deben guardar como reserva en el Banco Central. Hoy es de <span data-dato="encaje_colones">15%</span> en colones y <span data-dato="encaje_dolares">15%</span> en moneda extranjera. Un encaje más bajo permite prestar más y estimula la economía; uno más alto la frena. Los bancos que no alcanzan el encaje pueden pedir prestado a otros en el mercado interbancario.</p>
+									<p>3. <strong>Prestamista de última instancia.</strong> Si un banco tiene problemas de liquidez y nadie le presta, puede acudir al Banco Central, que le presta con garantías, a una tasa más alta y con condiciones para que resuelva su situación.</p>
+									<p>4. <strong>Operaciones de mercado abierto.</strong> El Banco Central compra o vende títulos, como los Bonos de Estabilización Monetaria (BEM). Al comprar, inyecta dinero y baja las tasas de interés; al vender, recoge dinero y las sube. ¿Por qué no le compra directamente su deuda al gobierno? Porque era muy tentador "imprimir" cada vez que el gobierno necesitaba plata, y eso generaba inflación. Por eso en muchos países los bancos centrales son autónomos y los gobiernos deben colocar su deuda en el mercado.</p>
+									<p>5. <strong>La Tasa de Política Monetaria (TPM).</strong> Hoy es el instrumento principal. Es una tasa de interés a un día que el Banco Central usa como objetivo en el <strong>Mercado Integrado de Liquidez (MIL)</strong>, donde bancos, fondos y puestos de bolsa se prestan dinero de un día para otro. El Banco Central mantiene la tasa del mercado dentro de un corredor: presta a la tasa de su facilidad de crédito (<span data-dato="facilidad_credito">3.50%</span>) y recibe depósitos a la tasa de su facilidad de depósito (<span data-dato="facilidad_deposito">2.00%</span>). Si sube la TPM, indica que quiere retirar liquidez porque teme que la inflación supere la meta; si la baja, que hay espacio para más liquidez sin riesgo de inflación.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p>(1) Si el Banco Central cree que la oferta monetaria es excesiva y puede subir los precios, ¿debería subir o bajar el encaje? ¿Comprar o vender Bonos de Estabilización Monetaria? (2) ¿Cuáles de estas medidas estimulan la demanda agregada: inyectar dinero con operaciones en el MIL, subir la TPM, una apreciación del colón, bajar el encaje mínimo legal?</p>
+										</div>
+									</div>
+
+									<h3>El señoreaje</h3>
+									<p>Como es el único que puede emitir dinero, el Banco Central gana algo que nadie más puede ganar: la diferencia entre lo que le cuesta fabricar un billete y su valor. Un billete de ₡10 000 le costó unos ₡<span data-dato="costo_billete_10000">72.8</span>, y uno de ₡1 000 de polímero, ₡<span data-dato="costo_billete_1000">48.28</span>. Esa diferencia se llama <strong>señoreaje</strong>. A veces pasa lo contrario: fabricar una moneda de ₡5 cuesta ₡<span data-dato="costo_moneda_5">6.31</span>, más de lo que vale.</p>
+									<p>El Banco Central cambia la cantidad de dinero cuando le presta al gobierno (algo poco frecuente), cuando ofrece recursos en el MIL, cuando compra dólares para estabilizar el tipo de cambio, cuando paga sus propios gastos y cuando tiene pérdidas. Y conviene recordar que el Banco Central no es "el nervio y motor de la economía": puede facilitar o frenar, pero no crea por sí solo la capacidad productiva.</p>
+
+									<h2>La política monetaria en Costa Rica</h2>
+									<div style="flex: 1; margin: 10px;">
+										<canvas id="tpmChart" style="width: 100%; height: 340px;"></canvas>
+										<p style="font-size: 12px; color: #888; margin: 4px 0 0;">La franja es el rango meta del BCCR (3% ± 1 punto). *Último año: TPM vigente e inflación interanual más reciente.</p>
+									</div>
+									<p>En 2020, durante la pandemia, el Banco Central bajó la TPM hasta 0,75% para abaratar el crédito. En 2022 la inflación se disparó, por el alza internacional del petróleo y los alimentos, y llegó a 12,13% en agosto; el Banco Central subió la TPM hasta 9%. Desde marzo de 2023 la ha venido bajando, y hoy está en <strong><span data-dato="tpm_actual">2.75%</span></strong> (desde el <span data-dato="tpm_fecha">27 de noviembre de 2026</span>).</p>
+									<p>Pero la inflación cayó más de lo esperado: a <span data-dato="inflacion_ultima_mes">octubre de 2026</span> acumulaba <span data-dato="meses_bajo_meta">42</span> meses por debajo del rango meta, con varios meses de deflación. Esto abrió un debate. Algunos analistas, y el propio FMI, han considerado que la política monetaria se mantuvo demasiado restrictiva y que las tasas debieron bajar más rápido. El Banco Central ha argumentado que buena parte de la baja inflación se debió a choques externos, como la caída de los precios de las materias primas y la apreciación del colón, sobre los que la política monetaria tiene poca capacidad de acción, y que su postura ha estado cerca de la neutralidad.</p>
+
+									<h3>La política monetaria frente a las brechas</h3>
+									<p>La política monetaria afecta la demanda agregada a través de una cadena:</p>
+									<div class="cadena">
+										<div class="cadena-fila"><span class="cadena-tag exp">Expansiva</span><span>Más dinero</span><i>→</i><span>Baja la tasa de interés</span><i>→</i><span>Sube la inversión</span><i>→</i><span>Sube la demanda agregada</span><i>→</i><span>Suben el ingreso y el consumo</span></div>
+										<div class="cadena-fila"><span class="cadena-tag con">Contractiva</span><span>Menos dinero</span><i>→</i><span>Sube la tasa de interés</span><i>→</i><span>Baja la inversión</span><i>→</i><span>Baja la demanda agregada</span><i>→</i><span>Bajan el ingreso y el consumo</span></div>
+									</div>
+									<p>Por eso, cuando la economía está por debajo de su potencial (brecha recesiva, con desempleo y baja inflación), el Banco Central tiende a bajar las tasas para estimular la demanda. Y cuando está por encima (brecha inflacionaria), tiende a subirlas para frenarla.</p>
+									<div class="oada">
+										<div class="oada-botones" id="polBotones">
+											<button type="button" data-caso="rec" class="activo">Brecha recesiva</button>
+											<button type="button" data-caso="inf">Brecha inflacionaria</button>
+											<button type="button" data-caso="aplicar" class="aplicar">Aplicar la política monetaria</button>
+										</div>
+										<div style="max-width: 680px; margin: 10px auto;"><canvas id="polChart" style="width: 100%; height: 430px;"></canvas></div>
+										<p class="oada-texto" id="polTexto"></p>
+									</div>
+
+									<h3>La estanflación y las metas de inflación</h3>
+									<p>En los años setenta, la crisis del petróleo produjo algo que la teoría no esperaba: alto desempleo y alta inflación al mismo tiempo. Se le llamó <strong>estanflación</strong>, y puso a la política monetaria en un dilema: bajar tasas para el empleo empeoraba la inflación, y subirlas para la inflación empeoraba el desempleo. Aquella experiencia marcó la política monetaria posterior, que se volvió mucho más antiinflacionaria. Hoy la mayoría de los bancos centrales, incluido el de Costa Rica desde 2018, trabajan con <strong>metas de inflación</strong>: anuncian la inflación que buscan (en Costa Rica, <span data-dato="meta_inflacion">3%</span> ± 1 punto) y diseñan su política para alcanzarla. Sus críticos señalan que eso ha sesgado la política hacia la rigurosidad más que hacia el crecimiento.</p>
+
+									<h3>¿El dinero es mágico o neutral?</h3>
+									<p>En el corto plazo, si hay recursos ociosos, una expansión monetaria puede aumentar la producción y reducir el desempleo. Pero el dinero no es mágico. En el largo plazo, cuando todos los precios y salarios se ajustan, más dinero no aumenta la capacidad productiva de la economía, que depende del capital, el trabajo y la tecnología que vimos en la 5B. Por eso se dice que, en el largo plazo, <strong>el dinero es neutral</strong>: echar más dinero a la calle cuando hay pleno empleo solo infla los precios, no hace crecer la economía.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p>En periodos inflacionarios, ¿la demanda agregada está por encima o por debajo de la producción de pleno empleo? ¿Qué tipo de política monetaria correspondería aplicar? Con la inflación de Costa Rica de los últimos años, ¿qué habría recomendado usted al Banco Central?</p>
+										</div>
+									</div>
+
+						<div class="references-section" style="margin-top: 50px; border-top: 1px solid #eee; padding-top: 20px;">
+							<div class="row">
+								<div class="col-md-8">
+									<h3>Bibliografía</h3>
+									<ul class="references-list" style="list-style-type: none; padding-left: 0;">
+										<li style="margin-bottom: 10px;">
+											<span style="font-weight: bold;">Sequeira-Benavides, E. (2023).</span>
+											<span>Política monetaria en Costa Rica.</span>
+										</li>
+									</ul>
+									<p style="font-size: 13px;">Datos: Tasa de Política Monetaria, encaje, corredor de tasas, Fondo de Garantía de Depósitos y costos de fabricación de numerario: Banco Central de Costa Rica. Inflación: INEC. Los datos de esta página se actualizan desde el archivo <a href="datos/6B-datos.xlsx">6B-datos.xlsx</a>.</p>
+								</div>
+							</div>
+							<div class="nav-temas">
+								<a href="XE0156-6A.html" class="btn btn-outline-secondary btn-lg">← Tema anterior</a>
+								<a href="docs/6B-El dinero y la política monetaria.pdf" target="_blank" class="btn btn-primary btn-pdf"><i class="icon-file-pdf"></i> Ver presentación (PDF)</a>
+								<a href="docs/6C-La política fiscal y la deuda.pdf" class="btn btn-outline-secondary btn-lg" target="_blank">Siguiente tema →</a>
+							</div>
+						</div>
+
+						<script>
+						(function () {
+							var NAVY = '#1f345c', VINO = '#7A1828', TURQ = '#004350';
+							var leyendaLinea = { usePointStyle: true, pointStyle: 'line', pointStyleWidth: 26, font: { size: 12 } };
+							function titulo(t) { return { display: true, text: t, font: { size: 16, weight: 'bold' } }; }
+							function lin(f, a, b, paso) { var d = []; for (var x = a; x <= b + 1e-9; x += (paso || 1)) d.push({ x: x, y: f(x) }); return d; }
+							function miles(v) { return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+							// ---------- Simulador del multiplicador ----------
+							var simChart = null;
+							function simular() {
+								var d = Math.max(0, parseFloat(document.getElementById('simDep').value) || 0), e = (+document.getElementById('simEnc').value) / 100;
+								document.getElementById('simEncTxt').textContent = Math.round(e * 100) + '%';
+								var rondas = [], acum = 0, dep = d;
+								for (var i = 1; i <= 10; i++) { rondas.push(dep); acum += dep; dep = dep * (1 - e); }
+								var total = d / e;
+								document.getElementById('simMult').textContent = (1 / e).toFixed(1);
+								document.getElementById('simTotal').textContent = '₡' + miles(total);
+								document.getElementById('simDiez').textContent = '₡' + miles(acum);
+								document.getElementById('simTexto').textContent = 'Cada barra es un nuevo depósito: el banco guarda ' + Math.round(e * 100) + '% como encaje y presta el ' + Math.round((1 - e) * 100) + '% restante, que vuelve al sistema como un depósito más pequeño. Con un encaje más alto, las barras se achican más rápido y se crea menos dinero.';
+								var labels = rondas.map(function (_, i) { return i === 0 ? 'Depósito inicial' : 'Vuelta ' + (i + 1); });
+								var reservas = rondas.map(function (r) { return r * e; }), prestamos = rondas.map(function (r) { return r * (1 - e); });
+								if (!simChart) {
+									simChart = new Chart(document.getElementById('simChart').getContext('2d'), {
+										type: 'bar',
+										data: { labels: labels, datasets: [
+											{ label: 'Se guarda como encaje', data: reservas, backgroundColor: 'rgba(31, 52, 92, 0.75)', stack: 's', borderWidth: 0 },
+											{ label: 'Se presta (y vuelve como nuevo depósito)', data: prestamos, backgroundColor: 'rgba(64, 160, 170, 0.55)', stack: 's', borderWidth: 0 }
+										] },
+										options: { maintainAspectRatio: false, animation: { duration: 300 },
+											plugins: { title: titulo('Depósitos en cada vuelta del multiplicador'), legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } }, tooltip: { callbacks: { label: function (it) { return it.dataset.label + ': ₡' + miles(it.raw); } } } },
+											scales: { x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, font: { size: 11 } } }, y: { stacked: true, beginAtZero: true, ticks: { callback: function (v) { return '₡' + miles(v); } } } } }
+									});
+								} else {
+									simChart.data.labels = labels; simChart.data.datasets[0].data = reservas; simChart.data.datasets[1].data = prestamos; simChart.update();
+								}
+							}
+							['simDep', 'simEnc'].forEach(function (id) { var el = document.getElementById(id); el.addEventListener('input', simular); el.addEventListener('change', simular); });
+
+							// ---------- Política frente a brechas ----------
+							function tramo(f) { return lin(f, 50, 150, 0.5).filter(function (p) { return p.y >= 28 && p.y <= 178; }); }
+							function curvas(ad, as, estilo) {
+								var c = estilo === 'viejo' ? { da: 'rgba(122,24,40,0.3)', oa: 'rgba(31,52,92,0.3)', w: 2, dash: [6, 4] } : { da: VINO, oa: NAVY, w: 2.5, dash: [] };
+								var pre = estilo === 'viejo' ? '_' : '';
+								return [
+									{ label: pre + 'Demanda agregada', data: tramo(function (y) { return ad - 2.2 * y; }), borderColor: c.da, borderWidth: c.w, borderDash: c.dash, pointRadius: 0 },
+									{ label: pre + 'Oferta agregada de corto plazo', data: tramo(function (y) { return as + 1.6 * y; }), borderColor: c.oa, borderWidth: c.w, borderDash: c.dash, pointRadius: 0 }
+								];
+							}
+							var polChart = new Chart(document.getElementById('polChart').getContext('2d'), {
+								type: 'line', data: { datasets: [] },
+								options: { maintainAspectRatio: false, animation: { duration: 500 },
+									plugins: { title: titulo('Política monetaria y producción potencial'), legend: { position: 'bottom', labels: Object.assign({}, leyendaLinea, { filter: function (i) { return i.text.charAt(0) !== '_'; } }) }, tooltip: { enabled: false } },
+									scales: { x: { type: 'linear', min: 40, max: 160, title: { display: true, text: 'PIB real (Y)' }, ticks: { display: false } }, y: { min: 0, max: 200, title: { display: true, text: 'Nivel de precios (P)' }, ticks: { display: false } } } },
+								plugins: [{ id: 'polLbl', afterDatasetsDraw: function (c) {
+									var x = c.scales.x, y = c.scales.y, ctx = c.ctx, ptos = c.$puntos || []; ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+									ptos.forEach(function (p) { ctx.beginPath(); ctx.moveTo(x.getPixelForValue(40), y.getPixelForValue(p.P)); ctx.lineTo(x.getPixelForValue(p.Y), y.getPixelForValue(p.P)); ctx.lineTo(x.getPixelForValue(p.Y), y.getPixelForValue(0)); ctx.stroke(); });
+									ctx.setLineDash([]); ctx.font = '13px Arial'; ctx.textBaseline = 'middle';
+									ptos.forEach(function (p) { var tx = x.getPixelForValue(p.Y) + 24, ty = y.getPixelForValue(p.P), w = ctx.measureText(p.n).width; ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(tx - 4, ty - 10, w + 8, 20); ctx.fillStyle = '#23394a'; ctx.textAlign = 'left'; ctx.fillText(p.n, tx, ty); });
+									ctx.textBaseline = 'alphabetic';
+									c.data.datasets.forEach(function (ds) { if (ds.label.charAt(0) === '_' || ds.data.length < 3) return; var u = ds.data[ds.data.length - 1]; ctx.fillStyle = ds.borderColor; ctx.font = 'bold 12px Arial'; ctx.textAlign = 'left'; ctx.fillText(ds.label.indexOf('Demanda') === 0 ? 'DA' : (ds.label.indexOf('Oferta agregada de corto') === 0 ? 'OA' : ''), x.getPixelForValue(u.x) + 6, y.getPixelForValue(u.y) + 4); });
+									ctx.textAlign = 'center'; ctx.fillStyle = '#6E5C88'; ctx.font = '12px Arial'; ctx.fillText('Producción potencial', x.getPixelForValue(100), y.getPixelForValue(190));
+									ctx.restore();
+								} }]
+							});
+							var estado = 'rec', aplicado = false, AS = -60, B = { eq: 320, rec: 282, inf: 358 };
+							function eq(ad) { var Y = (ad - AS) / 3.8; return { Y: Y, P: AS + 1.6 * Y }; }
+							function pintarPol() {
+								var ad0 = B[estado], e0 = eq(ad0), sets, pts, txt;
+								var oalp = { label: 'Oferta agregada de largo plazo', data: [{ x: 100, y: 22 }, { x: 100, y: 182 }], borderColor: '#6E5C88', borderWidth: 2.5, pointRadius: 0 };
+								if (!aplicado) {
+									sets = curvas(ad0, AS); e0.n = estado === 'rec' ? 'Desempleo' : 'Presión inflacionaria'; pts = [e0];
+									txt = estado === 'rec' ? 'La demanda es insuficiente: la economía produce por debajo de su potencial y hay desempleo. Pruebe aplicar la política monetaria.' : 'La demanda es excesiva: la economía produce por encima de su potencial y los precios suben. Pruebe aplicar la política monetaria.';
+								} else {
+									var e1 = eq(B.eq); e0.n = 'Antes'; e1.n = 'Después';
+									sets = curvas(ad0, AS, 'viejo').concat(curvas(B.eq, AS)); pts = [e0, e1];
+									txt = estado === 'rec' ? 'Política expansiva: el Banco Central baja la TPM, se abarata el crédito, aumentan la inversión y el consumo, y la demanda agregada se desplaza a la derecha hasta la producción potencial. Se cierra la brecha, aunque los precios suben un poco.' : 'Política contractiva: el Banco Central sube la TPM, se encarece el crédito, se frenan la inversión y el consumo, y la demanda agregada se desplaza a la izquierda hasta la producción potencial. Se cierra la brecha y bajan las presiones sobre los precios.';
+								}
+								sets.push(oalp);
+								sets.push({ label: '_eq', data: pts.map(function (p) { return { x: p.Y, y: p.P }; }), backgroundColor: pts.map(function (p, i) { return aplicado && i === 0 ? '#999' : '#23394a'; }), borderColor: 'transparent', pointRadius: 5, showLine: false });
+								polChart.data.datasets = sets; polChart.$puntos = pts; polChart.update();
+								document.getElementById('polTexto').textContent = txt;
+								document.querySelector('#polBotones .aplicar').textContent = aplicado ? 'Volver a la brecha' : (estado === 'rec' ? 'Aplicar política expansiva' : 'Aplicar política contractiva');
+							}
+							document.querySelectorAll('#polBotones button').forEach(function (b) {
+								b.addEventListener('click', function () {
+									var c = b.getAttribute('data-caso');
+									if (c === 'aplicar') { aplicado = !aplicado; }
+									else { estado = c; aplicado = false; document.querySelectorAll('#polBotones button:not(.aplicar)').forEach(function (x) { x.classList.remove('activo'); }); b.classList.add('activo'); }
+									pintarPol();
+								});
+							});
+							pintarPol();
+
+							// ---------- Datos del Excel ----------
+							var RESPALDO = {
+								general: { tpm_actual: 2.75, tpm_fecha: '27 de noviembre de 2026', facilidad_credito: 3.50, facilidad_deposito: 2.00, meta_inflacion: 3, inflacion_ultima: 0.55, inflacion_ultima_mes: 'octubre de 2026', meses_bajo_meta: 42, encaje_colones: 15, encaje_dolares: 15, garantia_monto: 6000000, costo_billete_10000: 72.8, costo_billete_1000: 48.28, costo_moneda_5: 6.31 },
+								serie: [['2019',2.75,1.52],['2020',0.75,0.89],['2021',1.25,3.30],['2022',9.00,7.88],['2023',6.00,-1.77],['2024',4.00,0.84],['2025',3.25,-1.23],['2026*',2.75,0.55]]
+							};
+							function num(v) { if (v === null || v === undefined || v === '') return null; var n = (typeof v === 'number') ? v : parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+							function pct(v, d) { var n = num(v); return n === null ? '–' : n.toFixed(d === undefined ? 2 : d) + '%'; }
+							function filas(wb, nombre) {
+								var ws = wb.Sheets[nombre]; if (!ws) return [];
+								var todas = XLSX.utils.sheet_to_json(ws, { header: 1, blankrows: true }), out = [];
+								for (var i = 1; i < todas.length; i++) { var f = todas[i]; if (!f || f[0] === undefined || f[0] === null || String(f[0]).trim() === '') break; out.push(f); }
+								return out;
+							}
+							function desdeExcel(wb) {
+								var g = {}; filas(wb, 'General').forEach(function (f) { g[String(f[0]).trim()] = (f[1] === undefined ? '' : f[1]); });
+								return { general: g, serie: filas(wb, 'TPMInflacion').map(function (f) { return [String(f[0]).trim(), num(f[1]), num(f[2])]; }) };
+							}
+							function aplicar(D) {
+								var g = D.general;
+								var v = { tpm_actual: pct(g.tpm_actual), tpm_fecha: g.tpm_fecha, facilidad_credito: pct(g.facilidad_credito), facilidad_deposito: pct(g.facilidad_deposito), meta_inflacion: pct(g.meta_inflacion, 0),
+									inflacion_ultima_mes: g.inflacion_ultima_mes, meses_bajo_meta: g.meses_bajo_meta, encaje_colones: pct(g.encaje_colones, 0), encaje_dolares: pct(g.encaje_dolares, 0),
+									garantia_monto: num(g.garantia_monto) !== null ? miles(num(g.garantia_monto)) : '', costo_billete_10000: g.costo_billete_10000, costo_billete_1000: g.costo_billete_1000, costo_moneda_5: g.costo_moneda_5 };
+								document.querySelectorAll('[data-dato]').forEach(function (el) { var k = el.getAttribute('data-dato'); if (v[k] !== undefined && v[k] !== null && v[k] !== '') el.textContent = v[k]; });
+								var enc = num(g.encaje_colones); if (enc) { document.getElementById('simEnc').value = Math.round(enc); }
+								simular();
+								var s = D.serie, mt = num(g.meta_inflacion) || 3;
+								new Chart(document.getElementById('tpmChart').getContext('2d'), {
+									type: 'line',
+									data: { labels: s.map(function (f) { return f[0]; }), datasets: [
+										{ label: '_techo', data: s.map(function () { return mt + 1; }), borderColor: 'rgba(0,0,0,0)', backgroundColor: 'rgba(64, 160, 170, 0.15)', pointRadius: 0, fill: '+1' },
+										{ label: '_piso', data: s.map(function () { return mt - 1; }), borderColor: 'rgba(0,0,0,0)', pointRadius: 0, fill: false },
+										{ label: 'Tasa de Política Monetaria (al cierre del año)', data: s.map(function (f) { return f[1]; }), borderColor: NAVY, backgroundColor: NAVY, borderWidth: 2.5, pointRadius: 4, tension: 0 },
+										{ label: 'Inflación (diciembre a diciembre)', data: s.map(function (f) { return f[2]; }), borderColor: VINO, backgroundColor: VINO, borderWidth: 2.5, pointRadius: 4, tension: 0 }
+									] },
+									options: { maintainAspectRatio: false,
+										plugins: { title: titulo('Costa Rica: TPM e inflación, ' + s[0][0] + '-' + s[s.length - 1][0].replace('*', '')), legend: { position: 'bottom', labels: Object.assign({}, leyendaLinea, { filter: function (i) { return i.text.charAt(0) !== '_'; } }) },
+											tooltip: { filter: function (i) { return i.datasetIndex > 1; }, callbacks: { label: function (it) { return it.dataset.label.split(' (')[0] + ': ' + it.raw.toFixed(2) + '%'; } } } },
+										scales: { y: { ticks: { callback: function (v) { return v + '%'; } } } } }
+								});
+							}
+							function respaldo(motivo) {
+								var aviso = document.getElementById('avisoDatos');
+								aviso.textContent = 'No se pudo leer el archivo de datos actualizado; se muestran los datos de respaldo.'; aviso.style.display = 'block';
+								if (window.console) console.warn('6B: usando datos de respaldo', motivo);
+								aplicar(RESPALDO);
+							}
+							if (typeof XLSX === 'undefined' || !window.fetch) { respaldo('sin XLSX/fetch'); return; }
+							fetch('datos/6B-datos.xlsx?t=' + Date.now(), { cache: 'no-store' })
+								.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+								.then(function (buf) { var D = desdeExcel(XLSX.read(buf, { type: 'array' })); if (!D.serie.length) throw new Error('Excel incompleto'); aplicar(D); })
+								.catch(respaldo);
+						})();
+						</script>
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- jQuery -->
+	<script src="js/jquery.min.js"></script>
+	<!-- jQuery Easing -->
+	<script src="js/jquery.easing.1.3.js"></script>
+	<!-- Bootstrap -->
+	<script src="js/bootstrap.min.js"></script>
+	<!-- Waypoints -->
+	<script src="js/jquery.waypoints.min.js"></script>
+	<!-- Owl Carousel -->
+	<script src="js/owl.carousel.min.js"></script>
+	<!-- Magnific Popup -->
+	<script src="js/jquery.magnific-popup.min.js"></script>
+	<script src="js/magnific-popup-options.js"></script>
+
+	<!-- Main JS (Do not remove) -->
+	<script src="js/main.js"></script>
+
+	</body>
+</html>
+

@@ -1797,3 +1797,31 @@ html, body { max-width: 100%; overflow-x: hidden; }
 #colorlib-work .oada-botones button:hover { border-color: #1f345c; }
 #colorlib-work .oada-botones button.activo { background: #1f345c; color: #fff; border-color: #1f345c; }
 #colorlib-work .oada-texto { font-size: 14px; margin: 6px 0 0; min-height: 3em; }
+/* 6B */
+#colorlib-work .base-oferta { margin: 20px auto 30px; max-width: 760px; }
+#colorlib-work .bo-cajas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+#colorlib-work .bo-caja { border-radius: 6px; padding: 12px; font-size: 13px; line-height: 1.5; color: #555; text-align: center; }
+#colorlib-work .bo-caja strong { display: block; color: #23394a; font-size: 14px; margin-bottom: 4px; }
+#colorlib-work .bo-solo-base { background: rgba(31, 52, 92, 0.08); border: 1px solid rgba(31, 52, 92, 0.35); }
+#colorlib-work .bo-ambas { background: rgba(110, 92, 136, 0.10); border: 1px solid rgba(110, 92, 136, 0.45); }
+#colorlib-work .bo-solo-oferta { background: rgba(0, 67, 80, 0.08); border: 1px solid rgba(0, 67, 80, 0.35); }
+#colorlib-work .bo-etq { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+#colorlib-work .bo-etq span { grid-column: 1 / span 2; border-bottom: 2px solid rgba(31, 52, 92, 0.5); text-align: center; font-size: 13px; font-weight: bold; color: #1f345c; margin: 0 0 8px; padding-bottom: 2px; }
+#colorlib-work .bo-etq.bo-abajo span { grid-column: 2 / span 2; border-bottom: 0; border-top: 2px solid rgba(0, 67, 80, 0.5); color: #004350; margin: 8px 0 0; padding: 2px 0 0; }
+@media (max-width: 600px) { #colorlib-work .bo-caja { font-size: 12px; padding: 8px; } }
+#colorlib-work .simulador { border: 1px solid rgba(31, 52, 92, 0.15); border-radius: 6px; padding: 16px 18px; margin: 20px 0; background: #fff; }
+#colorlib-work .sim-controles { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: end; max-width: 640px; }
+#colorlib-work .sim-controles label { display: block; font-size: 13px; color: #23394a; margin-bottom: 4px; }
+#colorlib-work .sim-controles input[type=number] { width: 100%; padding: 6px 8px; border: 1px solid rgba(0,0,0,0.2); border-radius: 4px; font-size: 14px; }
+#colorlib-work .sim-controles input[type=range] { width: 100%; accent-color: #1f345c; }
+#colorlib-work .sim-resultados { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; color: #23394a; }
+#colorlib-work .sim-resultados strong { color: #1f345c; }
+@media (max-width: 600px) { #colorlib-work .sim-controles { grid-template-columns: 1fr; } }
+#colorlib-work .cadena { margin: 14px 0 20px; display: flex; flex-direction: column; gap: 10px; }
+#colorlib-work .cadena-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
+#colorlib-work .cadena-fila span { margin: 0; border: 1px solid rgba(0,0,0,0.12); background: #fff; border-radius: 4px; padding: 4px 8px; color: #23394a; }
+#colorlib-work .cadena-fila i { font-style: normal; color: #999; }
+#colorlib-work .cadena-fila .cadena-tag { color: #fff; font-weight: bold; border: 0; min-width: 90px; text-align: center; }
+#colorlib-work .cadena-tag.exp { background: #004350; }
+#colorlib-work .cadena-tag.con { background: #7A1828; }
+#colorlib-work .oada-botones button.aplicar { border-color: #7A1828; color: #7A1828; font-weight: bold; }
