@@ -347,7 +347,7 @@
 								});
 							}
 
-							// DA: P = ad - 2.5Y ; OA: P = as + 2.5Y ; equilibrio Y = (ad - as)/5, P = (ad + as)/2
+							// DA: P = ad - 2.2Y ; OA: P = as + 1.6Y ; equilibrio Y = (ad - as)/3.8, P = (ad + as)/2
 							function grafOADA(id, tituloTxt, conOALP) {
 								var chart = new Chart(document.getElementById(id).getContext('2d'), {
 									type: 'line', data: { datasets: [] },
@@ -358,36 +358,38 @@
 										var x = c.scales.x, y = c.scales.y, ctx = c.ctx, ptos = c.$puntos || []; ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(0,0,0,0.3)';
 										ptos.forEach(function (p) { ctx.beginPath(); ctx.moveTo(x.getPixelForValue(40), y.getPixelForValue(p.P)); ctx.lineTo(x.getPixelForValue(p.Y), y.getPixelForValue(p.P)); ctx.lineTo(x.getPixelForValue(p.Y), y.getPixelForValue(0)); ctx.stroke(); });
 										ctx.setLineDash([]); ctx.font = '12px Arial'; ctx.fillStyle = '#23394a';
-										ctx.font = '13px Arial'; ctx.textBaseline = 'middle'; ptos.forEach(function (p) { var tx = x.getPixelForValue(p.Y) + 14, ty = y.getPixelForValue(p.P), w = ctx.measureText(p.n).width; ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(tx - 4, ty - 10, w + 8, 20); ctx.fillStyle = '#23394a'; ctx.textAlign = 'left'; ctx.fillText(p.n, tx, ty); }); ctx.textBaseline = 'alphabetic';
-										if (conOALP) { ctx.textAlign = 'center'; ctx.fillStyle = '#6E5C88'; ctx.fillText('Producción potencial', x.getPixelForValue(100), y.getPixelForValue(193)); }
+										ctx.font = '13px Arial'; ctx.textBaseline = 'middle'; ptos.forEach(function (p) { var tx = x.getPixelForValue(p.Y) + 24, ty = y.getPixelForValue(p.P), w = ctx.measureText(p.n).width; ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(tx - 4, ty - 10, w + 8, 20); ctx.fillStyle = '#23394a'; ctx.textAlign = 'left'; ctx.fillText(p.n, tx, ty); }); ctx.textBaseline = 'alphabetic';
+										c.data.datasets.forEach(function (ds) { if (ds.label.charAt(0) === '_' || !ds.data.length || ds.data.length < 3) return; var u = ds.data[ds.data.length - 1]; ctx.fillStyle = ds.borderColor; ctx.font = 'bold 12px Arial'; ctx.textAlign = 'left'; ctx.fillText(ds.label.indexOf('Demanda') === 0 ? 'DA' : (ds.label.indexOf('Oferta agregada de corto') === 0 ? 'OA' : ''), x.getPixelForValue(u.x) + 6, y.getPixelForValue(u.y) + 4); });
+										if (conOALP) { ctx.textAlign = 'center'; ctx.fillStyle = '#6E5C88'; ctx.fillText('Producción potencial', x.getPixelForValue(100), y.getPixelForValue(190)); }
 										ctx.restore();
 									} }]
 								});
 								return chart;
 							}
+							function tramo(f) { return lin(f, 50, 150, 0.5).filter(function (p) { return p.y >= 28 && p.y <= 178; }); }
 							function curvas(ad, as, estilo) {
 								var c = estilo === 'viejo' ? { da: 'rgba(122,24,40,0.3)', oa: 'rgba(31,52,92,0.3)', w: 2, dash: [6, 4] } : { da: '#7A1828', oa: NAVY, w: 2.5, dash: [] };
 								var pre = estilo === 'viejo' ? '_' : '';
 								return [
-									{ label: pre + 'Demanda agregada', data: lin(function (y) { return ad - 2.5 * y; }, 40, 160, 2).filter(function (p) { return p.y >= 0 && p.y <= 200; }), borderColor: c.da, borderWidth: c.w, borderDash: c.dash, pointRadius: 0 },
-									{ label: pre + 'Oferta agregada de corto plazo', data: lin(function (y) { return as + 2.5 * y; }, 40, 160, 2).filter(function (p) { return p.y >= 0 && p.y <= 200; }), borderColor: c.oa, borderWidth: c.w, borderDash: c.dash, pointRadius: 0 }
+									{ label: pre + 'Demanda agregada', data: tramo(function (y) { return ad - 2.2 * y; }), borderColor: c.da, borderWidth: c.w, borderDash: c.dash, pointRadius: 0 },
+									{ label: pre + 'Oferta agregada de corto plazo', data: tramo(function (y) { return as + 1.6 * y; }), borderColor: c.oa, borderWidth: c.w, borderDash: c.dash, pointRadius: 0 }
 								];
 							}
 							var CASOS = {
-								mon_exp: [50, 0, 'El Banco Central aumenta la cantidad de dinero: bajan las tasas de interés, aumentan la inversión y el consumo, y la demanda agregada se desplaza a la derecha. Suben la producción y los precios.'],
-								mon_con: [-50, 0, 'El Banco Central reduce la cantidad de dinero: suben las tasas de interés, se frena la inversión y la demanda agregada se contrae. Bajan la producción y los precios.'],
-								fis_exp: [50, 0, 'El gobierno gasta más o cobra menos impuestos: la demanda agregada aumenta. Suben la producción y los precios.'],
-								fis_con: [-50, 0, 'El gobierno gasta menos o cobra más impuestos: la demanda agregada se contrae. Bajan la producción y los precios.'],
-								mp_baja: [0, -50, 'Bajan los precios de las materias primas: producir es más barato y la oferta agregada aumenta. Sube la producción y bajan los precios.'],
-								mp_sube: [0, 50, 'Suben los precios de las materias primas (por ejemplo, el petróleo): producir es más caro y la oferta agregada se contrae. Baja la producción y suben los precios: estanflación.'],
-								sal_sube: [0, 50, 'Suben los salarios nominales: aumentan los costos de las empresas y la oferta agregada se contrae. Baja la producción y suben los precios.'],
-								prod_sube: [0, -50, 'Aumenta la productividad de los trabajadores: con los mismos recursos se produce más y la oferta agregada aumenta. Sube la producción y bajan los precios.']
+								mon_exp: [40, 0, 'El Banco Central aumenta la cantidad de dinero: bajan las tasas de interés, aumentan la inversión y el consumo, y la demanda agregada se desplaza a la derecha. Suben la producción y los precios.'],
+								mon_con: [-40, 0, 'El Banco Central reduce la cantidad de dinero: suben las tasas de interés, se frena la inversión y la demanda agregada se contrae. Bajan la producción y los precios.'],
+								fis_exp: [40, 0, 'El gobierno gasta más o cobra menos impuestos: la demanda agregada aumenta. Suben la producción y los precios.'],
+								fis_con: [-40, 0, 'El gobierno gasta menos o cobra más impuestos: la demanda agregada se contrae. Bajan la producción y los precios.'],
+								mp_baja: [0, -40, 'Bajan los precios de las materias primas: producir es más barato y la oferta agregada aumenta. Sube la producción y bajan los precios.'],
+								mp_sube: [0, 40, 'Suben los precios de las materias primas (por ejemplo, el petróleo): producir es más caro y la oferta agregada se contrae. Baja la producción y suben los precios: estanflación.'],
+								sal_sube: [0, 40, 'Suben los salarios nominales: aumentan los costos de las empresas y la oferta agregada se contrae. Baja la producción y suben los precios.'],
+								prod_sube: [0, -40, 'Aumenta la productividad de los trabajadores: con los mismos recursos se produce más y la oferta agregada aumenta. Sube la producción y bajan los precios.']
 							};
 							function oada() {
 								var ch = grafOADA('oadaChart', 'Demanda y oferta agregadas', false);
 								function pintar(caso) {
-									var ad0 = 350, as0 = -150, ds = caso ? CASOS[caso] : [0, 0], ad1 = ad0 + ds[0], as1 = as0 + ds[1];
-									var e0 = { Y: (ad0 - as0) / 5, P: (ad0 + as0) / 2, n: 'E₀' }, e1 = { Y: (ad1 - as1) / 5, P: (ad1 + as1) / 2, n: 'E₁' };
+									var ad0 = 320, as0 = -60, ds = caso ? CASOS[caso] : [0, 0], ad1 = ad0 + ds[0], as1 = as0 + ds[1];
+									var e0 = { Y: (ad0 - as0) / 3.8, n: 'E₀' }, e1 = { Y: (ad1 - as1) / 3.8, n: 'E₁' }; e0.P = as0 + 1.6 * e0.Y; e1.P = as1 + 1.6 * e1.Y;
 									var sets = caso ? curvas(ad0, as0, 'viejo').concat(curvas(ad1, as1)) : curvas(ad0, as0);
 									var pts = caso ? [e0, e1] : [e0];
 									sets.push({ label: '_eq', data: pts.map(function (p) { return { x: p.Y, y: p.P }; }), backgroundColor: pts.map(function (p, i) { return i === 0 && caso ? '#999' : '#23394a'; }), borderColor: 'transparent', pointRadius: 5, showLine: false });
@@ -404,11 +406,12 @@
 							}
 							function brechas() {
 								var ch = grafOADA('brechaChart', 'Equilibrio de corto plazo y producción potencial', true);
-								var B = { eq: 350, rec: 300, inf: 400 };
+								var B = { eq: 320, rec: 282, inf: 358 };
 								function pintar(caso) {
-									var ad = B[caso], as = -150, e = { Y: (ad - as) / 5, P: (ad + as) / 2, n: caso === 'eq' ? 'Equilibrio' : (caso === 'rec' ? 'Desempleo' : 'Presión inflacionaria') };
+									var ad = B[caso], as = -60, e = { Y: (ad - as) / 3.8, P: 0, n: caso === 'eq' ? 'Equilibrio' : (caso === 'rec' ? 'Desempleo' : 'Presión inflacionaria') };
+									e.P = as + 1.6 * e.Y;
 									var sets = curvas(ad, as);
-									sets.push({ label: 'Oferta agregada de largo plazo', data: [{ x: 100, y: 0 }, { x: 100, y: 185 }], borderColor: '#6E5C88', borderWidth: 2.5, pointRadius: 0 });
+									sets.push({ label: 'Oferta agregada de largo plazo', data: [{ x: 100, y: 22 }, { x: 100, y: 182 }], borderColor: '#6E5C88', borderWidth: 2.5, pointRadius: 0 });
 									sets.push({ label: '_eq', data: [{ x: e.Y, y: e.P }], backgroundColor: '#23394a', borderColor: 'transparent', pointRadius: 5, showLine: false });
 									ch.data.datasets = sets; ch.$puntos = [e]; ch.update();
 								}

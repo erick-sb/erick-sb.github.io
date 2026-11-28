@@ -371,8 +371,8 @@
 										],
 										fill: false,
 										pointRadius: 5,
-										pointBackgroundColor: 'darkgreen',
-										borderColor: 'darkgreen',
+										pointBackgroundColor: '#7A1828',
+										borderColor: '#7A1828',
 										tension: 0
 									},
 									{
@@ -431,11 +431,11 @@
 
 									// Renta monopólica: rectángulo entre PC = 10 y PM = 15, de 0 a QM = 5.1
 									ctx.save();
-									ctx.fillStyle = 'rgba(255, 140, 0, 0.35)';
+									ctx.fillStyle = 'rgba(64, 160, 170, 0.28)';
 									ctx.fillRect(x(0), y(15), x(5.1) - x(0), y(10) - y(15));
 
 									// Pérdida irrecuperable de eficiencia: triángulo entre QM y QC
-									ctx.fillStyle = 'rgba(120, 120, 120, 0.4)';
+									ctx.fillStyle = 'rgba(120, 130, 140, 0.35)';
 									ctx.beginPath();
 									ctx.moveTo(x(5.1), y(15));
 									ctx.lineTo(x(5.1), y(6.6));
@@ -462,28 +462,28 @@
 									ctx.setLineDash([]);
 
 									// Punto C (competencia)
-									ctx.fillStyle = '#8B0000';
+									ctx.fillStyle = '#7A1828';
 									ctx.font = 'bold 12px Arial';
 									ctx.beginPath();
 									ctx.arc(x(7.0), y(10), 5, 0, Math.PI * 2);
 									ctx.fill();
-									ctx.fillText('C', x(7.0) + 8, y(10) - 6);
+									ctx.fillText('C', x(7.0) + 4, y(10) + 18);
 
 									// Punto M (monopolio)
-									ctx.fillStyle = 'blue';
+									ctx.fillStyle = '#1f345c';
 									ctx.beginPath();
 									ctx.arc(x(5.1), y(15), 5, 0, Math.PI * 2);
 									ctx.fill();
 									ctx.fillText('M', x(5.1) + 8, y(15) - 6);
 
 									// Etiquetas de las áreas
-									ctx.fillStyle = '#7a4100';
+									ctx.fillStyle = '#004350';
 									ctx.font = 'bold 11px Arial';
 									ctx.fillText('Renta monopólica', x(1.0), y(12.7));
 									ctx.fillStyle = '#333';
-									ctx.fillText('Pérdida de eficiencia', x(7.4), y(13.5));
+									ctx.fillText('Pérdida de eficiencia', x(7.2), y(17.2));
 									ctx.beginPath();
-									ctx.moveTo(x(7.4), y(13.2));
+									ctx.moveTo(x(7.6), y(16.6));
 									ctx.lineTo(x(5.9), y(10.5));
 									ctx.strokeStyle = '#333';
 									ctx.stroke();
