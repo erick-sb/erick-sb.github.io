@@ -1829,3 +1829,32 @@ html, body { max-width: 100%; overflow-x: hidden; }
 #colorlib-work ol.opciones li { margin: 4px 0; line-height: 1.6; }
 #colorlib-work .afirmaciones { padding-left: 16px; border-left: 2px solid rgba(31, 52, 92, 0.2); }
 #colorlib-work .exercise-content p:has(+ ol.opciones), #colorlib-work .exercise-content p:has(+ p.afirmaciones) { margin-bottom: 0.4em; }
+/* 6C regla fiscal */
+#colorlib-work .regla-controles { grid-template-columns: 1fr 1fr; max-width: 760px; }
+#colorlib-work .regla-escala { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 18px 0 14px; }
+#colorlib-work .re-tramo { border-radius: 6px; padding: 8px 10px; text-align: center; font-size: 12px; line-height: 1.4; color: #777; border: 1px solid rgba(0,0,0,0.08); background: #f7f7f7; transition: all .2s; }
+#colorlib-work .re-tramo b { display: block; font-size: 16px; color: #999; }
+#colorlib-work .re-tramo span { display: block; margin: 0; font-weight: bold; }
+#colorlib-work .re-tramo small { display: block; font-size: 11px; }
+#colorlib-work .re-tramo.activo { color: #fff; transform: translateY(-2px); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+#colorlib-work .re-tramo.activo b { color: #fff; }
+#colorlib-work .re-a.activo { background: #004350; border-color: #004350; }
+#colorlib-work .re-b.activo { background: #1f345c; border-color: #1f345c; }
+#colorlib-work .re-c.activo { background: #6E5C88; border-color: #6E5C88; }
+#colorlib-work .re-d.activo { background: #7A1828; border-color: #7A1828; }
+#colorlib-work .regla-barras { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+#colorlib-work .rb-fila { display: grid; grid-template-columns: 210px 1fr 60px; align-items: center; gap: 10px; font-size: 13px; color: #23394a; }
+#colorlib-work .rb-fila strong { color: #1f345c; text-align: right; }
+#colorlib-work .rb-pista { background: rgba(0,0,0,0.05); border-radius: 3px; height: 18px; overflow: hidden; }
+#colorlib-work .rb-barra { height: 100%; border-radius: 3px; transition: width .25s; }
+#colorlib-work .rb-pib { background: rgba(31, 52, 92, 0.35); }
+#colorlib-work .rb-lim { background: #7A1828; }
+@media (max-width: 600px) {
+	#colorlib-work .regla-controles { grid-template-columns: 1fr; }
+	#colorlib-work .regla-escala { grid-template-columns: 1fr 1fr; }
+	#colorlib-work .rb-fila { grid-template-columns: 1fr 52px; }
+	#colorlib-work .rb-etq { grid-column: 1 / span 2; }
+}
+#colorlib-work .re-tramo span { color: inherit; font-size: 13px; line-height: 1.4; }
+#colorlib-work .rb-fila .rb-etq { font-size: 13px; line-height: 1.3; text-align: left; color: #23394a; margin: 0; }
+#colorlib-work .sim-controles label { text-align: left; line-height: 1.4; }
