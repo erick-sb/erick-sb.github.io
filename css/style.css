@@ -1861,3 +1861,9 @@ html, body { max-width: 100%; overflow-x: hidden; }
 #colorlib-work .cadena-fila span, #colorlib-work .cadena-fila i { font-size: 13px !important; line-height: 1.4; padding: 3px 8px; }
 #colorlib-work .cadena-fila .cadena-tag { font-size: 12px !important; min-width: 80px; }
 #colorlib-work .cadena-fila i { padding: 0 !important; }
+/* 7A */
+#colorlib-work .fpp-graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 10px 0; }
+@media (max-width: 700px) { #colorlib-work .fpp-graficos { grid-template-columns: 1fr; } }
+#colorlib-work .exc-cuadro { display: flex; justify-content: center; }
+#colorlib-work .exc-cuadro .tabla-sobria { font-size: 13px; margin: 4px 0; }
+#colorlib-work .exc-cuadro .tabla-sobria th, #colorlib-work .exc-cuadro .tabla-sobria td { padding: 4px 12px; }
