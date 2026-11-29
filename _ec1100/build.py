@@ -7,7 +7,7 @@ GitHub Pages no la publica.
 
 Uso:  python3 _ec1100/build.py
 """
-import os, re
+import os, re, json, html
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(RAIZ, '_ec1100')
@@ -110,7 +110,7 @@ PIE = '''
 						<div class="references-section" style="margin-top: 50px; border-top: 1px solid #eee; padding-top: 20px;">
 							<div class="row">
 								<div class="col-md-8">
-									<h3>Bibliografía</h3>
+{complementos}									<h3>Bibliografía</h3>
 									<ul class="references-list" style="list-style-type: none; padding-left: 0;">
 {biblio}
 									</ul>
@@ -175,8 +175,12 @@ def main():
             script, cuerpo = m.group(0), cuerpo[:m.start()]
         ant = ('<a href="EC1100-%02d.html" class="btn btn-outline-secondary btn-lg">← Tema anterior</a>' % TEMAS[i - 1][0]) if i > 0 else '<a href="EC1100.html" class="btn btn-outline-secondary btn-lg">← Contenidos</a>'
         sig = ('<a href="EC1100-%02d.html" class="btn btn-outline-secondary btn-lg">Siguiente tema →</a>' % TEMAS[i + 1][0]) if i + 1 < len(TEMAS) and os.path.exists(os.path.join(SRC, '%02d.html' % TEMAS[i + 1][0])) else '<a href="EC1100.html" class="btn btn-outline-secondary btn-lg">Contenidos →</a>'
-        html = CABEZA.format(n=n, titulo=titulo, corto=corto, css=css, js=js, menu=menu) + cuerpo + PIE.format(biblio=biblio, ant=ant, sig=sig, pdf=pdf, script=script)
-        open(os.path.join(RAIZ, 'EC1100-%02d.html' % n), 'w', encoding='utf-8').write(html)
+        vids = [v for v in json.load(open(os.path.join(SRC, 'complementos.json'), encoding='utf-8')) if v['tema'] == n]
+        comp = ''
+        if vids:
+            comp = '\t\t\t\t\t\t\t\t\t<h3>Complementos</h3>\n\t\t\t\t\t\t\t\t\t<ul class="references-list" style="list-style-type: none; padding-left: 0; margin-bottom: 30px;">\n' + '\n'.join('\t\t\t\t\t\t\t\t\t\t<li style="margin-bottom: 10px;"><a href="%s" target="_blank">%s ↗</a> <span>· %s</span></li>' % (v['url'], html.escape(v['titulo']), html.escape(v['fuente'])) for v in vids) + '\n\t\t\t\t\t\t\t\t\t</ul>\n'
+        pagina = CABEZA.format(n=n, titulo=titulo, corto=corto, css=css, js=js, menu=menu) + cuerpo + PIE.format(complementos=comp, biblio=biblio, ant=ant, sig=sig, pdf=pdf, script=script)
+        open(os.path.join(RAIZ, 'EC1100-%02d.html' % n), 'w', encoding='utf-8').write(pagina)
         print('EC1100-%02d.html' % n)
 
 

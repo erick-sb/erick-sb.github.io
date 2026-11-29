@@ -90,17 +90,18 @@ def main():
     menu = '\n'.join('\t\t\t\t\t\t\t<li><a href="EC1100-%02d.html">%d. %s</a></li>' % (n, n, html.escape(t)) for n, t, _, _, _ in TEMAS if os.path.exists(os.path.join(SRC, '%02d.html' % n)))
     cab = re.sub(r'(<li><a href="XE0156.html">Contenidos del curso</a></li>)(.*?)(\s*</ul>)', lambda m: '<li><a href="EC1100.html">Contenidos del curso</a></li>\n' + menu + m.group(3), cab, count=1, flags=re.S)
     cab = re.sub(r'<p class="curso-intro">.*?</p>', '<p class="curso-intro">Material del curso EC1100 Introducción a la Economía, del Bachillerato en Economía de la Universidad de Costa Rica. El texto base es Mankiw, <em>Principios de economía</em>. Los temas con página propia incluyen la explicación, gráficos interactivos y ejercicios para practicar; los demás enlazan, por ahora, a su presentación en PDF.</p>', cab, count=1, flags=re.S)
-    porn = {t[0]: t for t in TEMAS}
+    vids = json.load(open(os.path.join(SRC, 'complementos.json'), encoding='utf-8'))
+    porn = {}
+    for t in TEMAS:
+        extras = list(t[4])
+        if not os.path.exists(os.path.join(SRC, '%02d.html' % t[0])):
+            extras += [(('Lectura: ' if 'youtu' not in v['url'] else 'Video: ') + v['corto'], v['url']) for v in vids if v['tema'] == t[0]]
+        porn[t[0]] = (t[0], t[1], t[2], t[3], extras)
     cuerpo = [bloque(a, b, [tarjeta(*porn[n]) for n in ns]) for a, b, ns in BLOQUES]
     # Repaso: materiales existentes
     rep = [T * 11 + '<div class="clase-card">\n' + T * 12 + '<div class="clase-link">\n' + T * 13 + '<span class="clase-cab"><span class="clase-cod clase-cod-rep">III</span><span class="clase-tit">Tercer parcial</span></span>\n' + T * 13 + '<span class="clase-desc">Práctica y resumen (incompleto) de los temas del tercer examen.</span>\n' + T * 12 + '</div>\n' + T * 12 +
            '<div class="clase-extra"><a class="clase-btn" href="https://drive.google.com/file/d/1sjDmt4sPwzjsu02JNTP6FmUluhvdfSvU/view?usp=sharing" target="_blank" data-visor="Práctica del tercer examen">Práctica ↗</a><a class="clase-btn" href="https://drive.google.com/file/d/1KrRLp0ttgWRPipNz9Crts0-ioBI3bRDu/view?usp=sharing" target="_blank" data-visor="Resumen del tercer examen">Resumen ↗</a></div>\n' + T * 11 + '</div>']
     cuerpo.append(bloque('Repaso', 'Prácticas y resúmenes', rep))
-    vids = json.load(open(os.path.join(SRC, 'complementos.json'), encoding='utf-8'))
-    comp = []
-    for url, tit, fuente in vids:
-        comp.append(T * 11 + '<div class="clase-card">\n' + T * 12 + '<a class="clase-link" href="%s" target="_blank">\n' % url + T * 13 + '<span class="clase-cab"><span class="clase-tit">%s ↗</span></span>\n' % html.escape(tit) + T * 13 + '<span class="clase-desc">%s</span>\n' % html.escape(fuente) + T * 12 + '</a>\n' + T * 11 + '</div>')
-    cuerpo.append(bloque('Complementos', 'Videos y lecturas recomendadas', comp))
     out = cab + '\n'.join(cuerpo).lstrip('\t') + '\n' + pie
     open(os.path.join(RAIZ, 'EC1100.html'), 'w', encoding='utf-8').write(out)
     print('EC1100.html')
