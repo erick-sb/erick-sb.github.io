@@ -1,0 +1,521 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>XE0156-7B</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="" />
+	<meta name="keywords" content="" />
+	<meta name="author" content="" />
+
+  <!-- Facebook and Twitter integration -->
+	<meta property="og:title" content=""/>
+	<meta property="og:image" content=""/>
+	<meta property="og:url" content=""/>
+	<meta property="og:site_name" content=""/>
+	<meta property="og:description" content=""/>
+	<meta name="twitter:title" content="" />
+	<meta name="twitter:image" content="" />
+	<meta name="twitter:url" content="" />
+	<meta name="twitter:card" content="" />
+
+	<!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<link href="https://fonts.googleapis.com/css?family=Karla:400,700" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,400i,700" rel="stylesheet">
+	
+	<!-- Animate.css -->
+	<link rel="stylesheet" href="css/animate.css">
+	<!-- Icomoon Icon Fonts-->
+	<link rel="stylesheet" href="css/icomoon.css">
+	<!-- Bootstrap  -->
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<!-- Owl Carousel -->
+	<link rel="stylesheet" href="css/owl.carousel.min.css">
+	<link rel="stylesheet" href="css/owl.theme.default.min.css">
+	<!-- Magnific Popup -->
+	<link rel="stylesheet" href="css/magnific-popup.css">
+
+	<link rel="stylesheet" href="css/style.css?v=32">
+
+
+	<!-- Modernizr JS -->
+	<script src="js/modernizr-2.6.2.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+	
+	</head>
+	<body>
+
+	<nav id="colorlib-main-nav" role="navigation">
+		<a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle active"><i></i></a>
+		<div class="js-fullheight colorlib-table">
+			<div class="colorlib-table-cell js-fullheight">
+				<div class="row">
+					<div class="col-md-12">
+						<ul>
+							<li><a href="index.html">Página principal</a></li>
+							<li><a href="XE0156.html">Contenidos del curso</a></li>
+							<li><a href="XE0156-1A.html">1A-El problema económico y el intercambio</a></li>
+							<li><a href="XE0156-1B.html">1B-La oferta, la demanda y el equilibrio del mercado</a></li>
+							<li><a href="XE0156-2A.html">2A-La competencia perfecta, los impuestos sobre bienes y el salario mínimo</a></li>
+							<li><a href="XE0156-2B.html">2B-El poder de mercado: monopolio, oligopolio y competencia monopolística</a></li>
+							<li><a href="XE0156-3A.html">3A-Las externalidades: costos y beneficios que no se reflejan en los precios</a></li>
+							<li><a href="XE0156-3B.html">3B-Los bienes públicos y los recursos comunes</a></li>
+							<li><a href="XE0156-4A.html">4A-La pobreza y la desigualdad</a></li>
+							<li><a href="XE0156-4B.html">4B-El Estado de bienestar</a></li>
+							<li><a href="XE0156-5A.html">5A-La Macroeconomía y la medición agregada: producción, precios y [des]empleo</a></li>
+							<li><a href="XE0156-5B.html">5B-El crecimiento económico y sus fuentes, el ciclo económico y el desarrollo humano</a></li>
+							<li><a href="XE0156-6A.html">6A-El ahorro, la inversión, el sistema financiero y el modelo de oferta y demanda agregadas</a></li>
+							<li><a href="XE0156-6B.html">6B-El dinero, la política monetaria y las tasas de interés</a></li>
+							<li><a href="XE0156-6C.html">6C-La política fiscal y la deuda</a></li>
+							<li><a href="XE0156-7A.html">7A-El comercio internacional y las medidas de protección</a></li>
+							<li><a href="XE0156-7B.html">7B-Los flujos de capital y los tipos de cambio</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</nav>
+	
+
+	<div id="colorlib-page">
+		<header>
+			<div class="container">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="colorlib-navbar-brand">
+							<a class="colorlib-logo" href="index.html"><span>EESB</span></a>
+						</div>
+						<a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle"><i></i></a>
+					</div>
+				</div>
+			</div>
+		</header>
+		<div id="colorlib-work">
+			<div class="container">
+				<div class="row text-center">
+					<h2 class="bold">XE0156</h2>
+				</div>
+				<div class="row">
+					<div class="col-md-12 col-md-offset-0 text-center animate-box intro-heading">
+						<h2>Los flujos de capital y los tipos de cambio</h2>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<div class="rotate">
+							<h2 class="heading">Tipo de cambio</h2>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<div class="work-entry animate-box">
+							<div class="col-md-12">
+								<div class="desc">
+									<div class="data-warning" id="avisoDatos" style="display: none;"></div>
+
+									<h2>Los pagos entre países</h2>
+									<p>Las personas y las empresas de un país no solo hacen negocios entre sí: también compran y venden al resto del mundo, invierten en acciones o bonos de otros países, reciben inversiones extranjeras y envían o reciben remesas. Cada una de esas operaciones implica un pago entre países, y como cada país tiene su propia moneda, hace falta un mercado donde cambiar unas por otras: el <strong>mercado de divisas</strong>.</p>
+									<p>Para ordenar todos esos pagos existe la <strong>balanza de pagos</strong>. Antes de ver sus nombres y sus cuentas, conviene armarla paso a paso con un ejemplo.</p>
+
+									<h2>Armemos una balanza</h2>
+									<p>Empecemos con una familia. El año pasado, la familia Sánchez-Picado vendió $100 000 en café; gastó $70 000 en el cafetal y $40 000 en maquinaria; recibió $500 de intereses por sus ahorros y pagó $10 000 de intereses por sus préstamos; y recibió un crédito de $25 000, del que usó $19 500 y depositó el resto en el banco. Vaya agregando cada transacción:</p>
+
+									<div class="simulador">
+										<div class="oada-botones" id="bpTabs" style="margin-bottom: 12px;">
+											<button type="button" data-ej="familia" class="activo">La familia Sánchez-Picado</button>
+											<button type="button" data-ej="pais">Costa Rica (simplificado)</button>
+										</div>
+										<div class="bp-tarjeta" id="bpTarjeta"></div>
+										<div class="bp-tabla-wrap"><table class="tabla-sobria bp-tabla" id="bpTabla"></table></div>
+										<p class="oada-texto" id="bpTexto"></p>
+										<div class="oada-botones">
+											<button type="button" id="bpSig" class="aplicar">Agregar la siguiente transacción →</button>
+											<button type="button" id="bpTodo">Ver todas</button>
+											<button type="button" id="bpReset">Empezar de nuevo</button>
+										</div>
+									</div>
+									<p>La lección de la familia es simple: <strong>todo dólar que entra viene de algún lado y se usa en algo</strong>. Si gastó más de lo que vendió, la diferencia la cubrió con un préstamo. Por eso la suma final es cero. Con un país pasa lo mismo, solo que los registros vienen de muchas fuentes distintas y nunca calzan perfecto: la diferencia se anota en una partida de <strong>errores y omisiones</strong>.</p>
+
+									<h2>Las cuentas de la balanza de pagos</h2>
+									<p>Las filas del ejemplo tienen nombres oficiales. La clave para clasificarlas es una pregunta: <strong>¿la transacción crea una deuda o un derecho a futuro?</strong></p>
+									<div class="bp-esquema">
+										<div class="bpe-bloque bpe-cc">
+											<div class="bpe-tit">Cuenta corriente <span>no crea deudas</span></div>
+											<div class="bpe-items"><div><b>Bienes</b>exportaciones e importaciones de mercancías</div><div><b>Servicios</b>turismo, transporte, servicios empresariales, informática</div><div><b>Ingreso primario</b>utilidades, intereses y salarios que entran o salen</div><div><b>Ingreso secundario</b>remesas y otras transferencias</div></div>
+										</div>
+										<div class="bpe-bloque bpe-cf">
+											<div class="bpe-tit">Cuenta de capital y financiera <span>crea deudas o derechos</span></div>
+											<div class="bpe-items"><div><b>Inversión directa</b>empresas extranjeras que se instalan o compran empresas locales</div><div><b>Inversión de cartera</b>compra y venta de acciones y bonos</div><div><b>Otra inversión</b>préstamos, depósitos, créditos comerciales</div><div><b>Cuenta de capital</b>transferencias de capital, como condonaciones de deuda</div></div>
+										</div>
+										<div class="bpe-fila">
+											<div class="bpe-bloque bpe-ar"><div class="bpe-tit">Activos de reserva</div><p>Lo que sobra o falta termina en las reservas internacionales del Banco Central: dólares, euros y títulos en moneda extranjera que sirven para estabilizar el tipo de cambio y pagar importaciones.</p></div>
+											<div class="bpe-bloque bpe-eo"><div class="bpe-tit">Errores y omisiones</div><p>La diferencia estadística que hace falta para que todo cuadre.</p></div>
+										</div>
+										<div class="bpe-regla">Si por un lado entran más dólares de los que salen, por otro lado tienen que salir (o quedarse en las reservas).</div>
+									</div>
+									<p>Un país que recibe muchos capitales (por ejemplo, mucha inversión extranjera) puede financiar un déficit en cuenta corriente: comprarle al mundo más de lo que le vende. Y un país del que salen capitales tiene que tener un superávit en cuenta corriente que lo compense.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>1.</strong> Una empresa de zona franca en Costa Rica envía a su casa matriz en Estados Unidos las utilidades del año. En la balanza de pagos de Costa Rica, esto se registra como:</p>
+											<ol class="opciones"><li>Una exportación de servicios.</li><li>Una salida en el ingreso primario de la cuenta corriente.</li><li>Una entrada de inversión extranjera directa.</li><li>Una salida en el ingreso secundario, como una remesa.</li></ol>
+											<p><strong>2.</strong> Un país tiene un déficit en cuenta corriente de $500 millones y una entrada neta de capitales de $1 200 millones en la cuenta financiera. Si no hay errores ni omisiones, sus reservas internacionales:</p>
+											<ol class="opciones"><li>Bajan $1 700 millones.</li><li>Bajan $700 millones.</li><li>Suben $700 millones.</li><li>No cambian, porque la balanza de pagos siempre suma cero.</li></ol>
+										</div>
+									</div>
+
+									<h2>La balanza de pagos de Costa Rica</h2>
+									<p>Así se vio la balanza de Costa Rica en <span data-dato="bp_anio">2025</span>, en millones de dólares. Cada barra muestra cuántos dólares netos entraron (hacia arriba) o salieron (hacia abajo) por cada concepto:</p>
+									<div style="flex: 1; margin: 10px;">
+										<div style="position: relative; height: 400px;"><canvas id="cascadaChart"></canvas></div>
+										<p style="font-size: 12px; color: #888; margin: 4px 0 0;">Cifras preliminares del BCCR. "Otros flujos financieros" incluye préstamos, depósitos, créditos comerciales y derivados.</p>
+									</div>
+									<p>Costa Rica le compra al mundo más bienes de los que le vende, pero tiene un superávit enorme en servicios: el turismo trajo $<span data-dato="viajes_x">5 571</span> millones y los servicios empresariales e informáticos, otros $<span data-dato="ose_tic_x">10 239</span> millones. Casi todo ese superávit se va en el <strong>ingreso primario</strong>: las utilidades que las empresas extranjeras instaladas en el país (sobre todo en zonas francas) envían a sus casas matrices. El resultado es un déficit pequeño en cuenta corriente, de $<span data-dato="cc_abs">538</span> millones.</p>
+									<p>Por el lado financiero entró mucha inversión extranjera directa ($<span data-dato="ied_neta">5 214</span> millones netos), mientras que los costarricenses, en especial los fondos de pensiones, compraron acciones y bonos en el exterior. Al final entraron más dólares de los que salieron, y la diferencia, $<span data-dato="reservas">2 685</span> millones, terminó en las reservas del Banco Central.</p>
+
+									<details class="desplegable">
+										<summary><span class="desp-tag">Si va a ver las cifras del BCCR</span><span class="desp-titulo">Ojo con los signos</span></summary>
+										<div class="desp-contenido">
+											<p>En clase usamos una versión simplificada, con menos cuentas y con la lógica intuitiva de "entran / salen dólares". El BCCR publica la balanza según el Sexto Manual de Balanza de Pagos del FMI (MBP6), con otra convención de signos:</p>
+											<p>· La <strong>cuenta financiera</strong> se calcula como lo que los residentes invierten afuera <em>menos</em> lo que los extranjeros invierten aquí. Por eso, cuando entran capitales, aparece con signo <strong>negativo</strong>.<br>
+											· Los <strong>activos de reserva</strong> aparecen con signo <strong>positivo</strong> cuando las reservas suben.</p>
+											<p>Con esa convención, la identidad que publica el BCCR es: <strong>CC + CK − CF + EO = AR</strong>. Para <span data-dato="bp_anio2">2025</span>: <span id="bpIdentidad">−538.0 + 23.7 − (−2 894.1) + 305.0 = 2 684.8</span>. Es lo mismo que muestra el gráfico, solo que con los signos cambiados.</p>
+										</div>
+									</details>
+
+									<h2>El tipo de cambio: el precio que lo equilibra todo</h2>
+									<p>Si la cuenta corriente depende de lo que se compra y se vende, y la cuenta financiera de las decisiones de inversión, ¿qué hace que todo calce? Un precio: el <strong>tipo de cambio</strong>, que se forma en el mercado de divisas.</p>
+									<p>El <strong>tipo de cambio nominal</strong> es el precio de una moneda en términos de otra: cuántos colones cuesta un dólar. Si una moneda sube de precio frente a otras, se <strong>aprecia</strong> (o se <strong>revalúa</strong>, si el tipo de cambio es fijo); si baja, se <strong>deprecia</strong> (o se <strong>devalúa</strong>). Cuando el dólar pasa de ₡500 a ₡450, el colón se aprecia.</p>
+									<div class="oada">
+										<p class="oada-tit">El mercado de dólares</p>
+										<div class="oada-botones" id="divBotones">
+											<button type="button" data-caso="base" class="activo">Equilibrio</button>
+											<button type="button" data-caso="oferta">Llegan más turistas e inversión</button>
+											<button type="button" data-caso="demanda">Sube el precio del petróleo</button>
+											<button type="button" data-caso="bccr">El BCCR compra dólares</button>
+										</div>
+										<div style="max-width: 680px; margin: 10px auto; position: relative; height: 400px;"><canvas id="divChart"></canvas></div>
+										<p class="oada-texto" id="divTexto"></p>
+									</div>
+									<p>Eso es lo que ha pasado en Costa Rica desde 2022: la abundancia de dólares del turismo, las zonas francas y la inversión extranjera apreció el colón, de cerca de ₡<span data-dato="tc_max_2022">697</span> a mediados de 2022 a ₡<span data-dato="tc_reciente">446</span> el <span data-dato="tc_reciente_fecha">13 de noviembre de 2026</span>, un mínimo histórico. El Banco Central ha comprado cantidades récord de dólares para moderar la caída, y por eso sus reservas han crecido.</p>
+
+									<h3>¿Moneda fuerte?</h3>
+									<p>Hay quien cree que una moneda es "fuerte" si el dólar cuesta pocas unidades de ella: con unos <span data-dato="peso_mx">17.4</span> pesos mexicanos se compra un dólar, mientras que se necesitan unos <span data-dato="tc_reciente2">446</span> colones. ¿Es el peso más fuerte que el colón? No. Si mañana se creara un "colón nuevo" que valiera cien colones actuales, el dólar costaría 4.46 colones nuevos y nada real habría cambiado. Lo que importa no es el nivel, sino cómo cambia: si la moneda se aprecia o se deprecia.</p>
+
+									<h3>La historia del tipo de cambio en Costa Rica</h3>
+									<div class="oada">
+										<div class="oada-botones" id="tcBotones">
+											<button type="button" data-rango="todo" class="activo">1960 a hoy</button>
+											<button type="button" data-rango="crisis">Acercar: la crisis de 1980</button>
+										</div>
+										<div style="position: relative; height: 360px; margin-top: 10px;"><canvas id="tcChart"></canvas></div>
+										<p style="font-size: 12px; color: #888; margin: 4px 0 0;">Colones por dólar, promedio anual. Las franjas marcan los regímenes cambiarios.</p>
+									</div>
+									<p>Por décadas, Costa Rica mantuvo un tipo de cambio fijo. Con la crisis de 1980 llegó una devaluación enorme: entre 1980 y 1986 el dólar pasó de ₡8.57 a casi ₡56, más de 550%. Después, por unos veinte años, el colón se fue devaluando poco a poco con las <strong>minidevaluaciones</strong>. En 2006 se pasó a un sistema de <strong>bandas</strong>, y desde febrero de 2015 rige la <strong>flotación administrada</strong>: el tipo de cambio lo definen la oferta y la demanda, pero el Banco Central puede intervenir para evitar movimientos bruscos. Por la intensidad de esas intervenciones recientes, el FMI clasifica hoy el régimen de Costa Rica, en la práctica, como "estabilizado".</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p>Si en un año llegan muchos más turistas a Costa Rica y el Banco Central no interviene, es de esperar que:</p>
+											<ol class="opciones"><li>Aumente la demanda de dólares y el colón se deprecie.</li><li>Aumente la oferta de dólares y el colón se aprecie.</li><li>Aumente la oferta de dólares y el colón se deprecie.</li><li>El tipo de cambio no cambie, porque el turismo es un servicio y no un bien.</li></ol>
+										</div>
+									</div>
+
+									<h2>La paridad de poder adquisitivo</h2>
+									<p>¿Hay un tipo de cambio "correcto"? Una referencia es el tipo de cambio de <strong>paridad de poder adquisitivo (PPA)</strong>: el que haría que una misma canasta costara lo mismo en dos países. Si una canasta cuesta $100 en Estados Unidos y ₡60 000 en Costa Rica, el tipo de cambio de PPA sería ₡600 por dólar. Con el tipo de cambio de mercado en ₡450, esa canasta le cuesta a un estadounidense $133: Costa Rica le resulta cara.</p>
+									<p>Cuando el tipo de cambio está por debajo del de PPA, la moneda está <strong>sobrevaluada</strong>: los bienes del país son artificialmente caros para los extranjeros, lo que castiga las exportaciones y estimula las importaciones. Cuando está por encima, la moneda está <strong>subvaluada</strong>: se abaratan las exportaciones y se encarecen las importaciones.</p>
+
+									<h3>El Índice Big Mac</h3>
+									<p>The Economist inventó en 1986 una versión sencilla de esta idea, con una canasta de un solo producto: la Big Mac. Si la hamburguesa cuesta más dólares en un país que en Estados Unidos, su moneda estaría sobrevaluada; si cuesta menos, subvaluada.</p>
+									<div style="flex: 1; margin: 10px;">
+										<div style="position: relative; height: 420px;"><canvas id="bigmacChart"></canvas></div>
+										<p style="font-size: 12px; color: #888; margin: 4px 0 0;">Fuente: The Economist, Big Mac Index (datos abiertos en GitHub). La línea marca el precio en Estados Unidos.</p>
+									</div>
+									<p>En <span data-dato="bigmac_fecha">julio de 2026</span>, una Big Mac costaba ₡<span data-dato="bigmac_cr_colones">3 150</span> en Costa Rica: $<span data-dato="bigmac_cr_usd">7.00</span> al tipo de cambio de ese momento, frente a $<span data-dato="bigmac_us_usd">6.22</span> en Estados Unidos. Según el índice, el colón estaría <strong><span data-dato="bigmac_estado">sobrevaluado</span></strong> en un <span data-dato="bigmac_pct">13%</span> frente al dólar. En 2022, antes de la apreciación, la Big Mac costaba en Costa Rica menos que en Estados Unidos y el índice decía lo contrario. Claro que es solo una aproximación: el precio de una hamburguesa incluye salarios, alquileres e impuestos locales que no se comercian entre países.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>1.</strong> Si una Big Mac cuesta $7 en Costa Rica (al tipo de cambio de mercado) y $6 en Estados Unidos, según el Índice Big Mac:</p>
+											<ol class="opciones"><li>El colón está subvaluado, y eso favorece las exportaciones costarricenses.</li><li>El colón está sobrevaluado, y eso encarece las exportaciones costarricenses.</li><li>El colón está sobrevaluado, y eso encarece las importaciones en Costa Rica.</li><li>No se puede decir nada, porque el colón tiene más unidades por dólar.</li></ol>
+											<p><strong>2.</strong> Considere las siguientes afirmaciones sobre una apreciación del colón:</p>
+											<p class="afirmaciones">i. Perjudica a los exportadores, que reciben menos colones por cada dólar que venden.<br>ii. Abarata los productos importados.<br>iii. Beneficia a quienes tienen deudas en dólares y ganan en colones.<br>iv. Significa que hay que pagar más colones por cada dólar.</p>
+											<ol class="opciones"><li>Solo i y iv.</li><li>Solo ii y iv.</li><li>Solo i, ii y iii.</li><li>Todas.</li></ol>
+										</div>
+									</div>
+
+									<details class="desplegable">
+										<summary><span class="desp-tag">Para pensar</span><span class="desp-titulo">¿El libre comercio hizo ricos a los países ricos?</span></summary>
+										<div class="desp-contenido">
+											<p>Solemos asociar el capitalismo con el libre comercio, pero la historia es más enredada. Gran Bretaña protegió durante más de un siglo su industria textil: en 1700 prohibió importar tejidos de algodón de la India y, desde 1721, Walpole dio aranceles y subsidios a sus industrias estratégicas. Estados Unidos siguió la receta de Alexander Hamilton de proteger la "industria naciente", y hacia 1830 tenía los aranceles industriales más altos del mundo.</p>
+											<p>Solo cuando Gran Bretaña tuvo supremacía industrial abrazó el libre comercio, y entonces lo impuso a otros, muchas veces por medio del colonialismo y de tratados desiguales. El economista Ha-Joon Chang lo llama <strong>"patear la escalera"</strong>: subir usando la protección y luego impedir que otros la usen para subir también.</p>
+											<p>No significa que la protección funcione siempre (recuerde los costos que vimos en la 7A), sino que las ventajas comparativas también se construyen, y que las reglas del comercio internacional las suelen escribir quienes ya llegaron arriba. Para profundizar: <a href="docs/7B-Historia y dilemas de la globalizacion.pdf" target="_blank">Historia del capitalismo y la globalización (PDF)</a>.</p>
+										</div>
+									</details>
+
+						<div class="references-section" style="margin-top: 50px; border-top: 1px solid #eee; padding-top: 20px;">
+							<div class="row">
+								<div class="col-md-8">
+									<h3>Bibliografía</h3>
+									<ul class="references-list" style="list-style-type: none; padding-left: 0;">
+										<li style="margin-bottom: 10px;">
+											<span style="font-weight: bold;">Fondo Monetario Internacional (2009).</span>
+											<span>Manual de Balanza de Pagos y Posición de Inversión Internacional, sexta edición (MBP6).</span>
+										</li>
+										<li style="margin-bottom: 10px;">
+											<span style="font-weight: bold;">Chang, H.-J. (2002).</span>
+											<span>Kicking Away the Ladder: Development Strategy in Historical Perspective. Anthem Press.</span>
+										</li>
+									</ul>
+									<p style="font-size: 13px;">Datos: balanza de pagos y tipo de cambio: Banco Central de Costa Rica y Banco Mundial. Índice Big Mac: The Economist. Los datos de esta página se actualizan desde el archivo <a href="datos/7B-datos.xlsx">7B-datos.xlsx</a>.</p>
+								</div>
+							</div>
+							<div class="nav-temas">
+								<a href="XE0156-7A.html" class="btn btn-outline-secondary btn-lg">← Tema anterior</a>
+								<a href="docs/7B-Balanza de pagos y tipos de cambio.pdf" target="_blank" class="btn btn-primary btn-pdf"><i class="icon-file-pdf"></i> Ver presentación (PDF)</a>
+								<a href="XE0156.html" class="btn btn-outline-secondary btn-lg">Volver al curso →</a>
+							</div>
+						</div>
+
+						<script>
+						(function () {
+							var NAVY = '#1f345c', VINO = '#7A1828', TURQ = '#004350', MORADO = '#6E5C88';
+							var leyendaLinea = { usePointStyle: true, pointStyle: 'line', pointStyleWidth: 26, font: { size: 12 } };
+							function titulo(t) { return { display: true, text: t, font: { size: 16, weight: 'bold' } }; }
+							function miles(v) { var s = Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return (v < 0 ? '−' : '') + s; }
+							function un(v, d) { var n = Math.abs(v).toFixed(d === undefined ? 1 : d).split('.'); n[0] = n[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return (v < 0 ? '−' : '') + n.join('.'); }
+							function caja(ctx, txt, x, y, color, font) { ctx.font = font || '12px Arial'; var w = ctx.measureText(txt).width; ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(x - w / 2 - 4, y - 9, w + 8, 18); ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, y); }
+
+							// ---------- Armemos una balanza ----------
+							var EJ = {
+								familia: { filas: ['Compra o venta de bienes y servicios', 'Pago de intereses', 'Créditos y depósitos'], oficial: null, unidad: '$',
+									tx: [
+										{ f: 0, v: 100000, d: 'Venta de café', e: 'Entra dinero por una venta: va en bienes y servicios.' },
+										{ f: 0, v: -70000, d: 'Gastos del cafetal', e: 'Sale dinero por compras para producir.' },
+										{ f: 0, v: -40000, d: 'Compra de maquinaria', e: 'Otra compra: ya salieron $110 000 contra $100 000 que entraron. ¿De dónde salió la diferencia?' },
+										{ f: 1, v: 500, d: 'Intereses recibidos', e: 'Entra dinero por los ahorros de la familia.' },
+										{ f: 1, v: -10000, d: 'Intereses pagados', e: 'Sale dinero para pagar el costo de sus deudas.' },
+										{ f: 2, v: 25000, d: 'Nuevo crédito', e: 'Entra dinero prestado: esta operación sí crea una deuda.' },
+										{ f: 2, v: -5500, d: 'Depósito en el banco', e: 'Lo que no usó lo guardó. Fíjese en el total: es cero. Todo lo que entró se usó en algo.' }
+									] },
+								pais: { filas: ['Compra o venta de bienes y servicios', 'Renta de los factores', 'Transferencias', 'Compra y venta de activos'], oficial: ['Cuenta corriente: bienes y servicios', 'Cuenta corriente: ingreso primario', 'Cuenta corriente: ingreso secundario', 'Cuenta financiera'], unidad: '$',
+									tx: [
+										{ f: 0, v: 18380, d: 'Exportaciones de café', e: 'Los extranjeros le pagan al país por su café.' },
+										{ f: 0, v: -23380, d: 'Importaciones de petróleo', e: 'El país le paga al resto del mundo por el petróleo.' },
+										{ f: 1, v: 6630, d: 'Utilidades de Britt en México', e: 'Una empresa costarricense trae a casa lo que ganó afuera.' },
+										{ f: 1, v: -4980, d: 'Utilidades de Moyo en Costa Rica', e: 'Una empresa extranjera envía a su país lo que ganó aquí.' },
+										{ f: 2, v: 640, d: 'Remesas desde Canadá', e: 'Dinero que envían familiares desde el exterior, sin nada a cambio.' },
+										{ f: 2, v: -2000, d: 'Remesas hacia Nicaragua', e: 'Dinero que se envía desde Costa Rica a otro país.' },
+										{ f: 3, v: 9100, d: 'Walmart compra Más x Menos', e: 'Un extranjero compra un activo en el país: entran dólares, pero se crea un derecho a futuro sobre esa empresa.' },
+										{ f: 3, v: -5100, d: 'Costarricenses compran acciones de Tesla', e: 'Residentes compran activos afuera: salen dólares.' },
+										{ f: 4, v: 710, d: 'Errores y omisiones', e: 'Los registros no calzaron por $710: esa diferencia estadística es la partida de errores y omisiones. Ahora sí, todo suma cero.' }
+									] }
+							};
+							var ej = 'familia', paso = 0;
+							function pintarBP() {
+								var E = EJ[ej], filas = E.filas.slice(), n = filas.length;
+								if (ej === 'pais' && paso >= E.tx.length) filas.push('Errores y omisiones');
+								var ent = filas.map(function () { return 0; }), sal = filas.map(function () { return 0; }), det = filas.map(function () { return []; });
+								E.tx.slice(0, paso).forEach(function (t, i) { if (t.v > 0) ent[t.f] += t.v; else sal[t.f] -= t.v; det[t.f].push((t.v > 0 ? '+' : '−') + ' ' + t.d); });
+								var html = '<thead><tr><th>' + (ej === 'pais' ? 'Transacciones (millones de $, cifras ilustrativas)' : 'Transacciones') + '</th><th>Entra dinero</th><th>Sale dinero</th><th>Neto</th></tr></thead><tbody>';
+								var te = 0, ts = 0;
+								filas.forEach(function (f, i) {
+									te += ent[i]; ts += sal[i];
+									var ultimo = paso > 0 && E.tx[paso - 1].f === i;
+									var sub = (E.oficial && paso >= E.tx.length && i < n) ? '<br><small class="bp-oficial">→ ' + E.oficial[i] + '</small>' : '';
+									html += '<tr' + (ultimo ? ' class="bp-nuevo"' : '') + '><td>' + f + sub + (det[i].length ? '<br><small>' + det[i].join(' · ') + '</small>' : '') + '</td><td>' + (ent[i] ? E.unidad + miles(ent[i]) : '') + '</td><td>' + (sal[i] ? E.unidad + miles(sal[i]) : '') + '</td><td>' + ((ent[i] || sal[i]) ? miles(ent[i] - sal[i]) : '') + '</td></tr>';
+								});
+								html += '<tr class="bp-total"><td>Total</td><td>' + E.unidad + miles(te) + '</td><td>' + E.unidad + miles(ts) + '</td><td>' + miles(te - ts) + '</td></tr></tbody>';
+								document.getElementById('bpTabla').innerHTML = html;
+								var t = paso > 0 ? E.tx[paso - 1] : null;
+								document.getElementById('bpTarjeta').innerHTML = t ? '<span class="' + (t.v > 0 ? 'bp-mas' : 'bp-menos') + '">' + (t.v > 0 ? 'Entra' : 'Sale') + ' ' + E.unidad + miles(Math.abs(t.v)) + '</span> ' + t.d : '<span class="bp-cero">Paso 0</span> La tabla está vacía. Agregue la primera transacción.';
+								document.getElementById('bpTexto').textContent = t ? t.e : (ej === 'familia' ? 'Cada transacción va en la columna de "entra" o de "sale", según la dirección del dinero.' : 'Ahora un país, con cifras ilustrativas. La lógica es la misma que la de la familia.');
+								if (ej === 'pais' && paso === E.tx.length - 1) document.getElementById('bpTexto').textContent = t.e + ' El total no da cero: falta $710. ¿Qué pasó?';
+								var sig = document.getElementById('bpSig'); sig.disabled = paso >= E.tx.length; sig.style.opacity = sig.disabled ? 0.4 : 1;
+							}
+							document.getElementById('bpSig').addEventListener('click', function () { if (paso < EJ[ej].tx.length) { paso++; pintarBP(); } });
+							document.getElementById('bpTodo').addEventListener('click', function () { paso = EJ[ej].tx.length; pintarBP(); });
+							document.getElementById('bpReset').addEventListener('click', function () { paso = 0; pintarBP(); });
+							document.querySelectorAll('#bpTabs button').forEach(function (b) {
+								b.addEventListener('click', function () { ej = b.getAttribute('data-ej'); paso = 0; document.querySelectorAll('#bpTabs button').forEach(function (x) { x.classList.remove('activo'); }); b.classList.add('activo'); pintarBP(); });
+							});
+							pintarBP();
+
+							// ---------- Mercado de dólares: D: P = 720 − 2.4Q ; S: P = 260 + 2.2Q ----------
+							var casoDiv = 'base';
+							function eqDiv(dS, dD) { var Q = (720 + 2.4 * dD - 260 + 2.2 * dS) / 4.6; return { Q: Q, P: 260 + 2.2 * (Q - dS) }; }
+							function recta(f, a, b) { var d = []; for (var q = a; q <= b; q += 2) { var p = f(q); if (p >= 330 && p <= 640) d.push({ x: q, y: p }); } return d; }
+							var divChart = new Chart(document.getElementById('divChart').getContext('2d'), {
+								type: 'line', data: { datasets: [] },
+								options: { maintainAspectRatio: false, animation: { duration: 400 },
+									plugins: { title: titulo('Oferta y demanda de dólares'), legend: { position: 'bottom', labels: Object.assign({}, leyendaLinea, { filter: function (i) { return i.text.charAt(0) !== '_'; } }) }, tooltip: { enabled: false } },
+									scales: { x: { type: 'linear', min: 40, max: 190, title: { display: true, text: 'Cantidad de dólares' }, ticks: { display: false } }, y: { min: 320, max: 650, title: { display: true, text: 'Colones por dólar' }, ticks: { display: false } } } },
+								plugins: [{ id: 'divLbl', afterDatasetsDraw: function (c) {
+									var x = c.scales.x, y = c.scales.y, ctx = c.ctx; ctx.save();
+									(c.$pts || []).forEach(function (p) {
+										ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.moveTo(x.getPixelForValue(40), y.getPixelForValue(p.P)); ctx.lineTo(x.getPixelForValue(p.Q), y.getPixelForValue(p.P)); ctx.stroke(); ctx.setLineDash([]);
+										caja(ctx, '₡' + Math.round(p.P), x.getPixelForValue(40) + 28, y.getPixelForValue(p.P), p.c, 'bold 12px Arial');
+									});
+									c.data.datasets.forEach(function (ds) { if (ds.label.charAt(0) === '_' || ds.data.length < 3) return; var u = ds.data[ds.data.length - 1]; ctx.fillStyle = ds.borderColor; ctx.font = 'bold 12px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(ds.label.indexOf('Demanda') === 0 ? 'D' : 'O', x.getPixelForValue(u.x) + 6, y.getPixelForValue(u.y)); });
+									ctx.restore();
+								} }]
+							});
+							function lineasDiv(dS, dD, viejo) {
+								var cD = viejo ? 'rgba(122,24,40,0.3)' : VINO, cS = viejo ? 'rgba(31,52,92,0.3)' : NAVY, pre = viejo ? '_' : '', dash = viejo ? [6, 4] : [];
+								return [{ label: pre + 'Demanda de dólares', data: recta(function (q) { return 720 - 2.4 * (q - dD); }, 40, 180), borderColor: cD, borderWidth: viejo ? 2 : 2.5, borderDash: dash, pointRadius: 0 },
+									{ label: pre + 'Oferta de dólares', data: recta(function (q) { return 260 + 2.2 * (q - dS); }, 40, 180), borderColor: cS, borderWidth: viejo ? 2 : 2.5, borderDash: dash, pointRadius: 0 }];
+							}
+							function pintarDiv() {
+								var e0 = eqDiv(0, 0), sets, pts, txt;
+								if (casoDiv === 'base') { sets = lineasDiv(0, 0); pts = [Object.assign(e0, { c: '#23394a' })]; txt = 'Ofrecen dólares quienes los reciben del exterior: exportadores, turistas que los cambian, empresas que invierten en el país, familias que reciben remesas. Los demandan quienes deben pagar afuera: importadores, quienes pagan deudas en dólares, empresas que envían utilidades. El precio de equilibrio es el tipo de cambio.'; }
+								else if (casoDiv === 'oferta') { var e1 = eqDiv(40, 0); sets = lineasDiv(0, 0, true).concat(lineasDiv(40, 0)); pts = [Object.assign(e0, { c: '#999' }), Object.assign(e1, { c: TURQ })]; txt = 'Entran más dólares: la oferta se desplaza a la derecha y el dólar se abarata, de ₡' + Math.round(e0.P) + ' a ₡' + Math.round(e1.P) + '. El colón se aprecia.'; }
+								else if (casoDiv === 'demanda') { var e2 = eqDiv(0, 40); sets = lineasDiv(0, 0, true).concat(lineasDiv(0, 40)); pts = [Object.assign(e0, { c: '#999' }), Object.assign(e2, { c: VINO })]; txt = 'Hay que pagar más dólares por el petróleo importado: la demanda se desplaza a la derecha y el dólar se encarece, de ₡' + Math.round(e0.P) + ' a ₡' + Math.round(e2.P) + '. El colón se deprecia.'; }
+								else { var e3 = eqDiv(40, 0), e4 = eqDiv(40, 22); sets = lineasDiv(40, 0, true).concat(lineasDiv(40, 22)); pts = [Object.assign(e3, { c: '#999' }), Object.assign(e4, { c: MORADO })]; txt = 'Con la abundancia de dólares, el tipo de cambio bajaría a ₡' + Math.round(e3.P) + '. Si el Banco Central compra dólares, agrega demanda y la caída es menor: queda en ₡' + Math.round(e4.P) + '. Los dólares que compra se suman a sus reservas: son los activos de reserva de la balanza de pagos.'; }
+								divChart.data.datasets = sets.concat([{ label: '_eq', data: pts.map(function (p) { return { x: p.Q, y: p.P }; }), backgroundColor: pts.map(function (p) { return p.c; }), borderColor: 'transparent', pointRadius: 5, showLine: false }]);
+								divChart.$pts = pts; divChart.update();
+								document.getElementById('divTexto').textContent = txt;
+							}
+							document.querySelectorAll('#divBotones button').forEach(function (b) {
+								b.addEventListener('click', function () { casoDiv = b.getAttribute('data-caso'); document.querySelectorAll('#divBotones button').forEach(function (x) { x.classList.remove('activo'); }); b.classList.add('activo'); pintarDiv(); });
+							});
+							pintarDiv();
+
+							// ---------- Datos del Excel ----------
+							var RESPALDO = {
+								general: { tc_reciente: 446.10, tc_reciente_fecha: '13 de noviembre de 2026', tc_max_2022: 696.76, peso_mx: 17.39, bigmac_fecha: 'julio de 2026', bigmac_cr_colones: 3150, bigmac_cr_tc: 450.28, bigmac_cr_usd: 7.00, bigmac_us_usd: 6.22, bp_anio: 2025 },
+								bp: { bienes: -900.03, servicios: 9460.02, viajes_x: 5571.29, ose_x: 7570.97, tic_x: 2667.84, ingreso_primario: -9730.29, ingreso_secundario: 632.35, remesas_recibidas: 769.85, cuenta_corriente: -537.96, cuenta_capital: 23.73, cuenta_financiera: -2894.07, ied_activos: 383.56, ied_pasivos: 5597.40, cartera_activos: 5524.47, cartera_pasivos: 1865.66, errores_omisiones: 304.98, activos_reserva: 2684.81 },
+								tc: [[1960,5.62],[1961,5.95],[1962,6.63],[1963,6.63],[1964,6.63],[1965,6.63],[1966,6.63],[1967,6.63],[1968,6.63],[1969,6.63],[1970,6.63],[1971,6.63],[1972,6.63],[1973,6.65],[1974,7.93],[1975,8.57],[1976,8.57],[1977,8.57],[1978,8.57],[1979,8.57],[1980,8.57],[1981,21.76],[1982,37.41],[1983,41.09],[1984,44.53],[1985,50.45],[1986,55.99],[1987,62.78],[1988,75.80],[1989,81.50],[1990,91.58],[1991,122.43],[1992,134.51],[1993,142.17],[1994,157.07],[1995,179.73],[1996,207.69],[1997,232.60],[1998,257.23],[1999,285.68],[2000,308.19],[2001,328.87],[2002,359.82],[2003,398.66],[2004,437.94],[2005,477.79],[2006,511.30],[2007,516.62],[2008,526.24],[2009,573.29],[2010,525.83],[2011,505.66],[2012,502.90],[2013,499.77],[2014,538.32],[2015,534.57],[2016,544.74],[2017,567.51],[2018,576.97],[2019,587.29],[2020,584.90],[2021,620.78],[2022,647.14],[2023,544.05],[2024,515.11],[2025,503.50]],
+								bigmac: [['India',2.45],['Japón',3.08],['China',3.91],['Guatemala',4.46],['Brasil',4.71],['Honduras',5.19],['Chile',5.41],['Canadá',5.81],['Estados Unidos',6.22],['México',6.27],['Costa Rica',7.00],['Zona del euro',7.08],['Colombia',8.00],['Suiza',9.04]]
+							};
+							function num(v) { if (v === null || v === undefined || v === '') return null; var n = (typeof v === 'number') ? v : parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+							function filas(wb, nombre) {
+								var ws = wb.Sheets[nombre]; if (!ws) return [];
+								var todas = XLSX.utils.sheet_to_json(ws, { header: 1, blankrows: true }), out = [];
+								for (var i = 1; i < todas.length; i++) { var f = todas[i]; if (!f || f[0] === undefined || f[0] === null || String(f[0]).trim() === '') break; out.push(f); }
+								return out;
+							}
+							function desdeExcel(wb) {
+								var g = {}, bp = {};
+								filas(wb, 'General').forEach(function (f) { g[String(f[0]).trim()] = (f[1] === undefined ? '' : f[1]); });
+								filas(wb, 'BalanzaPagos').forEach(function (f) { var k = String(f[0]).trim(); if (/^[a-z_]+$/.test(k)) bp[k] = num(f[1]); });
+								return { general: g, bp: bp,
+									tc: filas(wb, 'TipoCambio').map(function (f) { return [Math.round(num(f[0])), num(f[1])]; }).filter(function (f) { return f[1] !== null; }),
+									bigmac: filas(wb, 'BigMac').map(function (f) { return [String(f[0]).trim(), num(f[1])]; }) };
+							}
+							var tcChart = null, TC = [];
+							function aplicar(D) {
+								var g = D.general, b = D.bp;
+								var ied = b.ied_pasivos - b.ied_activos, cart = b.cartera_pasivos - b.cartera_activos, otros = -b.cuenta_financiera - ied - cart;
+								var bmEst = num(g.bigmac_cr_usd) > num(g.bigmac_us_usd) ? 'sobrevaluado' : 'subvaluado', bmPct = Math.round(Math.abs(num(g.bigmac_cr_usd) / num(g.bigmac_us_usd) - 1) * 100);
+								var v = { bp_anio: String(Math.round(num(g.bp_anio))), bp_anio2: String(Math.round(num(g.bp_anio))), viajes_x: miles(b.viajes_x), ose_tic_x: miles(b.ose_x + b.tic_x), cc_abs: miles(Math.abs(b.cuenta_corriente)), ied_neta: miles(ied), reservas: miles(b.activos_reserva),
+									tc_max_2022: Math.round(num(g.tc_max_2022)), tc_reciente: Math.round(num(g.tc_reciente)), tc_reciente2: Math.round(num(g.tc_reciente)), tc_reciente_fecha: g.tc_reciente_fecha, peso_mx: num(g.peso_mx).toFixed(1),
+									bigmac_fecha: g.bigmac_fecha, bigmac_cr_colones: miles(num(g.bigmac_cr_colones)), bigmac_cr_usd: num(g.bigmac_cr_usd).toFixed(2), bigmac_us_usd: num(g.bigmac_us_usd).toFixed(2), bigmac_estado: bmEst, bigmac_pct: bmPct + '%' };
+								document.querySelectorAll('[data-dato]').forEach(function (el) { var k = el.getAttribute('data-dato'); if (v[k] !== undefined && v[k] !== null && v[k] !== '') el.textContent = v[k]; });
+								document.getElementById('bpIdentidad').textContent = un(b.cuenta_corriente) + ' + ' + un(b.cuenta_capital) + ' − (' + un(b.cuenta_financiera) + ') + ' + un(b.errores_omisiones) + ' = ' + un(b.activos_reserva);
+
+								// Cascada
+								var pasos = [['Bienes', b.bienes], ['Servicios', b.servicios], ['Ingreso primario', b.ingreso_primario], ['Ingreso secundario', b.ingreso_secundario], ['= Cuenta corriente', null, 'total'],
+									['Cuenta de capital', b.cuenta_capital], ['Inversión directa', ied], ['Inversión de cartera', cart], ['Otros flujos financieros', otros], ['Errores y omisiones', b.errores_omisiones], ['= Suben las reservas', null, 'total']];
+								var acc = 0, datos = [], colores = [], etq = [];
+								pasos.forEach(function (p) {
+									if (p[2] === 'total') { datos.push([0, acc]); colores.push(NAVY); etq.push(acc); }
+									else { datos.push([acc, acc + p[1]]); colores.push(p[1] >= 0 ? 'rgba(0, 67, 80, 0.75)' : 'rgba(122, 24, 40, 0.8)'); etq.push(p[1]); acc += p[1]; }
+								});
+								new Chart(document.getElementById('cascadaChart').getContext('2d'), {
+									type: 'bar', data: { labels: pasos.map(function (p) { return p[0]; }), datasets: [{ data: datos, backgroundColor: colores, borderWidth: 0, barPercentage: 0.75 }] },
+									options: { maintainAspectRatio: false, layout: { padding: { top: 16 } },
+										plugins: { title: titulo('Costa Rica: balanza de pagos ' + v.bp_anio + ' (millones de US$)'), legend: { display: false }, tooltip: { callbacks: { label: function (it) { return miles(etq[it.dataIndex]) + ' millones de US$'; } } } },
+										scales: { x: { ticks: { maxRotation: 45, minRotation: 0, autoSkip: false, font: { size: 11 }, callback: function (val) { var t = this.getLabelForValue(val); return t.length > 16 ? t.split(' ').reduce(function (a, w) { var l = a[a.length - 1]; if ((l + ' ' + w).trim().length > 14) a.push(w); else a[a.length - 1] = (l + ' ' + w).trim(); return a; }, ['']) : t; } } },
+											y: { ticks: { callback: function (val) { return miles(val); } }, grid: { color: function (c) { return c.tick.value === 0 ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.08)'; } } } } },
+									plugins: [{ id: 'cascLbl', afterDatasetsDraw: function (c) { var ctx = c.ctx; ctx.save();
+										c.getDatasetMeta(0).data.forEach(function (bar, j) { var top = Math.min(bar.y, bar.base), bot = Math.max(bar.y, bar.base); var arriba = etq[j] >= 0; caja(ctx, (etq[j] > 0 && pasos[j][2] !== 'total' ? '+' : '') + miles(etq[j]), bar.x, arriba ? top - 10 : bot + 10, pasos[j][2] === 'total' ? NAVY : (arriba ? TURQ : VINO), 'bold 11px Arial'); });
+										ctx.restore(); } }]
+								});
+
+								// Tipo de cambio
+								TC = D.tc; pintarTC('todo');
+
+								// Big Mac
+								var BM = D.bigmac, us = num(g.bigmac_us_usd);
+								new Chart(document.getElementById('bigmacChart').getContext('2d'), {
+									type: 'bar', data: { labels: BM.map(function (f) { return f[0]; }), datasets: [{ data: BM.map(function (f) { return f[1]; }), backgroundColor: BM.map(function (f) { return f[0] === 'Costa Rica' ? VINO : (f[0] === 'Estados Unidos' ? NAVY : 'rgba(31, 52, 92, 0.3)'); }), borderWidth: 0 }] },
+									options: { indexAxis: 'y', maintainAspectRatio: false,
+										plugins: { title: titulo('Precio de una Big Mac en dólares (' + g.bigmac_fecha + ')'), legend: { display: false }, tooltip: { callbacks: { label: function (it) { return '$' + it.raw.toFixed(2); } } } },
+										scales: { x: { beginAtZero: true, suggestedMax: 10, ticks: { callback: function (val) { return '$' + val; } } }, y: { ticks: { font: function (c) { var t = BM[c.index] && BM[c.index][0]; return { size: 12, weight: (t === 'Costa Rica' || t === 'Estados Unidos') ? 'bold' : 'normal' }; } } } } },
+									plugins: [{ id: 'bmLbl', afterDatasetsDraw: function (c) { var x = c.scales.x, y = c.scales.y, ctx = c.ctx; ctx.save();
+										ctx.setLineDash([5, 4]); ctx.strokeStyle = NAVY; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x.getPixelForValue(us), y.top); ctx.lineTo(x.getPixelForValue(us), y.bottom); ctx.stroke(); ctx.setLineDash([]);
+										ctx.font = '11px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+										c.getDatasetMeta(0).data.forEach(function (bar, j) { ctx.fillStyle = BM[j][0] === 'Costa Rica' ? VINO : '#23394a'; ctx.fillText('$' + BM[j][1].toFixed(2), bar.x + 5, bar.y); });
+										ctx.restore(); } }]
+								});
+							}
+							var REG = [[1960, 1980.5, 'Tipo de cambio fijo', 'rgba(31,52,92,0.05)'], [1980.5, 1984.5, 'Crisis', 'rgba(122,24,40,0.10)'], [1984.5, 2006.5, 'Minidevaluaciones', 'rgba(110,92,136,0.08)'], [2006.5, 2014.5, 'Bandas', 'rgba(0,67,80,0.08)'], [2014.5, 2026, 'Flotación administrada', 'rgba(31,52,92,0.08)']];
+							function pintarTC(rango) {
+								var datos = TC.filter(function (f) { return rango === 'todo' || (f[0] >= 1974 && f[0] <= 1992); }).map(function (f) { return { x: f[0], y: f[1] }; });
+								var xmin = rango === 'todo' ? 1960 : 1974, xmax = rango === 'todo' ? TC[TC.length - 1][0] + 1 : 1992;
+								var marcas = rango === 'todo' ? [1980, 1986, 2022, TC[TC.length - 1][0]] : [1980, 1982, 1986, 1990];
+								var cfg = { type: 'line', data: { datasets: [{ label: 'Colones por dólar', data: datos, borderColor: NAVY, backgroundColor: NAVY, borderWidth: 2.5, pointRadius: rango === 'todo' ? 0 : 3, tension: 0 }] },
+									options: { maintainAspectRatio: false, animation: { duration: 400 }, layout: { padding: { top: 24 } },
+										plugins: { title: { display: false }, legend: { display: false }, tooltip: { callbacks: { title: function (i) { return String(i[0].raw.x); }, label: function (it) { return '₡' + it.raw.y.toFixed(2) + ' por dólar'; } } } },
+										scales: { x: { type: 'linear', min: xmin, max: xmax, ticks: { stepSize: rango === 'todo' ? 10 : 2, callback: function (v) { return String(v); } } }, y: { beginAtZero: true, suggestedMax: rango === 'todo' ? 700 : 100, ticks: { callback: function (v) { return '₡' + v; } } } } },
+									plugins: [{ id: 'tcReg', beforeDatasetsDraw: function (c) { var x = c.scales.x, y = c.scales.y, ctx = c.ctx; ctx.save(); ctx.font = '11px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+										REG.forEach(function (r) { var a = Math.max(r[0], x.min), b2 = Math.min(r[1], x.max); if (b2 <= a) return; ctx.fillStyle = r[3]; ctx.fillRect(x.getPixelForValue(a), y.top, x.getPixelForValue(b2) - x.getPixelForValue(a), y.bottom - y.top); ctx.fillStyle = '#6b6b6b'; var w = x.getPixelForValue(b2) - x.getPixelForValue(a); if (w > ctx.measureText(r[2]).width + 6) ctx.fillText(r[2], (x.getPixelForValue(a) + x.getPixelForValue(b2)) / 2, y.top + 4); });
+										ctx.restore(); }, afterDatasetsDraw: function (c) { var x = c.scales.x, y = c.scales.y, ctx = c.ctx; ctx.save();
+										marcas.forEach(function (a) { var f = TC.filter(function (t) { return t[0] === a; })[0]; if (!f) return; caja(ctx, '₡' + (f[1] < 100 ? f[1].toFixed(2) : Math.round(f[1])) + ' (' + a + ')', x.getPixelForValue(a) + (a === TC[TC.length - 1][0] ? -34 : (a === 2022 && rango === 'todo' ? -48 : 0)), y.getPixelForValue(f[1]) + (a === 2022 && rango === 'todo' ? 2 : -14), NAVY, 'bold 11px Arial'); });
+										ctx.restore(); } }] };
+								if (tcChart) tcChart.destroy();
+								tcChart = new Chart(document.getElementById('tcChart').getContext('2d'), cfg);
+							}
+							document.querySelectorAll('#tcBotones button').forEach(function (b) {
+								b.addEventListener('click', function () { document.querySelectorAll('#tcBotones button').forEach(function (x) { x.classList.remove('activo'); }); b.classList.add('activo'); if (TC.length) pintarTC(b.getAttribute('data-rango')); });
+							});
+							function respaldo(motivo) {
+								var aviso = document.getElementById('avisoDatos');
+								aviso.textContent = 'No se pudo leer el archivo de datos actualizado; se muestran los datos de respaldo.'; aviso.style.display = 'block';
+								if (window.console) console.warn('7B: usando datos de respaldo', motivo);
+								aplicar(RESPALDO);
+							}
+							if (typeof XLSX === 'undefined' || !window.fetch) { respaldo('sin XLSX/fetch'); return; }
+							fetch('datos/7B-datos.xlsx?t=' + Date.now(), { cache: 'no-store' })
+								.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+								.then(function (buf) { var D = desdeExcel(XLSX.read(buf, { type: 'array' })); if (!D.tc.length || !D.bigmac.length || D.bp.activos_reserva === undefined) throw new Error('Excel incompleto'); aplicar(D); })
+								.catch(respaldo);
+						})();
+						</script>
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- jQuery -->
+	<script src="js/jquery.min.js"></script>
+	<!-- jQuery Easing -->
+	<script src="js/jquery.easing.1.3.js"></script>
+	<!-- Bootstrap -->
+	<script src="js/bootstrap.min.js"></script>
+	<!-- Waypoints -->
+	<script src="js/jquery.waypoints.min.js"></script>
+	<!-- Owl Carousel -->
+	<script src="js/owl.carousel.min.js"></script>
+	<!-- Magnific Popup -->
+	<script src="js/jquery.magnific-popup.min.js"></script>
+	<script src="js/magnific-popup-options.js"></script>
+
+	<!-- Main JS (Do not remove) -->
+	<script src="js/main.js"></script>
+
+	</body>
+</html>
+
