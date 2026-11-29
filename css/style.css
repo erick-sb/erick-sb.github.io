@@ -1899,3 +1899,34 @@ html, body { max-width: 100%; overflow-x: hidden; }
 #colorlib-work .clase-pronto .clase-tit, #colorlib-work .clase-pronto .clase-desc { color: #aaa; }
 #colorlib-work .clase-pronto .clase-cod-rep { background: #bbb; }
 #colorlib-work .clase-pronto .clase-link:hover .clase-tit { text-decoration: none; }
+/* Ejercicios interactivos */
+#colorlib-work .exercise-section .ej-ayuda { position: absolute; top: 14px; right: 14px; font-size: 12px; color: #888; font-style: italic; }
+#colorlib-work ol.opciones-activas { padding-left: 0; list-style: none; counter-reset: op; }
+#colorlib-work ol.opciones-activas li { counter-increment: op; position: relative; cursor: pointer; border: 1px solid rgba(31, 52, 92, 0.18); background: #fff; border-radius: 6px; padding: 7px 12px 7px 40px; margin: 6px 0; text-align: left; transition: border-color .15s, background .15s; }
+#colorlib-work ol.opciones-activas li::before { content: counter(op, upper-alpha); position: absolute; left: 12px; top: 7px; font-weight: bold; color: #1f345c; }
+#colorlib-work ol.opciones-activas li:hover { border-color: #1f345c; background: rgba(31, 52, 92, 0.03); }
+#colorlib-work ol.opciones-activas li:focus { outline: 2px solid rgba(31, 52, 92, 0.35); outline-offset: 1px; }
+#colorlib-work ol.opciones-activas li.ej-correcta { border-color: #004350; background: rgba(0, 67, 80, 0.1); }
+#colorlib-work ol.opciones-activas li.ej-correcta::after { content: "✓"; position: absolute; right: 12px; top: 7px; color: #004350; font-weight: bold; }
+#colorlib-work ol.opciones-activas li.ej-incorrecta { border-color: #7A1828; background: rgba(122, 24, 40, 0.07); cursor: default; }
+#colorlib-work ol.opciones-activas li.ej-incorrecta::after { content: "✗"; position: absolute; right: 12px; top: 7px; color: #7A1828; font-weight: bold; }
+#colorlib-work ol.opciones-activas li.ej-descartada { opacity: .55; cursor: default; }
+#colorlib-work ol.opciones-activas li[aria-disabled="true"]:hover { border-color: inherit; }
+#colorlib-work .ej-feedback { margin: 4px 0 14px; font-size: 14px; text-align: left; }
+#colorlib-work .ej-feedback:empty { display: none; }
+#colorlib-work .ej-feedback p { margin: 0 0 6px; }
+#colorlib-work .ej-veredicto { font-weight: bold; }
+#colorlib-work .ej-bien { color: #004350; } #colorlib-work .ej-mal { color: #7A1828; } #colorlib-work .ej-sol { color: #1f345c; }
+#colorlib-work .ej-exp { color: #555; line-height: 1.6; border-left: 3px solid rgba(0, 67, 80, 0.35); padding-left: 10px; }
+#colorlib-work .ej-btn { border: 1px solid rgba(31, 52, 92, 0.3); background: #fff; color: #23394a; border-radius: 4px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+#colorlib-work .ej-btn:hover { border-color: #1f345c; }
+@media (max-width: 600px) { #colorlib-work .exercise-section .ej-ayuda { position: static; display: block; margin-top: 30px; } #colorlib-work .exercise-section .ej-ayuda + .exercise-content { margin-top: 6px; } }
+#colorlib-work ol.opciones-activas li { padding-right: 32px; }
+#colorlib-main-nav ul li.menu-actual a { color: #6E5C88; font-weight: bold; }
+/* 3B clasificador */
+#colorlib-work .clasif-marcador { float: right; font-weight: normal; font-size: 12px; color: #888; }
+#colorlib-work .clasif-item { font-size: 20px; font-weight: bold; color: #1f345c; text-align: center; padding: 18px 10px; margin: 6px 0 12px; background: rgba(31, 52, 92, 0.04); border-radius: 6px; }
+#colorlib-work #clasifBotones { justify-content: center; }
+#colorlib-work #clasifBotones button.clasif-bien { background: #004350; color: #fff; border-color: #004350; opacity: 1; }
+#colorlib-work #clasifBotones button.clasif-mal { background: #7A1828; color: #fff; border-color: #7A1828; opacity: 1; }
+#colorlib-work #clasifBotones button:disabled:not(.clasif-bien):not(.clasif-mal) { opacity: .5; }

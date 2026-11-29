@@ -3,7 +3,7 @@
 	<head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<title>XE0156-3B</title>
+	<title>3B · Los bienes públicos y los recursos comunes | XE0156</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="" />
 	<meta name="keywords" content="" />
@@ -38,7 +38,7 @@
 	<!-- Magnific Popup -->
 	<link rel="stylesheet" href="css/magnific-popup.css">
 
-	<link rel="stylesheet" href="css/style.css?v=34">
+	<link rel="stylesheet" href="css/style.css?v=36">
 
 
 	<!-- Modernizr JS -->
@@ -145,6 +145,18 @@
 											<div class="mkt mkt-oligopolio" style="grid-column: 4; grid-row: 4; flex-direction: column;">Bienes públicos<span style="font-weight: normal; font-size: 13px;">fuegos artificiales, seguridad pública</span></div>
 										</div>
 									</div>
+									<div class="simulador clasif" id="clasif">
+										<p class="oada-tit">¿Qué tipo de bien es? <span class="clasif-marcador" id="clasifMarcador"></span></p>
+										<div class="clasif-item" id="clasifItem"></div>
+										<div class="oada-botones" id="clasifBotones">
+											<button type="button" data-t="privado">Bien privado</button>
+											<button type="button" data-t="club">Bien tipo club</button>
+											<button type="button" data-t="comun">Recurso común</button>
+											<button type="button" data-t="publico">Bien público</button>
+										</div>
+										<p class="oada-texto" id="clasifTexto"></p>
+										<div class="oada-botones"><button type="button" id="clasifSig" class="aplicar" style="display: none;">Siguiente →</button></div>
+									</div>
 									<p>Los <strong>bienes privados</strong> son rivales y excluibles, y son los que hemos estudiado hasta ahora. El mercado los produce y los distribuye eficientemente: solo los consume quien paga por ellos, y como se agotan al consumirse, cada unidad adicional tiene un costo marginal que se refleja en el precio. Los otros tres grupos son los que generan problemas.</p>
 
 									<h2>Los bienes públicos</h2>
@@ -171,10 +183,7 @@
 										<div class="exercise-tag">Ejercicio</div>
 										<div class="exercise-content">
 											<p>¿Cuál de los siguientes bienes es un bien público en el sentido económico?</p>
-											<p>A) Una señal de alto.<br>
-											B) Una carretera con peaje.<br>
-											C) Un estacionamiento público.<br>
-											D) Un bus de transporte de pasajeros.</p>
+											<ol class="opciones" data-ok="A" data-exp="Una señal de alto no es rival (que una persona la vea no impide que otra la vea) ni excluible (no se puede impedir que alguien la use). La carretera con peaje, el estacionamiento y el bus sí son excluibles."><li>Una señal de alto.</li><li>Una carretera con peaje.</li><li>Un estacionamiento público.</li><li>Un bus de transporte de pasajeros.</li></ol>
 										</div>
 									</div>
 
@@ -182,10 +191,7 @@
 										<div class="exercise-tag">Ejercicio</div>
 										<div class="exercise-content">
 											<p>Los productores privados, operando por medio del mercado, producirán menos bienes públicos de los deseados (o no los producirán del todo) porque:</p>
-											<p>A) la competencia siempre los ofrece a un precio más bajo, y entonces nadie los produce.<br>
-											B) el costo de producir esos bienes públicos es mayor que el monto en que la gente los valora.<br>
-											C) la gente quiere esos bienes, pero quiere aún más otros bienes que se ofrecen en el mercado.<br>
-											D) la gente, aunque quiere esos bienes, no va a pagar por ellos porque los podría consumir sin pagar.</p>
+											<ol class="opciones" data-ok="D" data-exp="Como no se puede excluir a quien no paga, cada persona tiene el incentivo de esperar a que otros paguen: es el problema del polizón. Por eso el mercado los produce poco o nada."><li>la competencia siempre los ofrece a un precio más bajo, y entonces nadie los produce.</li><li>el costo de producir esos bienes públicos es mayor que el monto en que la gente los valora.</li><li>la gente quiere esos bienes, pero quiere aún más otros bienes que se ofrecen en el mercado.</li><li>la gente, aunque quiere esos bienes, no va a pagar por ellos porque los podría consumir sin pagar.</li></ol>
 										</div>
 									</div>
 
@@ -207,10 +213,7 @@
 										<div class="exercise-tag">Ejercicio</div>
 										<div class="exercise-content">
 											<p>Los bienes _______ son aquellos que no presentan rivalidad en el consumo, pero que sí permiten excluir a quien no pague por ellos. Generan una falsa _______ y, por tanto, una asignación ineficiente, pues la exclusión restringe innecesariamente el consumo de estos bienes. Complete el enunciado:</p>
-											<p>A) tipo club / escasez.<br>
-											B) comunes / abundancia.<br>
-											C) privados / escasez.<br>
-											D) públicos / abundancia.</p>
+											<ol class="opciones" data-ok="A" data-exp="Los bienes tipo club no son rivales pero sí excluibles. Al cobrar por algo que podría usar más gente sin costo adicional, se crea una escasez artificial."><li>tipo club / escasez.</li><li>comunes / abundancia.</li><li>privados / escasez.</li><li>públicos / abundancia.</li></ol>
 										</div>
 									</div>
 
@@ -246,10 +249,7 @@
 										<div class="exercise-tag">Ejercicio</div>
 										<div class="exercise-content">
 											<p>Los hospitales de la CCSS tienen el problema de las filas de espera, lo que hace que algunas veces se deba esperar días o meses por la atención. A su vez, ninguna persona puede ser excluida de sus servicios, pues son un derecho de los ciudadanos. Por lo tanto, los hospitales son un ejemplo de:</p>
-											<p>A) bien reservado.<br>
-											B) recurso común.<br>
-											C) bien público.<br>
-											D) bien privado.</p>
+											<ol class="opciones" data-ok="B" data-exp="No se puede excluir a nadie, pero sí hay rivalidad: la atención que recibe una persona reduce la disponible para otras, de ahí las filas. Esa combinación define un recurso común."><li>bien reservado.</li><li>recurso común.</li><li>bien público.</li><li>bien privado.</li></ol>
 										</div>
 									</div>
 
@@ -287,10 +287,7 @@
 										<div class="exercise-tag">Ejercicio</div>
 										<div class="exercise-content">
 											<p>Clasifique estos tres bienes según su rivalidad y exclusión: la electricidad residencial, el alumbrado público y la señal de radio abierta. ¿Cuál es la clasificación correcta, respectivamente?</p>
-											<p>A) Bien privado – bien público – bien público.<br>
-											B) Bien club – recurso común – bien público.<br>
-											C) Bien privado – recurso común – bien club.<br>
-											D) Bien público – bien público – bien club.</p>
+											<ol class="opciones" data-ok="A" data-exp="La electricidad residencial es rival y excluible (bien privado); el alumbrado público y la señal de radio abierta no son rivales ni excluibles (bienes públicos)."><li>Bien privado – bien público – bien público.</li><li>Bien club – recurso común – bien público.</li><li>Bien privado – recurso común – bien club.</li><li>Bien público – bien público – bien club.</li></ol>
 										</div>
 									</div>
 
@@ -334,6 +331,48 @@
 	</div>
 
 
+	
+						<script>
+						(function () {
+							var ITEMS = [
+								['Un gallo pinto en una soda', 'privado', 'Si usted se lo come, nadie más puede (rival), y la soda solo se lo da a quien paga (excluible).'],
+								['Una película en una plataforma de streaming', 'club', 'Que usted la vea no impide que otros la vean (no rival), pero hay que pagar la suscripción para verla (excluible).'],
+								['Los peces del golfo de Nicoya', 'comun', 'Lo que pesca una lancha ya no lo puede pescar otra (rival), pero es difícil impedir que alguien pesque (no excluible).'],
+								['El alumbrado público', 'publico', 'Que una persona use la luz de la calle no reduce la de otra (no rival), y no se puede impedir que alguien la aproveche (no excluible).'],
+								['La defensa contra un huracán: el sistema de alertas de la CNE', 'publico', 'La alerta protege a todos a la vez (no rival) y no se puede excluir a nadie de recibirla (no excluible).'],
+								['Un parque nacional con entrada pagada y poca gente', 'club', 'Con poca gente, una visita más no reduce la de otros (no rival), pero se cobra la entrada (excluible). Si se llena, empieza a volverse rival.'],
+								['Una playa pública abarrotada en Semana Santa', 'comun', 'No se puede cobrar la entrada (no excluible), pero con tanta gente el espacio de uno reduce el de otro (rival).'],
+								['El wifi de una cafetería con contraseña', 'club', 'Mientras no se sature, que una persona más se conecte no afecta a los demás (no rival), pero solo entra quien tiene la contraseña (excluible).'],
+								['Un medicamento en la farmacia', 'privado', 'Cada dosis la usa una sola persona (rival) y la farmacia solo la entrega a quien paga (excluible).'],
+								['El conocimiento del teorema de Pitágoras', 'publico', 'Que usted lo use no impide que otros lo usen (no rival), y no hay forma de impedir que alguien lo aprenda (no excluible).']
+							];
+							var NOM = { privado: 'un bien privado', club: 'un bien tipo club', comun: 'un recurso común', publico: 'un bien público' };
+							var i = 0, aciertos = 0, respondido = false;
+							function pintar() {
+								respondido = false;
+								document.getElementById('clasifItem').textContent = ITEMS[i][0];
+								document.getElementById('clasifTexto').textContent = '¿Es rival? ¿Es excluible? Elija una opción.';
+								document.getElementById('clasifMarcador').textContent = (i + 1) + ' de ' + ITEMS.length + ' · aciertos: ' + aciertos;
+								document.querySelectorAll('#clasifBotones button').forEach(function (b) { b.classList.remove('activo', 'clasif-mal', 'clasif-bien'); b.disabled = false; });
+								document.getElementById('clasifSig').style.display = 'none';
+							}
+							document.querySelectorAll('#clasifBotones button').forEach(function (b) {
+								b.addEventListener('click', function () {
+									if (respondido) return; respondido = true;
+									var ok = ITEMS[i][1], t = b.getAttribute('data-t');
+									if (t === ok) aciertos++;
+									document.querySelectorAll('#clasifBotones button').forEach(function (x) { x.disabled = true; if (x.getAttribute('data-t') === ok) x.classList.add('clasif-bien'); });
+									if (t !== ok) b.classList.add('clasif-mal');
+									document.getElementById('clasifTexto').textContent = (t === ok ? '¡Correcto! ' : 'No: es ' + NOM[ok] + '. ') + ITEMS[i][2];
+									document.getElementById('clasifMarcador').textContent = (i + 1) + ' de ' + ITEMS.length + ' · aciertos: ' + aciertos;
+									var sig = document.getElementById('clasifSig'); sig.style.display = 'inline-block'; sig.textContent = i < ITEMS.length - 1 ? 'Siguiente →' : 'Empezar de nuevo';
+								});
+							});
+							document.getElementById('clasifSig').addEventListener('click', function () { if (i < ITEMS.length - 1) i++; else { i = 0; aciertos = 0; } pintar(); });
+							pintar();
+						})();
+						</script>
+
 	<!-- jQuery -->
 	<script src="js/jquery.min.js"></script>
 	<!-- jQuery Easing -->
@@ -350,6 +389,7 @@
 
 	<!-- Main JS (Do not remove) -->
 	<script src="js/main.js"></script>
+	<script src="js/ejercicios.js?v=1"></script>
 
 	</body>
 </html>
