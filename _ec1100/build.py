@@ -24,6 +24,11 @@ TEMAS = [
     (8, 'Las fuerzas del mercado: oferta y demanda', 'Oferta y demanda', '8-Mercado.pdf'),
     (9, 'La eficiencia del mercado', 'Eficiencia del mercado', '9-La eficiencia del mercado.pdf'),
     (10, 'El mercado de factores de producción', 'Mercado de factores', '10-Factores de producción.pdf'),
+    (11, 'Los ingresos y la discriminación', 'Ingresos', '11-Ingresos y discriminación.pdf'),
+    (12, 'El poder de mercado', 'Poder de mercado', '12-Poder de mercado.pdf'),
+    (13, 'Las decisiones del Estado: controles de precios e impuestos', 'Controles e impuestos', '13-Control de precios.pdf'),
+    (14, 'Las externalidades', 'Externalidades', '14-Externalidades.pdf'),
+    (15, 'Los bienes públicos y los recursos comunes', 'Bienes públicos', '15-Tipos de bienes (publicos).pdf'),
 ]
 
 CABEZA = '''<!DOCTYPE HTML>
@@ -160,7 +165,7 @@ def leer_version(patron, archivo, defecto):
 def main():
     css = leer_version(r'style\.css\?v=(\d+)', 'XE0156.html', '37')
     js = '1'
-    menu = '\n'.join('\t\t\t\t\t\t\t<li><a href="EC1100-%02d.html">%d. %s</a></li>' % (n, n, t) for n, t, _, _ in TEMAS)
+    menu = '\n'.join('\t\t\t\t\t\t\t<li><a href="EC1100-%02d.html">%d. %s</a></li>' % (n, n, t) for n, t, _, _ in TEMAS if os.path.exists(os.path.join(SRC, '%02d.html' % n)))
     for i, (n, titulo, corto, pdf) in enumerate(TEMAS):
         ruta = os.path.join(SRC, '%02d.html' % n)
         if not os.path.exists(ruta):

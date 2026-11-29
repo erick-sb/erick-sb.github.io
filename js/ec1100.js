@@ -10,6 +10,7 @@ window.EC = (function () {
 	function num(v, d) {
 		d = d || 0;
 		var s = Math.abs(v).toFixed(d).split('.');
+		if (s[1] && /^0+$/.test(s[1])) s = [s[0]];
 		s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 		return (v < 0 ? '−' : '') + s.join('.');
 	}
@@ -390,6 +391,106 @@ window.EC = (function () {
 		slider(cfg.slider, pintar); pintar();
 	}
 
+
+	/* ---------- Controles de precios e impuestos sobre un mercado lineal ----------
+	   D: P = a − bQ; S: P = c + dQ. cfg.modo: 'maximo' | 'minimo' | 'impuesto'. cfg.slider (valor del control). cfg.botones opcional (data-b, data-d cambian pendientes) */
+	function controles(cfg) {
+		var D = Object.assign({}, cfg.D), S = Object.assign({}, cfg.S), pre = cfg.ypre === undefined ? '$' : cfg.ypre;
+		var c = grafico(cfg.canvas, { xmax: cfg.xmax, ymax: cfg.ymax, xlab: cfg.xlab || 'Cantidad', ylab: cfg.ylab || 'Precio', ypre: pre, leyenda: true });
+		function pintar() {
+			var v = +$(cfg.slider).value, a = D.a, b = D.b, cc = S.c, d = S.d;
+			var qe = (a - cc) / (b + d), pe = a - b * qe, sets = [], polys = [], etq = [], guias = [], msg;
+			var dl = [[0, a], [Math.min(cfg.xmax, a / b), Math.max(0, a - b * cfg.xmax)]], sl = [[0, cc], [Math.min(cfg.xmax, (cfg.ymax - cc) / d), Math.min(cfg.ymax, cc + d * cfg.xmax)]];
+			sets.push(linea(dl, C.navy, { label: cfg.nombres ? cfg.nombres[0] : 'Demanda' }), linea(sl, C.turq, { label: cfg.nombres ? cfg.nombres[1] : 'Oferta' }));
+			var EC0 = qe * (a - pe) / 2, EP0 = qe * (pe - cc) / 2;
+			if (cfg.modo === 'impuesto') {
+				texto(cfg.slider + 'Txt', pre + num(v, v % 1 ? 1 : 0) + ' por unidad');
+				var q = Math.max(0, (a - cc - v) / (b + d)), pd = a - b * q, ps = pd - v;
+				if (v > 0) {
+					sets.push(linea([[0, cc + v], [Math.min(cfg.xmax, (cfg.ymax - cc - v) / d), Math.min(cfg.ymax, cc + v + d * cfg.xmax)]], C.turq, { label: 'Oferta + impuesto', w: 1.8, dash: [6, 3] }));
+					polys.push({ pts: [[0, a], [0, pd], [q, pd]], c: AREA.ec }, { pts: [[0, ps], [0, cc], [q, ps]], c: AREA.ep }, { pts: [[0, pd], [0, ps], [q, ps], [q, pd]], c: 'rgba(31,52,92,0.16)' }, { pts: [[q, pd], [qe, pe], [q, ps]], c: AREA.pie });
+					guias.push({ x1: 0, y1: pd, x2: q, y2: pd }, { x1: 0, y1: ps, x2: q, y2: ps }, { x1: q, y1: 0, x2: q, y2: pd }, { x1: 0, y1: pe, x2: qe, y2: pe, c: '#bbb' });
+					etq.push({ t: 'Recaudación', x: q / 2, y: (pd + ps) / 2, c: C.navy, f: 'bold 11px Arial' });
+					var rec = v * q, pie = v * (qe - q) / 2, cons = pd - pe, prod = pe - ps;
+					msg = 'Los compradores pagan <strong>' + pre + num(pd, 2) + '</strong> y los vendedores reciben <strong>' + pre + num(ps, 2) + '</strong> (antes, ' + pre + num(pe, 2) + '). De cada ' + pre + num(v, v % 1 ? 1 : 0) + ' de impuesto, los compradores cargan ' + pre + num(cons, 2) + ' (' + num(cons / v * 100) + '%) y los vendedores ' + pre + num(prod, 2) + ' (' + num(prod / v * 100) + '%). Se vende ' + num(q, 1) + ' en vez de ' + num(qe, 1) + '. Recaudación: <strong>' + pre + num(rec, 1) + '</strong>; pérdida irrecuperable: <strong>' + pre + num(pie, 1) + '</strong>.';
+				} else { polys.push({ pts: [[0, a], [0, pe], [qe, pe]], c: AREA.ec }, { pts: [[0, pe], [0, cc], [qe, pe]], c: AREA.ep }); msg = 'Sin impuesto: P = ' + pre + num(pe, 2) + ', Q = ' + num(qe, 1) + '. Excedente total: ' + pre + num(EC0 + EP0, 1) + '.'; }
+			} else {
+				texto(cfg.slider + 'Txt', pre + num(v));
+				sets.push(linea([[0, v], [cfg.xmax, v]], C.vino, { label: cfg.modo === 'maximo' ? 'Precio máximo' : 'Precio mínimo', w: 2 }));
+				var qd = Math.max(0, (a - v) / b), qs = Math.max(0, (v - cc) / d);
+				var vinc = cfg.modo === 'maximo' ? v < pe : v > pe;
+				if (!vinc) { msg = 'Con ' + (cfg.modo === 'maximo' ? 'un precio máximo' : 'un precio mínimo') + ' de ' + pre + num(v) + ' el control <strong>no es vinculante</strong>: el precio de equilibrio (' + pre + num(pe) + ') ya lo cumple, y el mercado funciona igual que sin control.'; sets.push(punto(qe, pe, C.vino, 5)); }
+				else {
+					var q2 = Math.min(qd, qs), pd2 = a - b * q2, ps2 = cc + d * q2;
+					sets.push(punto(qd, v, C.navy, 5), punto(qs, v, C.turq, 5));
+					polys.push({ pts: [[q2, pd2], [qe, pe], [q2, ps2]], c: AREA.pie });
+					etq.push({ t: (cfg.modo === 'maximo' ? 'Escasez: ' : 'Exceso de oferta: ') + num(Math.abs(qd - qs), 1), x: (qd + qs) / 2, y: v, dy: cfg.modo === 'maximo' ? 14 : -14, c: C.vino, f: 'bold 12px Arial' });
+					var pie2 = (qe - q2) * (pd2 - ps2) / 2;
+					msg = 'A ' + pre + num(v) + ' se demandan ' + num(qd, 1) + ' y se ofrecen ' + num(qs, 1) + '. ' + (cfg.modo === 'maximo' ? 'Hay <strong>escasez</strong>: solo se intercambia lo que los vendedores ofrecen (' + num(q2, 1) + ').' : 'Hay <strong>exceso de oferta</strong>: solo se intercambia lo que los compradores demandan (' + num(q2, 1) + ').') + ' Pérdida irrecuperable: <strong>' + pre + num(pie2, 1) + '</strong> (como mínimo: si el bien no llega a quienes más lo valoran, la pérdida es mayor).';
+				}
+			}
+			c.$polys = polys; c.$etq = etq; c.$guias = guias; c.data.datasets = sets; c.update();
+			texto(cfg.salida, msg);
+		}
+		slider(cfg.slider, pintar);
+		if (cfg.botones) botones(cfg.botones, function (bt) { if (bt.getAttribute('data-b')) D.b = +bt.getAttribute('data-b'); if (bt.getAttribute('data-a')) D.a = +bt.getAttribute('data-a'); if (bt.getAttribute('data-d')) S.d = +bt.getAttribute('data-d'); if (bt.getAttribute('data-c')) S.c = +bt.getAttribute('data-c'); pintar(); });
+		pintar();
+	}
+
+	/* ---------- Monopolio frente a competencia: D: P = a − bQ, CM constante ---------- */
+	function monopolio(cfg) {
+		var a = cfg.a, b = cfg.b;
+		var c = grafico(cfg.canvas, { xmax: a / b, ymax: a, xlab: cfg.xlab || 'Cantidad', ylab: 'Precio', ypre: '$', leyenda: true });
+		function pintar() {
+			var cm = +$(cfg.slider).value; texto(cfg.slider + 'Txt', '$' + cm);
+			var qc = (a - cm) / b, qm = (a - cm) / (2 * b), pm = a - b * qm;
+			c.data.datasets = [linea([[0, a], [a / b, 0]], C.navy, { label: 'Demanda (ingreso promedio)' }), linea([[0, a], [a / (2 * b), 0]], C.morado, { label: 'Ingreso marginal', w: 2, dash: [6, 3] }), linea([[0, cm], [a / b, cm]], C.vino, { label: 'Costo marginal' }), punto(qm, pm, C.vino, 6), punto(qc, cm, C.gris, 5)];
+			c.$polys = [{ pts: [[0, pm], [0, cm], [qm, cm], [qm, pm]], c: 'rgba(31,52,92,0.16)' }, { pts: [[qm, pm], [qc, cm], [qm, cm]], c: AREA.pie }, { pts: [[0, a], [0, pm], [qm, pm]], c: AREA.ec }];
+			c.$guias = [{ x1: qm, y1: 0, x2: qm, y2: pm }, { x1: qm, y1: cm, x2: qm, y2: a - 2 * b * qm }];
+			c.$etq = [{ t: 'Renta monopólica', x: qm / 2, y: (pm + cm) / 2, c: C.navy, f: 'bold 11px Arial' }, { t: 'M', x: qm, y: pm, dx: 10, dy: -12, c: C.vino, f: 'bold 13px Arial' }, { t: 'C', x: qc, y: cm, dx: 8, dy: -12, c: '#888', f: 'bold 13px Arial' }];
+			c.update();
+			var renta = (pm - cm) * qm, pie = (pm - cm) * (qc - qm) / 2;
+			texto(cfg.salida, 'El monopolista produce donde IM = CM: <strong>Q = ' + num(qm, 1) + '</strong> y cobra lo que la demanda permite a esa cantidad: <strong>P = $' + num(pm, 1) + '</strong>. En competencia (C) se venderían ' + num(qc, 1) + ' unidades a $' + cm + '. Renta monopólica: <strong>$' + num(renta, 1) + '</strong>; pérdida irrecuperable: <strong>$' + num(pie, 1) + '</strong>.');
+		}
+		slider(cfg.slider, pintar); pintar();
+	}
+
+	/* ---------- Externalidades: D: P = a − bQ, S: P = c + dQ, externo e ---------- */
+	function externalidad(cfg) {
+		var a = cfg.a, b = cfg.b, cc = cfg.c, d = cfg.d, tipo = 'neg';
+		var c = grafico(cfg.canvas, { xmax: cfg.xmax, ymax: cfg.ymax, xlab: cfg.xlab || 'Cantidad', ylab: 'Precio', ypre: '$', ydec: 1, leyenda: true });
+		function pintar() {
+			var e = cfg.e, t = +$(cfg.slider).value; texto(cfg.slider + 'Txt', '$' + num(t, 2) + ' por unidad');
+			var qm = (a - cc) / (b + d), sets = [linea([[0, a], [a / b, 0]], C.navy, { label: tipo === 'neg' ? 'Demanda (valor privado = social)' : 'Demanda (valor privado)' }), linea([[0, cc], [(cfg.ymax - cc) / d, cfg.ymax]], C.turq, { label: tipo === 'neg' ? 'Oferta (costo privado)' : 'Oferta (costo privado = social)' })];
+			var qo, po, qt;
+			if (tipo === 'neg') {
+				sets.push(linea([[0, cc + e], [(cfg.ymax - cc - e) / d, cfg.ymax]], C.vino, { label: 'Costo social', w: 2.2 }));
+				qo = (a - cc - e) / (b + d); po = a - b * qo; qt = (a - cc - t) / (b + d);
+			} else {
+				sets.push(linea([[0, a + e], [(a + e) / b, 0]], C.vino, { label: 'Valor social', w: 2.2 }));
+				qo = (a + e - cc) / (b + d); po = cc + d * qo; qt = (a + t - cc) / (b + d);
+			}
+			var pm = a - b * qm;
+			sets.push(punto(qm, pm, C.gris, 5), punto(qo, po, C.vino, 6), punto(qt, tipo === 'neg' ? a - b * qt : cc + d * qt, C.morado, 5));
+			// pérdida respecto del óptimo con la cantidad qt
+			var polys = [];
+			if (Math.abs(qt - qo) > 0.01) {
+				if (tipo === 'neg') polys.push({ pts: [[qo, po], [qt, cc + e + d * qt], [qt, a - b * qt]], c: AREA.pie });
+				else polys.push({ pts: [[qo, po], [qt, a + e - b * qt], [qt, cc + d * qt]], c: AREA.pie });
+			}
+			var pie = Math.abs(qt - qo) * Math.abs(e - t) / 2 * (b + d) / (b + d) * 1;
+			pie = Math.abs(qt - qo) * Math.abs((tipo === 'neg' ? (cc + e + d * qt) - (a - b * qt) : (a + e - b * qt) - (cc + d * qt))) / 2;
+			c.$polys = polys; c.$guias = [{ x1: qt, y1: 0, x2: qt, y2: tipo === 'neg' ? a - b * qt : cc + d * qt }];
+			c.$etq = [{ t: 'Mercado', x: qm, y: pm, dx: 0, dy: 16, c: '#888', f: '11px Arial' }, { t: 'Óptimo social', x: qo, y: po, dx: 0, dy: -16, c: C.vino, f: 'bold 11px Arial' }];
+			c.data.datasets = sets; c.update();
+			var inst = tipo === 'neg' ? 'impuesto' : 'subsidio';
+			texto(cfg.salida, 'Sin intervención el mercado produce ' + num(qm, 1) + ', pero lo socialmente óptimo es ' + num(qo, 1) + ' (' + (tipo === 'neg' ? 'se produce demasiado' : 'se produce muy poco') + '). Con un ' + inst + ' de $' + num(t, 2) + ' se produce <strong>' + num(qt, 1) + '</strong>; pérdida de bienestar respecto del óptimo: <strong>$' + num(pie, 1) + '</strong>. ' + (Math.abs(t - e) < 0.001 ? 'El ' + inst + ' es igual al ' + (tipo === 'neg' ? 'costo' : 'beneficio') + ' externo: la externalidad queda internalizada.' : 'El ' + inst + ' que corrige la externalidad es igual al ' + (tipo === 'neg' ? 'costo' : 'beneficio') + ' externo, $' + num(e, 2) + '.'));
+		}
+		slider(cfg.slider, pintar);
+		botones(cfg.botones, function (bt) { tipo = bt.getAttribute('data-tipo'); $(cfg.slider).value = 0; pintar(); });
+		pintar();
+	}
+
 	return { C: C, num: num, grafico: grafico, linea: linea, punto: punto, curva: curva, botones: botones, slider: slider, texto: texto,
-		fpp: fpp, consumidor: consumidor, efectos: efectos, elasticidadLineal: elasticidadLineal, casosElasticidad: casosElasticidad, costosTabla: costosTabla, empresa: empresa, mercado: mercado, vpml: vpml, monopsonio: monopsonio };
+		fpp: fpp, consumidor: consumidor, efectos: efectos, elasticidadLineal: elasticidadLineal, casosElasticidad: casosElasticidad, costosTabla: costosTabla, empresa: empresa, mercado: mercado, vpml: vpml, monopsonio: monopsonio, controles: controles, monopolio: monopolio, externalidad: externalidad };
 })();
