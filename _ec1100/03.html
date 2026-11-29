@@ -1,0 +1,143 @@
+									<h2>La misma herramienta, otras decisiones</h2>
+									<p>En el tema anterior se usaron la restricción presupuestaria y las curvas de indiferencia para explicar cómo una familia reparte su ingreso entre dos bienes. Pero las familias toman otras dos decisiones fundamentales que se pueden analizar exactamente igual:</p>
+									<ul>
+										<li><strong>¿Cuánto trabajar?</strong> Cada hora que se trabaja se gana un salario que permite consumir, pero se pierde una hora de ocio.</li>
+										<li><strong>¿Cuánto ahorrar?</strong> Cada colón que se ahorra hoy permite consumir más en el futuro, pero se deja de consumir hoy.</li>
+									</ul>
+									<p>En ambos casos hay dos "bienes" que se desean (consumo y ocio; consumo presente y consumo futuro), un precio relativo que dice cuánto cuesta uno en términos del otro (el salario; la tasa de interés) y una persona que busca la combinación que más la satisface.</p>
+
+									<h2>La disyuntiva entre ocio y trabajo</h2>
+									<p>Las preferencias entre consumo y ocio cumplen los mismos supuestos de antes: se prefiere más a menos, a la persona le gusta la variedad y ambos son bienes deseables. Por eso las curvas de indiferencia tienen pendiente negativa, se prefieren las más altas, no se cruzan y son convexas. La TMS es la cantidad de consumo que Sofía está dispuesta a sacrificar por una hora adicional de ocio: es alta cuando tiene muy poco ocio y baja cuando ya tiene mucho.</p>
+									<h3>La restricción presupuestaria</h3>
+									<p>Sofía tiene un total de horas disponibles \(h\) (por ejemplo, 112 horas a la semana, si duerme 8 horas diarias). Las reparte entre ocio \(\ell\) y trabajo \(N^s\):</p>
+									<p>\[ \ell + N^s = h \qquad\Rightarrow\qquad N^s = h - \ell \]</p>
+									<p>Cada hora de trabajo se intercambia en el mercado por \(w\) unidades de bienes de consumo: el <strong>salario real</strong>. Si gasta todo su ingreso en consumo:</p>
+									<p>\[ C = w\,N^s = w\,(h - \ell) \]</p>
+									<p>La pendiente de esta restricción es \(-w\): el <strong>precio relativo de una hora de ocio</strong> es el consumo al que se renuncia por no trabajar esa hora. Dicho de otra forma, el costo de oportunidad del ocio es el salario. Si Sofía recibe el equivalente a $44.64 por hora y trabajara las 112 horas, podría consumir unos $5 000; si no trabajara nada, tendría 112 horas de ocio y nada de consumo.</p>
+									<p>En el óptimo, igual que antes, la curva de indiferencia es tangente a la restricción:</p>
+									<p>\[ \text{TMS}_{\ell,C} = w \]</p>
+									<p>Sofía valora su última hora de ocio exactamente en lo que le cuesta: el consumo que podría comprar si trabajara esa hora.</p>
+
+									<h3>¿Qué pasa si sube el salario?</h3>
+									<p>Un aumento del salario tiene dos efectos sobre las horas que Sofía quiere trabajar, y van en direcciones opuestas:</p>
+									<ul>
+										<li><strong>Efecto sustitución:</strong> el ocio se encarece, porque cada hora libre ahora cuesta más consumo. Sofía escoge menos ocio y trabaja más.</li>
+										<li><strong>Efecto ingreso:</strong> con un salario más alto, Sofía es más rica y puede tener más de ambos bienes, incluido el ocio. Como el ocio es un bien normal, escoge más ocio y trabaja menos.</li>
+									</ul>
+									<p>Si el efecto sustitución domina, la oferta de trabajo tiene pendiente positiva: a mayor salario, más horas. Si domina el efecto ingreso, la oferta de trabajo puede tener pendiente negativa. Compare los dos casos:</p>
+									<div class="simulador">
+										<p class="oada-tit">Consumo y ocio de Sofía</p>
+										<div class="sim-controles">
+											<div class="oada-botones" id="tBot" style="align-self: end;">
+												<button type="button" data-rho="0.5" class="activo">Domina el efecto sustitución</button>
+												<button type="button" data-rho="-1.5">Domina el efecto ingreso</button>
+											</div>
+											<div class="sim-slider"><label for="tW">Salario real por hora (antes $44.64): <strong id="tWTxt"></strong></label><input type="range" id="tW" min="20" max="85" step="1" value="65"></div>
+										</div>
+										<div class="ec-graf"><canvas id="tChart"></canvas></div>
+										<p class="oada-texto" id="tTxt"></p>
+									</div>
+									<p>En gris se muestran la restricción y el óptimo con el salario inicial. ¿Qué tan importante es cada efecto en la realidad? Durante el último siglo los salarios reales aumentaron muchísimo gracias al cambio tecnológico, y la semana laboral promedio bajó de seis a cinco días: un efecto ingreso considerable. Hay otra forma de aislar ese efecto: cuando una persona gana la lotería o recibe una herencia, su salario no cambia (no hay efecto sustitución), pero es más rica. Holtz-Eakin, Joulfaian y Rosen (1993) encontraron que una persona soltera que hereda $150 000 tiene una probabilidad cuatro veces mayor de dejar de trabajar que una que hereda $25 000.</p>
+									<p>Algo parecido pasa con las transferencias. Un temor frecuente frente a programas sociales, como las pensiones no contributivas o las becas, es que las personas dejen de trabajar. Eso es un efecto ingreso. La evidencia internacional sugiere que en los programas bien diseñados ese efecto suele ser pequeño, pero es una pregunta empírica que siempre vale la pena evaluar.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>1.</strong> El salario por hora de Daniel sube de ₡3 000 a ₡4 000, y él decide trabajar menos horas. Esto indica que, para él:</p>
+											<ol class="opciones" data-ok="B" data-exp="El efecto sustitución lo lleva a trabajar más (el ocio se encareció) y el efecto ingreso a trabajar menos (es más rico). Si termina trabajando menos, el efecto ingreso fue mayor."><li>El efecto sustitución es mayor que el efecto ingreso.</li><li>El efecto ingreso es mayor que el efecto sustitución.</li><li>El ocio es un bien inferior.</li><li>El costo de oportunidad del ocio bajó.</li></ol>
+											<p><strong>2.</strong> Una persona tiene 100 horas disponibles a la semana y gana un salario real de 50 por hora. Si decide tener 60 horas de ocio, su consumo es:</p>
+											<ol class="opciones" data-ok="C" data-exp="Trabaja 100 − 60 = 40 horas, y su consumo es 50 × 40 = 2 000."><li>3 000.</li><li>5 000.</li><li>2 000.</li><li>60.</li></ol>
+										</div>
+									</div>
+
+									<h2>Consumo presente y consumo futuro: el ahorro</h2>
+									<p>La segunda decisión es intertemporal: cómo repartir el consumo entre el presente y el futuro. Las curvas de indiferencia tienen las mismas propiedades; la preferencia por la variedad aquí significa que a las personas les gusta <strong>suavizar</strong> su consumo, en vez de consumir mucho en un periodo y casi nada en otro. La TMS es la cantidad de consumo futuro que Sofía está dispuesta a sacrificar por una unidad adicional de consumo presente.</p>
+									<h3>La restricción presupuestaria intertemporal</h3>
+									<p>Suponga dos periodos: el presente (1) y el futuro (2). En el presente, Sofía recibe un ingreso \(Y_1\) y lo reparte entre consumo y ahorro. En el futuro recibe un ingreso \(Y_2\) y, además, su ahorro con intereses, a una tasa de interés real \(r\):</p>
+									<p>\[ C_1 + S_1 = Y_1 \qquad\qquad C_2 = (1 + r)\,S_1 + Y_2 \]</p>
+									<p>Sustituyendo \(S_1 = Y_1 - C_1\) en la segunda ecuación:</p>
+									<p>\[ C_2 = (1 + r)(Y_1 - C_1) + Y_2 \qquad\Leftrightarrow\qquad C_1 + \frac{C_2}{1 + r} = Y_1 + \frac{Y_2}{1 + r} \]</p>
+									<p>La forma de la derecha tiene una lectura importante: el <strong>valor presente</strong> del consumo debe ser igual al valor presente del ingreso. El consumo y el ingreso futuros se "traen" al presente dividiéndolos entre \((1 + r)\). La pendiente de la restricción es \(-(1 + r)\): una unidad de consumo presente se puede cambiar, en el mercado de crédito, por \((1 + r)\) unidades de consumo futuro. Por eso la tasa de interés es el <strong>precio relativo del consumo presente</strong>.</p>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejemplo</div>
+										<div class="exercise-content">
+											<p>Sofía tiene un ingreso presente de \(Y_1 = 100\,000\) y un ingreso futuro de \(Y_2 = 110\,000\), con \(r = 10\%\).</p>
+											<ul>
+												<li>Si consume exactamente su ingreso en cada periodo, no ahorra ni pide prestado: \(C_1 = 100\,000\) y \(C_2 = 110\,000\).</li>
+												<li>Si consume solo 50 000 hoy, ahorra 50 000 y en el futuro tendrá \(110\,000 + 1.1 \times 50\,000 = 165\,000\). Es <strong>prestamista</strong> (\(S_1 > 0\)).</li>
+												<li>Si consume 150 000 hoy, pide prestados 50 000 y en el futuro tendrá \(110\,000 - 1.1 \times 50\,000 = 55\,000\). Es <strong>prestataria</strong> (\(S_1 < 0\)).</li>
+												<li>Lo máximo que puede consumir hoy es \(100\,000 + 110\,000/1.1 = 200\,000\), y lo máximo en el futuro, \(110\,000 + 1.1 \times 100\,000 = 220\,000\).</li>
+											</ul>
+										</div>
+									</div>
+									<p>En el óptimo, la TMS entre consumo presente y futuro es igual a la pendiente de la restricción:</p>
+									<p>\[ \text{TMS}_{C_1,C_2} = 1 + r \]</p>
+
+									<h3>¿Qué pasa si sube la tasa de interés?</h3>
+									<p>Para simplificar, suponga que en el futuro Sofía estará pensionada y no tendrá ingreso (\(Y_2 = 0\)), de modo que todo su consumo futuro depende de lo que ahorre hoy: \(C_2 = (1 + r)(Y_1 - C_1)\). Si sube la tasa de interés:</p>
+									<ul>
+										<li><strong>Efecto sustitución:</strong> el consumo presente se vuelve más caro en términos de consumo futuro. Sofía consume menos hoy y ahorra más.</li>
+										<li><strong>Efecto ingreso:</strong> con la misma cantidad de ahorro obtiene más consumo futuro; es más rica y puede consumir más en ambos periodos, incluido el presente. Ahorra menos.</li>
+									</ul>
+									<div class="simulador">
+										<p class="oada-tit">Ahorro y tasa de interés</p>
+										<div class="sim-controles">
+											<div class="oada-botones" id="aBot" style="align-self: end;">
+												<button type="button" data-rho="0.5" class="activo">Domina el efecto sustitución</button>
+												<button type="button" data-rho="-1.5">Domina el efecto ingreso</button>
+											</div>
+											<div class="sim-slider"><label for="aR">Tasa de interés real (antes 10%): <strong id="aRTxt"></strong></label><input type="range" id="aR" min="0" max="40" step="1" value="25"></div>
+										</div>
+										<div class="ec-graf"><canvas id="aChart"></canvas></div>
+										<p class="oada-texto" id="aTxt"></p>
+									</div>
+									<p>De nuevo, el resultado depende de qué efecto domine, y la evidencia empírica no es concluyente: el ahorro de los hogares parece responder poco a la tasa de interés. Esto importa para la política económica: una política que aumente el rendimiento del ahorro (por ejemplo, reduciendo impuestos a los intereses) no necesariamente aumenta el ahorro total.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>3.</strong> Marcela tiene un ingreso de ₡800 000 hoy y no tendrá ingreso en el futuro. Si la tasa de interés real es 5% y consume ₡500 000 hoy, su consumo futuro será:</p>
+											<ol class="opciones" data-ok="A" data-exp="Ahorra 800 000 − 500 000 = 300 000, que con intereses se convierten en 300 000 × 1.05 = 315 000."><li>₡315 000.</li><li>₡300 000.</li><li>₡840 000.</li><li>₡525 000.</li></ol>
+											<p><strong>4.</strong> Si sube la tasa de interés real, el efecto sustitución lleva a:</p>
+											<ol class="opciones" data-ok="D" data-exp="El consumo presente se encarece en términos de consumo futuro: se consume menos hoy y se ahorra más. El efecto ingreso va en sentido contrario."><li>Consumir más hoy y ahorrar menos.</li><li>Pedir más prestado.</li><li>No cambiar el ahorro.</li><li>Consumir menos hoy y ahorrar más.</li></ol>
+										</div>
+									</div>
+
+									<h2>Las tres decisiones de las familias</h2>
+									<p>Con estos dos temas quedan cubiertas las tres grandes decisiones de las familias, y cada una las lleva a participar en un mercado distinto:</p>
+									<ol>
+										<li><strong>Su canasta de consumo.</strong> Participan en el mercado de bienes y servicios y generan una <em>demanda</em> que depende, ceteris paribus, del precio relativo de los bienes.</li>
+										<li><strong>Sus horas de trabajo.</strong> Participan en el mercado de factores y generan una <em>oferta de trabajo</em> que depende del precio relativo del ocio: el salario real.</li>
+										<li><strong>Su ahorro.</strong> Participan en el mercado de crédito y generan una <em>oferta de ahorro</em> que depende del precio relativo del consumo presente: la tasa de interés real.</li>
+									</ol>
+									<p>La oferta de trabajo se retoma en el tema del mercado de factores, y la oferta de ahorro cuando se estudie el mercado de fondos prestables. En todos los casos la lógica es la misma: optimizar dadas las restricciones.</p>
+<!-- biblio: Holtz-Eakin, D., Joulfaian, D. y Rosen, H. (1993). | The Carnegie Conjecture: Some Empirical Evidence. Quarterly Journal of Economics, 108(2). -->
+<script>
+function ces(x, y, rho, k) { var a = Math.pow(x, rho), b = Math.pow(y / k, rho); return rho === 0 ? Math.sqrt(x * y / k) : Math.pow(0.5 * a + 0.5 * b, 1 / rho); }
+EC.consumidor({
+	canvas: 'tChart', salida: 'tTxt', params: { w: 65, rho: 0.5 }, fijarBase: { w: 44.64 },
+	sliders: [{ id: 'tW', clave: 'w', fmt: function (v) { return '$' + v; } }],
+	ejes: { xmax: 120, ymax: 10000, xlab: 'Horas de ocio por semana (ℓ)', ylab: 'Consumo (C)' },
+	presupuesto: function (p) { return { xmax: 112, ymax: p.w * 112 }; },
+	utilidad: function (x, y, p) { return ces(x, y, p.rho, 44.64); },
+	botones: 'tBot', alBoton: function (b, p) { p.rho = +b.getAttribute('data-rho'); },
+	salidaHtml: function (p, o, b, base) {
+		var h = 112 - o.x, h0 = 112 - base.o.x;
+		return 'Con un salario de $' + p.w + ' Sofía tiene ' + EC.num(o.x) + ' horas de ocio y <strong>trabaja ' + EC.num(h) + ' horas</strong> (con $44.64 trabajaba ' + EC.num(h0) + '). ' +
+			(Math.abs(h - h0) < 0.6 ? 'Los dos efectos se compensan.' : ((h > h0) === (p.w > 44.64) ? 'La oferta de trabajo tiene pendiente positiva: domina el efecto sustitución.' : 'La oferta de trabajo tiene pendiente negativa: domina el efecto ingreso.'));
+	}
+});
+EC.consumidor({
+	canvas: 'aChart', salida: 'aTxt', params: { r: 25, rho: 0.5 }, fijarBase: { r: 10 },
+	sliders: [{ id: 'aR', clave: 'r', fmt: function (v) { return v + '%'; } }],
+	ejes: { xmax: 110000, ymax: 145000, xlab: 'Consumo presente (C₁)', ylab: 'Consumo futuro (C₂)' },
+	presupuesto: function (p) { return { xmax: 100000, ymax: 100000 * (1 + p.r / 100) }; },
+	utilidad: function (x, y, p) { return ces(x, y, p.rho, 1.1); },
+	botones: 'aBot', alBoton: function (b, p) { p.rho = +b.getAttribute('data-rho'); },
+	salidaHtml: function (p, o, b, base) {
+		var s = 100000 - o.x, s0 = 100000 - base.o.x;
+		return 'Con r = ' + p.r + '%, Sofía consume ' + EC.num(o.x) + ' hoy y <strong>ahorra ' + EC.num(s) + '</strong> (con 10% ahorraba ' + EC.num(s0) + '); en el futuro consume ' + EC.num(o.y) + '. ' +
+			(Math.abs(s - s0) < 300 ? 'Los dos efectos se compensan.' : ((s > s0) === (p.r > 10) ? 'El ahorro aumenta con la tasa de interés: domina el efecto sustitución.' : 'El ahorro disminuye con la tasa de interés: domina el efecto ingreso.'));
+	}
+});
+</script>

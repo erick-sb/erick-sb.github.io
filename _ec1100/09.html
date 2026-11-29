@@ -1,0 +1,107 @@
+									<h2>¿Es bueno el resultado del mercado?</h2>
+									<p>En los temas anteriores se vio cómo el mercado determina el precio y la cantidad de equilibrio. Pero hasta ahora se ha descrito lo que <em>pasa</em>, no si lo que pasa es <em>bueno</em>. ¿Asigna bien los recursos el mercado? ¿Podría una asignación distinta mejorar el bienestar de la sociedad? ¿Cuáles son los costos y beneficios de una política que altere el resultado del mercado? Para responder hace falta una medida del bienestar, y la que se usa en economía son los <strong>excedentes</strong>. Esta rama de la economía se conoce como <strong>economía del bienestar</strong>.</p>
+
+									<h2>La disposición a pagar y la curva de demanda</h2>
+									<p>La <strong>disposición a pagar</strong> (DAP) de un comprador es el monto máximo que está dispuesto a pagar por un bien: mide cuánto lo valora. Suponga que cuatro personas quieren unos audífonos inalámbricos y sus disposiciones a pagar son: Keyssi $300, Haksel $250, María $175 y Jordy $125. Si el precio fuera $200, comprarían Keyssi y Haksel; la cantidad demandada sería 2.</p>
+									<p>Con esto se puede construir la curva de demanda: a precios mayores que $300 nadie compra; entre $251 y $300 compra solo Keyssi; entre $176 y $250, Keyssi y Haksel; y así sucesivamente. La curva tiene forma de escalera, y algo muy importante: <strong>a cada cantidad, la altura de la curva de demanda es la DAP del comprador marginal</strong>, el que dejaría el mercado si el precio subiera un poco. Si hubiera muchísimos consumidores, como en un mercado competitivo, los escalones serían tan pequeños que la curva se vería continua.</p>
+
+									<h3>El excedente del consumidor</h3>
+									<p>El <strong>excedente del consumidor</strong> (EC) es lo que el comprador está dispuesto a pagar menos lo que realmente paga: \(EC = DAP - P\). Mide la ganancia que obtiene por participar en el mercado. Mueva el precio:</p>
+									<div class="simulador">
+										<p class="oada-tit">Excedente del consumidor en el mercado de audífonos</p>
+										<div class="sim-controles">
+											<div></div>
+											<div class="sim-slider"><label for="apP">Precio: <strong id="apPTxt"></strong></label><input type="range" id="apP" min="100" max="320" step="10" value="220"></div>
+										</div>
+										<div class="ec-graf bajo"><canvas id="apChart"></canvas></div>
+										<p class="oada-texto" id="apTxt"></p>
+									</div>
+									<p>La lección es que <strong>el excedente del consumidor total es el área por debajo de la curva de demanda y por encima del precio</strong>, desde cero hasta la cantidad comprada. Cuando la demanda es continua, esa área suele ser un triángulo:</p>
+									<p>\[ EC = \tfrac{1}{2} \times Q \times (\text{precio máximo} - P) \]</p>
+									<p>Si el precio sube, el excedente del consumidor baja por dos razones: algunos consumidores salen del mercado (y pierden todo su excedente), y los que se quedan pagan más.</p>
+
+									<h2>El costo y la curva de oferta</h2>
+									<p>Del lado de los vendedores, el concepto equivalente es el <strong>costo</strong>: el valor de todo aquello a lo que el vendedor debe renunciar para producir el bien, incluido el valor de su tiempo. Es su costo de oportunidad, y mide su disposición a vender: un oferente solo produce y vende si el precio supera su costo.</p>
+									<p>Suponga que tres personas ofrecen servicios de jardinería: a Julián le cuesta $10 hacer un trabajo, a Jimena $20 y a Daniela $35. Si el precio fuera $25, trabajarían Julián y Jimena. Igual que antes, se construye una curva de oferta en escalera y <strong>a cada cantidad, la altura de la curva de oferta es el costo del vendedor marginal</strong>, el que saldría del mercado si el precio bajara un poco.</p>
+									<h3>El excedente del productor</h3>
+									<p>El <strong>excedente del productor</strong> (EP) es lo que recibe el vendedor menos su costo: \(EP = P - \text{costo}\). Con un precio de $25, Julián obtiene un excedente de $15, Jimena de $5 y Daniela, que no trabaja, de $0: el excedente total es $20. <strong>El excedente del productor total es el área por encima de la curva de oferta y por debajo del precio</strong>, desde cero hasta la cantidad vendida. Si el precio baja, el excedente del productor cae porque algunos vendedores salen del mercado y los que se quedan reciben menos.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p>La demanda de un bien es \(P = 40 - Q\).</p>
+											<p><strong>1.</strong> Si el precio es $30, el excedente del consumidor es:</p>
+											<ol class="opciones" data-ok="A" data-exp="A $30 se compran 10 unidades. EC = ½ × 10 × (40 − 30) = $50."><li>$50.</li><li>$100.</li><li>$300.</li><li>$150.</li></ol>
+											<p><strong>2.</strong> Si el precio baja de $30 a $20, ¿cuánto aumenta el excedente de los compradores que ya estaban en el mercado?</p>
+											<ol class="opciones" data-ok="C" data-exp="Los 10 compradores iniciales ahora pagan $10 menos cada uno: 10 × 10 = $100. Además, entran 10 compradores nuevos con un excedente de ½ × 10 × 10 = $50. En total, el EC pasa de $50 a $200."><li>$50.</li><li>$150.</li><li>$100.</li><li>$200.</li></ol>
+										</div>
+									</div>
+
+									<h2>La eficiencia del mercado</h2>
+									<p>Juntando ambos lados se obtiene una medida del bienestar de toda la sociedad en ese mercado:</p>
+									<p>\[ \text{Excedente total} = EC + EP = (\text{valor para los compradores}) - (\text{costo de los vendedores}) \]</p>
+									<p>Lo que pagan los compradores y lo que reciben los vendedores se cancela: el excedente total son las ganancias totales del intercambio. Una asignación de recursos es <strong>eficiente</strong> si maximiza el excedente total. Eso implica tres cosas:</p>
+									<ol>
+										<li>Los bienes los consumen los compradores que <strong>más los valoran</strong>.</li>
+										<li>Los bienes los producen los vendedores con los <strong>menores costos</strong>.</li>
+										<li>No se puede aumentar el excedente total produciendo más ni produciendo menos.</li>
+									</ol>
+									<p>¿Cumple esto el equilibrio de un mercado competitivo? Considere el mercado de zapatos con demanda \(P = 60 - 2Q\) y oferta \(P = 15 + Q\) (Q en miles de pares). El equilibrio está en \(Q = 15\) y \(P = \$30\).</p>
+									<ul>
+										<li><strong>¿Quién compra?</strong> Todos los compradores con DAP ≥ $30, y ninguno con DAP menor: los que más valoran el bien.</li>
+										<li><strong>¿Quién produce?</strong> Todos los vendedores con costo ≤ $30, y ninguno con costo mayor: los de menores costos.</li>
+										<li><strong>¿Se produce la cantidad correcta?</strong> Mueva la cantidad y vea qué pasa con el excedente total:</li>
+									</ul>
+									<div class="simulador">
+										<p class="oada-tit">¿La cantidad de equilibrio maximiza el bienestar?</p>
+										<div class="sim-controles">
+											<div></div>
+											<div class="sim-slider"><label for="zQ">Cantidad producida: <strong id="zQTxt"></strong></label><input type="range" id="zQ" min="3" max="27" step="1" value="20"></div>
+										</div>
+										<div class="ec-graf"><canvas id="zChart"></canvas></div>
+										<p class="oada-texto" id="zTxt"></p>
+									</div>
+									<p>Si se produjeran 20 mil pares, el costo de la última unidad sería $35 y su valor para el comprador marginal solo $20: se estaría usando recursos que valen más de lo que se produce con ellos, y reducir la cantidad aumentaría el excedente total. Si se produjeran 10 mil, el valor de la última unidad sería $40 y su costo solo $25: hay intercambios mutuamente beneficiosos que no se están haciendo. Solo en el equilibrio, donde el <strong>valor marginal es igual al costo marginal</strong>, no hay forma de mejorar. La diferencia entre el excedente máximo y el que se obtiene con otra cantidad es la <strong>pérdida irrecuperable de eficiencia</strong>.</p>
+
+									<h2>¿Entonces el Estado no debe intervenir?</h2>
+									<p>En un mercado competitivo el equilibrio es eficiente: ningún otro resultado alcanza un excedente total más alto. Por eso, si el objetivo es la eficiencia, el gobierno no puede aumentar el bienestar cambiando la asignación de los recursos. De ahí viene la expresión <em>laissez faire</em> ("dejar hacer"), la idea de que el gobierno no debería interferir en el mercado.</p>
+									<p>Pero esa conclusión depende de los supuestos, y conviene tenerlos muy presentes:</p>
+									<ul>
+										<li>Se supuso <strong>competencia perfecta</strong>. Si hay poder de mercado, el resultado no es eficiente (tema de poder de mercado).</li>
+										<li>Se supuso que los precios reflejan todos los costos y beneficios. Si hay <strong>externalidades</strong>, como la contaminación, o bienes públicos, el mercado tampoco es eficiente.</li>
+										<li>Se supuso <strong>información perfecta</strong> para todas las partes.</li>
+										<li>Y la eficiencia no es lo mismo que la <strong>equidad</strong>. El excedente total puede ser máximo aunque esté muy mal repartido: el mercado produce para quien tiene disposición a pagar, y la disposición a pagar depende del ingreso.</li>
+									</ul>
+									<p>Por eso este resultado no es el final de la discusión, sino el punto de partida para evaluar las políticas: cuando el gobierno pone un impuesto, un precio máximo o un subsidio, se puede medir quién gana, quién pierde y cuánta eficiencia se pierde. Eso es exactamente lo que se hará en los temas de controles e impuestos y de fallas de mercado.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>3.</strong> En el mercado de zapatos del ejemplo, ¿cuál es el excedente total en el equilibrio?</p>
+											<ol class="opciones" data-ok="B" data-exp="EC = ½ × 15 × (60 − 30) = 225. EP = ½ × 15 × (30 − 15) = 112.5. Total = $337.5 (miles)."><li>$225.</li><li>$337.5.</li><li>$450.</li><li>$112.5.</li></ol>
+											<p><strong>4.</strong> Si una regulación obliga a producir solo 10 mil pares, la pérdida irrecuperable de eficiencia es:</p>
+											<ol class="opciones" data-ok="D" data-exp="Entre Q = 10 y Q = 15, el valor (demanda) va de 40 a 30 y el costo (oferta) de 25 a 30. La pérdida es el triángulo ½ × (15 − 10) × (40 − 25) = $37.5."><li>$15.</li><li>$75.</li><li>$100.</li><li>$37.5.</li></ol>
+											<p><strong>5.</strong> Una asignación de recursos es eficiente si:</p>
+											<ol class="opciones" data-ok="C" data-exp="La eficiencia se refiere a maximizar el excedente total. Que esté bien distribuido es una cuestión de equidad, que es un criterio distinto."><li>El excedente se reparte igual entre compradores y vendedores.</li><li>Todos los consumidores pueden comprar el bien.</li><li>Maximiza el excedente total.</li><li>El precio es el más bajo posible.</li></ol>
+										</div>
+									</div>
+<script>
+(function () {
+	var C = EC.C, DAP = [['Keyssi', 300], ['Haksel', 250], ['María', 175], ['Jordy', 125]];
+	var c = EC.grafico('apChart', { xmax: 4.5, ymax: 350, xlab: 'Cantidad de audífonos', ylab: 'Precio', ypre: '$' });
+	c.options.scales.x.ticks.stepSize = 1;
+	var esc = [[0, 300]]; DAP.forEach(function (d, i) { esc.push([i, d[1]], [i + 1, d[1]]); }); esc.push([4, 0]);
+	function pintar() {
+		var P = +document.getElementById('apP').value, tot = 0, quien = [];
+		document.getElementById('apPTxt').textContent = '$' + P;
+		var polys = [], etq = [];
+		DAP.forEach(function (d, i) { if (d[1] > P) { polys.push({ pts: [[i, P], [i, d[1]], [i + 1, d[1]], [i + 1, P]], c: 'rgba(0,67,80,0.22)' }); etq.push({ t: d[0] + ': $' + (d[1] - P), x: i + 0.5, y: (d[1] + P) / 2, c: C.turq, f: 'bold 11px Arial' }); tot += d[1] - P; quien.push(d[0]); } else etq.push({ t: d[0], x: i + 0.5, y: d[1] + 14, c: '#999', f: '11px Arial' }); });
+		c.$polys = polys; c.$etq = etq;
+		c.data.datasets = [EC.linea(esc.slice(1, -1), C.navy), EC.linea([[0, P], [4.5, P]], C.morado, { w: 1.5, dash: [6, 3] })];
+		c.update();
+		EC.texto('apTxt', quien.length ? 'A $' + P + ' compran ' + quien.join(', ').replace(/, ([^,]*)$/, ' y $1') + '. Excedente del consumidor total: <strong>$' + tot + '</strong>.' : 'A $' + P + ' nadie compra: el excedente del consumidor es cero.');
+	}
+	document.getElementById('apP').addEventListener('input', pintar); pintar();
+})();
+EC.mercado({ canvas: 'zChart', D: { a: 60, b: 2 }, S: { c: 15, d: 1 }, xmax: 30, ymax: 70, xlab: 'Pares de zapatos (miles)', ylab: 'Precio', excedentes: true, cantidad: 'zQ', unidadQ: ' mil pares', salida: 'zTxt' });
+</script>

@@ -1,0 +1,127 @@
+									<h2>Los mercados de los insumos</h2>
+									<p>Hasta ahora se han estudiado los mercados de bienes y servicios. Pero recuerde el flujo circular del tema 1: las familias no solo compran bienes, también venden <strong>factores de producción</strong>, los insumos que se usan para producir:</p>
+									<ul>
+										<li><strong>Trabajo</strong>: el tiempo y el esfuerzo de las personas.</li>
+										<li><strong>Tierra</strong>: los recursos naturales.</li>
+										<li><strong>Capital</strong>: el equipo y las estructuras que se usan para producir bienes y servicios.</li>
+									</ul>
+									<p>Los precios y las cantidades de estos factores se determinan, como cualquier otro precio, por la oferta y la demanda. Pero hay una diferencia importante: la demanda de un factor es una <strong>demanda derivada</strong>. Las empresas no quieren trabajadores, tierra o máquinas por sí mismos, sino por lo que producen con ellos. La demanda de cortadores de café depende de cuánto café se pueda vender y a qué precio.</p>
+									<p>Se supone que todos los mercados son competitivos, así que la empresa típica es tomadora de precios tanto en el mercado del bien que produce como en el mercado de trabajo, y que su objetivo es maximizar ganancias. De ese objetivo se derivan, a la vez, su oferta de producto y su demanda de insumos.</p>
+
+									<h2>La demanda de trabajo</h2>
+									<p>Isaac vende café y contrata trabajadores en mercados perfectamente competitivos. Para decidir cuántos contratar, piensa en el margen: si el beneficio de contratar un trabajador adicional supera su costo, lo contrata. El costo es el salario. El beneficio es lo que gana con la producción adicional, y eso depende de su función de producción:</p>
+									<table class="tabla-sobria">
+										<thead><tr><th>Trabajadores (L)</th><th>Quintales por semana (Q)</th><th>PML</th><th>VPML (P = ₡25 000)</th></tr></thead>
+										<tbody>
+											<tr><td>0</td><td>0</td><td></td><td></td></tr>
+											<tr><td>1</td><td>10</td><td>10</td><td>₡250 000</td></tr>
+											<tr><td>2</td><td>18</td><td>8</td><td>₡200 000</td></tr>
+											<tr><td>3</td><td>24</td><td>6</td><td>₡150 000</td></tr>
+											<tr><td>4</td><td>28</td><td>4</td><td>₡100 000</td></tr>
+											<tr><td>5</td><td>30</td><td>2</td><td>₡50 000</td></tr>
+										</tbody>
+									</table>
+									<p>El problema es que el costo se mide en colones y el beneficio en quintales. La solución es convertir el producto marginal a colones, multiplicándolo por el precio del café. Así se obtiene el <strong>valor del producto marginal del trabajo</strong>:</p>
+									<p>\[ VPML = P \times PML \]</p>
+									<p>Como el producto marginal es decreciente, el VPML también lo es. Isaac contrata trabajadores mientras cada uno aporte al menos lo que cuesta, es decir, hasta que:</p>
+									<p>\[ VPML = w \]</p>
+									<div class="simulador">
+										<p class="oada-tit">¿Cuántos trabajadores contrata Isaac?</p>
+										<div class="sim-controles" style="grid-template-columns: 1fr 1fr;">
+											<div class="sim-slider"><label for="vP">Precio del café por quintal: <strong id="vPTxt"></strong></label><input type="range" id="vP" min="10000" max="40000" step="1000" value="25000"></div>
+											<div class="sim-slider"><label for="vW">Salario semanal: <strong id="vWTxt"></strong></label><input type="range" id="vW" min="30000" max="300000" step="5000" value="110000"></div>
+										</div>
+										<div class="ec-graf bajo"><canvas id="vChart"></canvas></div>
+										<p class="oada-texto" id="vTxt"></p>
+									</div>
+									<p>La conclusión es poderosa: para una empresa competitiva que maximiza ganancias, <strong>la curva de VPML es su curva de demanda de trabajo</strong>. A cada salario, la cantidad de trabajo que demanda se lee en esa curva.</p>
+									<h3>¿Qué desplaza la demanda de trabajo?</h3>
+									<p>Como \(VPML = P \times PML\), cualquier cosa que aumente el precio del producto o el producto marginal del trabajo desplaza la demanda de trabajo a la derecha:</p>
+									<ol>
+										<li><strong>El precio del producto.</strong> Si sube el precio internacional del café, cada quintal vale más y también vale más cada trabajador: Isaac contrata más.</li>
+										<li><strong>El cambio tecnológico</strong>, porque afecta el PML. Una tecnología que hace más productivos a los trabajadores aumenta la demanda de trabajo; una que los sustituye la puede reducir. Ambos efectos existen, y cuál domina depende de la tecnología y del tipo de trabajo.</li>
+										<li><strong>La oferta de otros factores.</strong> Si las empresas compran más equipo, los trabajadores son más productivos: el PML y el VPML aumentan, y la demanda de trabajo también.</li>
+									</ol>
+									<h3>Demanda de insumos y oferta de producto: dos caras de la misma moneda</h3>
+									<p>En el tema de costos se vio que \(CM = w / PML\). Si el salario es ₡110 000 y el último trabajador produce 4 quintales, cada uno de esos quintales cuesta ₡27 500. Ahora, la condición de contratación es \(P \times PML = w\). Dividiendo ambos lados entre el PML:</p>
+									<p>\[ P = \frac{w}{PML} = CM \]</p>
+									<p>¡Es la misma condición de la empresa competitiva que se vio en el tema 6! Contratar trabajadores hasta que \(VPML = w\) y producir hasta que \(P = CM\) son la misma decisión vista desde dos lados: desde el mercado del insumo y desde el mercado del producto.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>1.</strong> Una panadería vende cada pan a ₡500. El cuarto panadero que contrata produce 300 panes adicionales por semana y el salario es de ₡120 000 semanales. La panadería:</p>
+											<ol class="opciones" data-ok="A" data-exp="VPML del cuarto panadero = 500 × 300 = ₡150 000, mayor que su salario de ₡120 000: contratarlo aumenta las ganancias en ₡30 000."><li>Debería contratar al cuarto panadero, porque su VPML (₡150 000) supera el salario.</li><li>No debería contratarlo, porque 300 panes son pocos.</li><li>Es indiferente.</li><li>Debería contratarlo solo si el salario baja a ₡150 000.</li></ol>
+											<p><strong>2.</strong> Si baja el precio internacional del café, en el mercado de trabajo de las fincas cafetaleras es de esperar que:</p>
+											<ol class="opciones" data-ok="C" data-exp="Un menor precio del café reduce el VPML a cada nivel de empleo: la demanda de trabajo se desplaza a la izquierda, y bajan el salario y el empleo."><li>Aumente la oferta de trabajo.</li><li>Aumente la demanda de trabajo.</li><li>Disminuya la demanda de trabajo.</li><li>No cambie nada, porque el salario no cambió.</li></ol>
+										</div>
+									</div>
+
+									<h2>La oferta de trabajo</h2>
+									<p>En el tema 3 se vio de dónde viene la oferta de trabajo: cada persona enfrenta la disyuntiva entre trabajo y ocio, y el costo de oportunidad del ocio es el salario. Si el efecto sustitución domina, un salario más alto lleva a trabajar más horas, y la curva de oferta tiene pendiente positiva. Además, a nivel de mercado, salarios más altos atraen a más personas a un sector o al mercado laboral. Otros factores desplazan la oferta de trabajo:</p>
+									<ul>
+										<li><strong>Cambios en los gustos y las normas sociales.</strong> La creciente participación de las mujeres en el mercado laboral, por ejemplo, aumentó la oferta de trabajo.</li>
+										<li><strong>Las oportunidades alternativas.</strong> Si suben los salarios en otro sector, algunas personas se cambian y la oferta en este sector disminuye.</li>
+										<li><strong>La migración.</strong> En Costa Rica, buena parte de la cosecha de café depende de trabajadores que vienen de Nicaragua y Panamá en la temporada: cuando llegan menos, la oferta de trabajo para la recolección cae.</li>
+									</ul>
+
+									<h2>El equilibrio del mercado laboral</h2>
+									<p>El salario se ajusta hasta equilibrar la oferta y la demanda de trabajo. Y como la demanda de trabajo es el VPML, <strong>en el equilibrio el salario es igual al valor del producto marginal del trabajo</strong>. Cualquier evento que cambie la oferta o la demanda de trabajo cambia el salario y el empleo de equilibrio:</p>
+									<div class="simulador">
+										<p class="oada-tit">El mercado de trabajo</p>
+										<div class="oada-botones" id="lBot">
+											<button type="button" data-da="0" data-dc="0" class="activo">Equilibrio inicial</button>
+											<button type="button" data-dc="6">Llegan menos trabajadores migrantes</button>
+											<button type="button" data-da="-6">Baja el precio del producto</button>
+											<button type="button" data-da="6">Mejora tecnológica que complementa el trabajo</button>
+										</div>
+										<div class="ec-graf"><canvas id="lChart"></canvas></div>
+										<p class="oada-texto" id="lTxt"></p>
+									</div>
+									<p>En los tres casos se cumple que el salario termina siendo igual al VPML del último trabajador: si cae la oferta, se contrata a menos personas y el último trabajador contratado es más productivo; si cae el precio del producto, el valor de lo que produce cada trabajador baja, y con él el salario.</p>
+
+									<h2>Cuando hay un solo empleador: el monopsonio</h2>
+									<p>Hasta ahora se supuso un mercado laboral competitivo, con muchos compradores y vendedores de trabajo. Pero imagine un pueblo pequeño donde casi todo el empleo lo genera una sola empresa: un ingenio azucarero, una gran plantación o una mina. Esa situación es un <strong>monopsonio</strong>: un mercado con un único comprador.</p>
+									<p>Una empresa monopsonista no es tomadora de salarios. Si quiere contratar a una persona más, tiene que subir el salario para atraerla, y como en general no puede pagarle distinto a cada quien, tiene que subírselo también a todos los que ya trabajan para ella. Por eso, el <strong>costo marginal de contratar</strong> un trabajador más es mayor que el salario: incluye el salario de la nueva persona más el aumento a todas las demás. La empresa contrata hasta que el VPML iguala ese costo marginal, y paga solo el salario necesario para atraer a esa cantidad de personas. El resultado: <strong>menos empleo y salarios más bajos</strong> que en competencia, y una pérdida irrecuperable de eficiencia.</p>
+									<p>Esto tiene una consecuencia sorprendente. En el mercado competitivo, un salario mínimo por encima del equilibrio reduce el empleo. Pero en un monopsonio, un salario mínimo moderado puede <strong>aumentar al mismo tiempo el salario y el empleo</strong>: como la empresa ya no puede pagar menos, deja de tener razones para contratar poco. Pruebe:</p>
+									<div class="simulador">
+										<p class="oada-tit">Monopsonio y salario mínimo</p>
+										<div class="sim-controles">
+											<div></div>
+											<div class="sim-slider"><label for="mW">Salario mínimo: <strong id="mWTxt"></strong></label><input type="range" id="mW" min="0" max="120" step="2" value="0"></div>
+										</div>
+										<div class="ec-graf"><canvas id="mChart"></canvas></div>
+										<p class="oada-texto" id="mTxt"></p>
+									</div>
+									<p>Este argumento es parte del debate sobre el salario mínimo. El estudio de Card y Krueger (1994) sobre restaurantes de comida rápida en Nueva Jersey y Pensilvania, que no encontró una caída del empleo tras un aumento del salario mínimo, abrió una discusión que sigue hasta hoy, y el poder de monopsonio de los empleadores es una de las explicaciones propuestas. Pero el resultado depende de qué tan alto sea el salario mínimo: si supera el salario competitivo, vuelve a reducir el empleo. Y no todos los mercados laborales tienen poder de monopsonio: en una ciudad grande, con muchos empleadores, es mucho menos probable.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>3.</strong> En un mercado laboral competitivo, un grupo grande de trabajadores de la industria textil se pensiona. Es de esperar que:</p>
+											<ol class="opciones" data-ok="B" data-exp="Las pensiones reducen la oferta de trabajo: la curva se desplaza a la izquierda, el salario sube y el empleo baja."><li>Baje el salario y suba el empleo.</li><li>Suba el salario y baje el empleo.</li><li>Bajen el salario y el empleo.</li><li>Aumente la demanda de trabajo.</li></ol>
+											<p><strong>4.</strong> Una empresa monopsonista, comparada con un mercado laboral competitivo con la misma oferta y demanda de trabajo:</p>
+											<ol class="opciones" data-ok="D" data-exp="El monopsonista contrata hasta que el VPML iguala su costo marginal de contratar, que es mayor que el salario: contrata menos y paga menos que en competencia."><li>Contrata más trabajadores y paga más.</li><li>Contrata más trabajadores y paga menos.</li><li>Contrata la misma cantidad, pero paga menos.</li><li>Contrata menos trabajadores y paga menos.</li></ol>
+										</div>
+									</div>
+
+									<h2>La tierra y el capital</h2>
+									<p>Para la tierra y el capital hay que distinguir dos precios:</p>
+									<ul>
+										<li>El <strong>precio de compra</strong>: lo que se paga por ser dueño del factor indefinidamente.</li>
+										<li>El <strong>precio de renta</strong> (o alquiler): lo que se paga por usarlo durante un periodo limitado.</li>
+									</ul>
+									<p>El salario es el precio de renta del trabajo. La determinación de los precios de renta de la tierra y del capital es análoga: las empresas deciden cuánta tierra o capital alquilar comparando el precio de renta con el valor de su producto marginal, así que su demanda es su VPM, y el precio de renta se ajusta hasta equilibrar oferta y demanda. En equilibrio, cada factor recibe el valor de su producto marginal.</p>
+									<p>¿Y el precio de compra? Comprar una hectárea o una máquina da derecho a un flujo de rentas futuras, y la renta de cada periodo es igual al valor del producto marginal. Por eso el precio de compra depende del VPM actual y del que se espera en el futuro, traídos al presente con la tasa de interés, como se vio en el tema 3. Si se espera que una zona se vuelva más productiva o más atractiva (por ejemplo, porque se va a construir una carretera), el precio de la tierra sube hoy, aunque su renta actual no haya cambiado.</p>
+									<h3>Los factores se usan juntos</h3>
+									<p>En la mayoría de los casos los factores se usan en conjunto, de modo que la productividad de cada uno depende de cuánto hay de los demás. Si aumenta la cantidad de capital, por ejemplo, el producto marginal y el precio de renta del capital disminuyen (hay más capital y cada unidad adicional rinde menos), pero los trabajadores se vuelven más productivos, así que el PML y el salario aumentan. Esta es una de las razones por las que los salarios son mucho más altos en los países con más capital por trabajador.</p>
+
+									<h2>La distribución del ingreso</h2>
+									<p>Lo visto en este tema se conoce como la <strong>teoría neoclásica de la distribución del ingreso</strong>. Establece que los precios de los factores se determinan por la oferta y la demanda, que cada factor es remunerado según el valor de su producto marginal, y que, como los factores se usan de manera conjunta, un cambio en la cantidad de uno afecta el pago de los demás. Así, la distribución del ingreso de una economía se determina en los mercados de factores.</p>
+									<p>La mayoría de los economistas usa esta teoría como punto de partida para explicar la distribución del ingreso, pero no como punto final. Como muestra el monopsonio, cuando hay poder de mercado los salarios pueden quedar por debajo del VPML. Y hay otros factores que explican por qué personas con productividades parecidas ganan distinto, como la discriminación, que se estudian en el siguiente tema.</p>
+<!-- biblio: Card, D. y Krueger, A. (1994). | Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania. American Economic Review, 84(4). -->
+<script>
+EC.vpml({ canvas: 'vChart', precio: 'vP', salario: 'vW', salida: 'vTxt', PML: [10, 8, 6, 4, 2], ymax: 400000 });
+EC.mercado({ canvas: 'lChart', D: { a: 30, b: 0.5 }, S: { c: 5, d: 0.5 }, xmax: 50, ymax: 40, xlab: 'Trabajadores (miles)', ylab: 'Salario (miles de ₡ por día)', ypre: '', nomP: 'Salario', nomQ: 'Empleo', nombres: ['Demanda (VPML)', 'Oferta de trabajo'], choques: 'lBot', salida: 'lTxt' });
+EC.monopsonio({ canvas: 'mChart', slider: 'mW', salida: 'mTxt' });
+</script>

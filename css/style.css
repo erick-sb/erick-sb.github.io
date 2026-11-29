@@ -1946,3 +1946,18 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .visor-listo .visor-carga { display: none; }
 body.visor-sin-scroll { overflow: hidden; }
 @media (max-width: 768px) { .visor-capa { padding: 0; } .visor-caja { border-radius: 0; } }
+
+/* ===== EC1100 ===== */
+#colorlib-work .ec1100 .katex { font-size: 1.07em; color: #23394a; }
+#colorlib-work .ec1100 .katex-display { margin: 16px 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+#colorlib-work .ec-princ { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 15px 0 25px; }
+#colorlib-work .ec-princ > div { border-left: 3px solid #004350; background: rgba(0, 67, 80, 0.04); padding: 10px 14px; font-size: 15px; line-height: 1.55; }
+#colorlib-work .ec-princ b { display: block; color: #004350; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+#colorlib-work .ec-graf { max-width: 680px; margin: 10px auto; position: relative; height: 400px; }
+#colorlib-work .ec-graf.bajo { height: 340px; }
+#colorlib-work .ec-svg { display: block; max-width: 640px; width: 100%; height: auto; margin: 15px auto; }
+#colorlib-work .ec-umbral { margin: 8px 0 0; font-size: 13px; color: #23394a; }
+@media (max-width: 768px) { #colorlib-work .ec-graf { height: 330px; } }
+.katex span { font-size: inherit; color: inherit; margin-bottom: 0; font-family: inherit; font-weight: inherit; }
+#colorlib-work .ec-princ > div { text-align: left; }
+@media (max-width: 600px) { #colorlib-work .ec1100 .sim-controles { grid-template-columns: 1fr !important; gap: 12px; } }

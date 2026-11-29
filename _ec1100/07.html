@@ -1,0 +1,93 @@
+									<h2>De la empresa a la curva de oferta</h2>
+									<p>Recuerde que el problema económico se quiere resolver a través del mercado, y que se supone un mercado perfectamente competitivo: bienes homogéneos y agentes tomadores de precios. En el tema 4 se construyó la curva de demanda; ahora toca la de oferta.</p>
+									<p>La <strong>cantidad ofrecida</strong> de un bien es la cantidad que los vendedores están dispuestos y son capaces de vender. La <strong>ley de la oferta</strong> dice que, ceteris paribus, la cantidad ofrecida aumenta cuando aumenta el precio. Ya se sabe por qué: en el tema anterior se vio que una empresa competitiva produce donde \(P = CM\), y que su curva de oferta es su curva de costo marginal. Como el costo marginal es creciente (por el producto marginal decreciente), solo se ofrecen más unidades si el precio es mayor.</p>
+									<p>Un <strong>cuadro de oferta</strong> muestra la relación entre el precio y la cantidad ofrecida. Suponga que POPS y Dos Pinos son los únicos dos vendedores de helados en un mercado:</p>
+									<div class="exercise-content lado-a-lado" style="display: flex; align-items: center;">
+										<div style="flex: 1;">
+											<table class="tabla-sobria" style="margin: auto;">
+												<thead><tr><th>Precio</th><th>POPS</th><th>Dos Pinos</th><th>Mercado</th></tr></thead>
+												<tbody>
+													<tr><td>$0</td><td>0</td><td>0</td><td>0</td></tr>
+													<tr><td>$1</td><td>3</td><td>2</td><td>5</td></tr>
+													<tr><td>$2</td><td>6</td><td>4</td><td>10</td></tr>
+													<tr><td>$3</td><td>9</td><td>6</td><td>15</td></tr>
+													<tr><td>$4</td><td>12</td><td>8</td><td>20</td></tr>
+													<tr><td>$5</td><td>15</td><td>10</td><td>25</td></tr>
+													<tr><td>$6</td><td>18</td><td>12</td><td>30</td></tr>
+												</tbody>
+											</table>
+										</div>
+										<div style="flex: 2;"><div class="ec-graf bajo"><canvas id="omChart"></canvas></div></div>
+									</div>
+									<p>Igual que con la demanda, la <strong>oferta del mercado</strong> es la suma horizontal de las ofertas individuales: a cada precio, se suman las cantidades que ofrece cada vendedor. Con los datos de este ejemplo, la oferta del mercado es \(Q^s = 5P\).</p>
+
+									<h2>Los determinantes de la oferta</h2>
+									<p>La curva de oferta muestra cómo cambia la cantidad ofrecida cuando cambia el precio, manteniendo todo lo demás constante. Si cambia alguno de estos factores, se desplaza la curva completa:</p>
+									<ol>
+										<li><strong>Precio de los insumos.</strong> Si bajan los precios de las materias primas, los salarios o la electricidad, producir se vuelve más rentable y la oferta se desplaza a la derecha. Si baja el precio de la leche, POPS y Dos Pinos ofrecen más helado a cada precio.</li>
+										<li><strong>Número de vendedores.</strong> Más vendedores aumentan la cantidad ofrecida a cada precio.</li>
+										<li><strong>Precio de los bienes relacionados en la producción.</strong> En un proceso productivo no suele haber un solo producto. Si sube el precio de un bien que es <em>sustituto en la producción</em> (se produce con los mismos recursos), los productores le dedican más recursos a ese bien y baja la oferta del otro: si sube mucho el precio del tomate, algunos agricultores dejan de sembrar chile. Si sube el precio de un bien <em>complementario en la producción</em> (se produce junto con el otro), aumenta la oferta de ambos: al subir el precio de la carne se sacrifican más reses, y aumenta la oferta de cuero.</li>
+										<li><strong>Tecnología.</strong> La tecnología determina cuántos insumos se requieren para producir. Una mejora que reduzca costos tiene el mismo efecto que una baja en el precio de los insumos: desplaza la oferta a la derecha.</li>
+										<li><strong>Expectativas.</strong> Si el bien no es perecedero, los vendedores ajustan su oferta cuando esperan cambios en el precio. Si los productores de arroz esperan que el precio suba en unos meses, pueden guardar parte de su cosecha y ofrecer menos hoy.</li>
+									</ol>
+									<p>Y, de nuevo, no hay que confundir un <strong>cambio en la cantidad ofrecida</strong> (un movimiento a lo largo de la curva, porque cambió el precio del bien) con un <strong>cambio en la oferta</strong> (un desplazamiento de la curva, porque cambió otro determinante).</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>1.</strong> Una finca puede dedicar su tierra a cultivar piña o a cultivar yuca. Si sube el precio internacional de la piña, en el mercado de yuca es de esperar que:</p>
+											<ol class="opciones" data-ok="C" data-exp="Piña y yuca son sustitutos en la producción: compiten por la misma tierra. Si la piña se vuelve más rentable, parte de la tierra pasa a piña y la oferta de yuca se desplaza a la izquierda."><li>Aumente la oferta de yuca.</li><li>Aumente la cantidad ofrecida de yuca, sin cambio en la oferta.</li><li>Disminuya la oferta de yuca.</li><li>Aumente la demanda de yuca.</li></ol>
+											<p><strong>2.</strong> Si sube el precio de los helados, en ese mercado:</p>
+											<ol class="opciones" data-ok="B" data-exp="El precio del propio bien no desplaza la curva: provoca un movimiento a lo largo de ella, un aumento de la cantidad ofrecida."><li>La oferta se desplaza a la derecha.</li><li>Aumenta la cantidad ofrecida, pero la curva de oferta no se desplaza.</li><li>La oferta se desplaza a la izquierda.</li><li>No cambia nada.</li></ol>
+										</div>
+									</div>
+
+									<h2>La elasticidad precio de la oferta</h2>
+									<p>La elasticidad precio de la oferta (\(\varepsilon_P\)) mide cuánto responde la cantidad ofrecida a un cambio en el precio, es decir, qué tan sensibles son los vendedores. Se calcula igual que la de la demanda (y también se puede usar el método del punto medio), pero aquí es positiva, porque precio y cantidad se mueven en la misma dirección:</p>
+									<p>\[ \varepsilon_P = \frac{\text{cambio porcentual en } Q^s}{\text{cambio porcentual en } P} \]</p>
+									<div class="simulador">
+										<p class="oada-tit">Tipos de oferta según su elasticidad (el precio sube 25%)</p>
+										<div class="oada-botones" id="coBot">
+											<button type="button" data-caso="cero">Perfectamente inelástica</button>
+											<button type="button" data-caso="inel" class="activo">Inelástica</button>
+											<button type="button" data-caso="uni">Unitaria</button>
+											<button type="button" data-caso="el">Elástica</button>
+											<button type="button" data-caso="inf">Perfectamente elástica</button>
+										</div>
+										<div class="ec-graf bajo"><canvas id="coChart"></canvas></div>
+										<p class="oada-texto" id="coTxt"></p>
+									</div>
+									<p>¿De qué depende?</p>
+									<ol>
+										<li><strong>La facilidad para cambiar la producción.</strong> Entre más fácil sea producir más (o menos), mayor es la elasticidad. Producir más camisetas es relativamente fácil; producir más terrenos frente al mar en Tamarindo es imposible.</li>
+										<li><strong>El horizonte temporal.</strong> La elasticidad es mayor en el largo plazo que en el corto, porque hay tiempo para construir plantas, contratar y capacitar personal o que entren nuevas empresas. Un cafetal recién sembrado tarda unos tres años en dar su primera cosecha: si sube el precio del café, a corto plazo la oferta casi no responde.</li>
+									</ol>
+									<h3>La elasticidad cambia a lo largo de la curva</h3>
+									<p>Usualmente la oferta es elástica cuando se produce poco y se vuelve inelástica conforme aumenta la cantidad, porque la empresa se acerca al límite de su capacidad. Con capacidad ociosa es fácil producir más; cuando las máquinas ya trabajan 24 horas, solo un aumento muy grande del precio justifica el costo de producir un poco más.</p>
+									<div class="ec-graf bajo"><canvas id="ocChart"></canvas></div>
+									<p>En el ejemplo del gráfico, cuando el precio sube de $3 a $4, la cantidad pasa de 100 a 200: con el método del punto medio, la cantidad aumenta 67% y el precio 29%, una elasticidad de 2.3. Cuando sube de $12 a $15, la cantidad apenas pasa de 500 a 525: aumenta 5% con un precio 22% más alto, una elasticidad de 0.2.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>3.</strong> El precio de las fresas sube de ₡2 000 a ₡2 500 el kilo y la cantidad ofrecida pasa de 900 a 1 100 kilos. Con el método del punto medio, la elasticidad precio de la oferta es:</p>
+											<ol class="opciones" data-ok="A" data-exp="Cambio en Q: 200 / 1 000 = 20%. Cambio en P: 500 / 2 250 = 22.2%. Elasticidad = 20 / 22.2 = 0.9: inelástica."><li>0.9: inelástica.</li><li>1.1: elástica.</li><li>0.8: inelástica.</li><li>2: elástica.</li></ol>
+											<p><strong>4.</strong> ¿En cuál de estos casos es de esperar una oferta más elástica?</p>
+											<ol class="opciones" data-ok="D" data-exp="Las aplicaciones de celular se pueden copiar y distribuir casi sin costo: la cantidad ofrecida puede responder enormemente ante cualquier cambio de precio. Los otros tres dependen de recursos fijos o de largos tiempos de producción."><li>Obras originales de un pintor que ya murió.</li><li>Café, en el plazo de un mes.</li><li>Casas en una zona donde ya no hay terrenos disponibles.</li><li>Descargas de una aplicación de celular.</li></ol>
+										</div>
+									</div>
+<script>
+(function () {
+	var C = EC.C, c = EC.grafico('omChart', { xmax: 32, ymax: 7, xlab: 'Helados', ylab: 'Precio', ypre: '$', leyenda: true });
+	c.data.datasets = [EC.linea([[0, 0], [18, 6]], C.turq, { label: 'POPS' }), EC.linea([[0, 0], [12, 6]], C.morado, { label: 'Dos Pinos' }), EC.linea([[0, 0], [30, 6]], C.navy, { label: 'Mercado' }), EC.punto(9, 3, C.turq, 4), EC.punto(6, 3, C.morado, 4), EC.punto(15, 3, C.navy, 5)];
+	c.$guias = [{ x1: 0, y1: 3, x2: 15, y2: 3 }];
+	c.$etq = [{ t: '9 + 6 = 15', x: 15, y: 3, dx: 40, dy: 10, c: C.navy, f: 'bold 12px Arial' }];
+	c.update();
+	var d = EC.grafico('ocChart', { xmax: 600, ymax: 18, xlab: 'Cantidad', ylab: 'Precio', ypre: '$' });
+	var pts = [[0, 1.5], [50, 2.4], [100, 3], [200, 4], [300, 5.5], [400, 7.5], [470, 10], [500, 12], [525, 15], [540, 17.5]];
+	d.data.datasets = [EC.linea(pts, C.turq, { tension: 0.35 }), EC.punto(100, 3, C.navy, 4), EC.punto(200, 4, C.navy, 4), EC.punto(500, 12, C.vino, 4), EC.punto(525, 15, C.vino, 4)];
+	d.$etq = [{ t: 'Elasticidad > 1', x: 150, y: 3.5, dx: 60, dy: 10, c: C.navy, f: 'bold 12px Arial' }, { t: 'Elasticidad < 1', x: 512, y: 13.5, dx: -70, c: C.vino, f: 'bold 12px Arial' }];
+	d.update();
+})();
+EC.casosElasticidad({ canvas: 'coChart', botones: 'coBot', salida: 'coTxt', tipo: 'oferta' });
+</script>

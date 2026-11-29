@@ -1,0 +1,142 @@
+									<h2>El mercado</h2>
+									<p>Una manera de resolver el problema económico, y la que se analiza en el curso, es el mercado: una institución social que agrupa a compradores y vendedores de un bien o servicio particular. Un <strong>mercado competitivo</strong> es aquel con tantos compradores y vendedores que cada uno tiene un impacto insignificante sobre el precio. En él:</p>
+									<ul>
+										<li>Los bienes son idénticos para los consumidores: son <strong>homogéneos</strong>.</li>
+										<li>Los compradores y vendedores son <strong>tomadores de precios</strong>: ninguno puede cambiar el precio por sí solo.</li>
+									</ul>
+									<p>Para estudiar el mercado primero se explican sus dos componentes, la curva de demanda y la curva de oferta. En este tema se construye la de demanda; la de oferta, después de estudiar a las empresas.</p>
+
+									<h2>La demanda</h2>
+									<p>La <strong>cantidad demandada</strong> de un bien es la cantidad que los compradores están dispuestos <em>y tienen la capacidad</em> de comprar. La <strong>ley de la demanda</strong> dice que, ceteris paribus, la cantidad demandada de un bien disminuye cuando su precio aumenta. En el tema 2 se vio de dónde sale: la curva de demanda resume la elección óptima del consumidor a cada precio, y su pendiente negativa se explica por los efectos sustitución e ingreso.</p>
+									<p>Un <strong>cuadro de demanda</strong> muestra la relación entre el precio y la cantidad demandada. Este es el de Daniela, que compra helados:</p>
+									<div class="exercise-content lado-a-lado" style="display: flex; align-items: center;">
+										<div style="flex: 1;">
+											<table class="tabla-sobria" style="margin: auto;">
+												<thead><tr><th>Precio</th><th>Daniela</th><th>Jordy</th><th>Mercado</th></tr></thead>
+												<tbody>
+													<tr><td>$0</td><td>16</td><td>8</td><td>24</td></tr>
+													<tr><td>$1</td><td>14</td><td>7</td><td>21</td></tr>
+													<tr><td>$2</td><td>12</td><td>6</td><td>18</td></tr>
+													<tr><td>$3</td><td>10</td><td>5</td><td>15</td></tr>
+													<tr><td>$4</td><td>8</td><td>4</td><td>12</td></tr>
+													<tr><td>$5</td><td>6</td><td>3</td><td>9</td></tr>
+													<tr><td>$6</td><td>4</td><td>2</td><td>6</td></tr>
+												</tbody>
+											</table>
+										</div>
+										<div style="flex: 2;"><div class="ec-graf bajo"><canvas id="dmChart"></canvas></div></div>
+									</div>
+									<p>La <strong>demanda del mercado</strong> es la suma de las cantidades demandadas por todos los compradores a cada precio. Si Jordy fuera el único otro comprador, a $3 Daniela compraría 10 helados y Jordy 5: la cantidad demandada en el mercado sería 15. Gráficamente, las curvas individuales se suman <em>horizontalmente</em>: a cada precio, se suman las cantidades.</p>
+
+									<h2>Los determinantes de la demanda</h2>
+									<p>La curva de demanda muestra cómo cambia la cantidad demandada cuando cambia el precio, manteniendo todo lo demás constante. Si cambia alguno de esos otros factores, cambia toda la curva:</p>
+									<ol>
+										<li><strong>Número de consumidores.</strong> Si aumenta el número de compradores, a cada precio se demanda más: la curva se desplaza a la derecha.</li>
+										<li><strong>Ingreso.</strong> Para los <em>bienes normales</em>, un aumento del ingreso aumenta la demanda; para los <em>bienes inferiores</em>, la reduce.</li>
+										<li><strong>Precio de los bienes relacionados.</strong> Dos bienes son <em>sustitutos</em> si el aumento del precio de uno aumenta la demanda del otro (pizza y hamburguesas, mantequilla y margarina). Son <em>complementarios</em> si el aumento del precio de uno reduce la demanda del otro (arroz y frijoles, celulares y planes de datos).</li>
+										<li><strong>Gustos y preferencias.</strong> Si aumenta el gusto por un bien, aumenta su demanda.</li>
+										<li><strong>Expectativas.</strong> Si las personas creen que tendrán mayores ingresos, podría aumentar, por ejemplo, la demanda por comida en restaurantes; si esperan una situación económica difícil, podría disminuir la de bienes duraderos, como los carros.</li>
+									</ol>
+									<div class="exercise-section">
+										<div class="exercise-tag">Un error muy común</div>
+										<div class="exercise-content">
+											<p>No es lo mismo un <strong>cambio en la cantidad demandada</strong> que un <strong>cambio en la demanda</strong>. Si cambia el precio del propio bien, se da un movimiento <em>a lo largo</em> de la curva. Si cambia cualquier otro determinante, se <em>desplaza</em> la curva completa. "El helado subió de precio y la gente compra menos" es un cambio en la cantidad demandada; "hace más calor y la gente compra más helado a cualquier precio" es un cambio en la demanda.</p>
+										</div>
+									</div>
+
+									<h2>La elasticidad</h2>
+									<p>La <strong>elasticidad</strong> mide cuánto responde una variable ante cambios en otra. Considere a una diseñadora web que cobra $200 por sitio y vende 12 al mes. Sus costos están aumentando y considera subir el precio a $250. Antes de hacerlo querría saber: ¿cuántos sitios menos va a vender?, ¿cuánto se reduce su ingreso por ventas?, ¿o puede aumentar su ingreso? Saber que la demanda tiene pendiente negativa no basta para responder: hace falta saber <em>qué tanto</em> responde.</p>
+									<h3>La elasticidad precio de la demanda</h3>
+									<p>La elasticidad precio de la demanda (\(\eta_P\)) mide cuánto responde la cantidad demandada a un cambio en el precio, es decir, qué tan sensibles son los consumidores:</p>
+									<p>\[ \eta_P = \frac{\text{cambio porcentual en } Q^d}{\text{cambio porcentual en } P} = \frac{\Delta Q / Q}{\Delta P / P} \]</p>
+									<p>Como precio y cantidad se mueven en direcciones opuestas, la elasticidad es negativa; para simplificar se usa su valor absoluto. Se usan porcentajes, y no la pendiente, porque así la medida no depende de las unidades: da lo mismo medir en colones o en dólares, en kilos o en libras.</p>
+									<h3>¿Cómo calcular el cambio porcentual?</h3>
+									<p>La forma más común de calcular un cambio porcentual es \((\text{valor final} - \text{valor inicial}) / \text{valor inicial} \times 100\). Si la diseñadora sube el precio de $200 a $250 y sus ventas bajan de 12 a 8 sitios, el precio sube 25% y la cantidad cae 33%: \(\eta_P = 33/25 = 1.33\). Pero si se hace el cálculo al revés, de $250 a $200, el precio baja 20% y la cantidad sube 50%: \(\eta_P = 50/20 = 2.5\). ¡La misma curva da dos elasticidades distintas según la dirección!</p>
+									<p>El <strong>método del punto medio</strong> resuelve el problema usando como base el promedio de los dos valores:</p>
+									<p>\[ \eta_P = \frac{(Q_2 - Q_1) \,/\, \left[(Q_1 + Q_2)/2\right]}{(P_2 - P_1) \,/\, \left[(P_1 + P_2)/2\right]} = \frac{(8 - 12)/10}{(250 - 200)/225} = \frac{40\%}{22.2\%} = 1.8 \]</p>
+									<p>Con este método no importa cuál valor se toma como inicial: la elasticidad es la misma en ambas direcciones.</p>
+
+									<h3>Los cinco casos</h3>
+									<p>Según su valor, la demanda puede ser:</p>
+									<div class="simulador">
+										<p class="oada-tit">Tipos de demanda según su elasticidad (el precio baja 20%)</p>
+										<div class="oada-botones" id="ceBot">
+											<button type="button" data-caso="cero">Perfectamente inelástica</button>
+											<button type="button" data-caso="inel" class="activo">Inelástica</button>
+											<button type="button" data-caso="uni">Unitaria</button>
+											<button type="button" data-caso="el">Elástica</button>
+											<button type="button" data-caso="inf">Perfectamente elástica</button>
+										</div>
+										<div class="ec-graf bajo"><canvas id="ceChart"></canvas></div>
+										<p class="oada-texto" id="ceTxt"></p>
+									</div>
+									<p>Como regla práctica: entre más plana es la curva, más elástica; entre más inclinada, menos elástica. ¿De qué depende la elasticidad?</p>
+									<ol>
+										<li><strong>Sustitutos:</strong> entre más sustitutos cercanos haya, mayor es la elasticidad. Si sube el precio de una marca de atún, la gente se pasa a otra.</li>
+										<li><strong>Definición del mercado:</strong> entre más específica sea la categoría, mayor la elasticidad. La demanda de "comida" es muy inelástica; la de "helado de vainilla de una marca específica", muy elástica.</li>
+										<li><strong>Necesidad o lujo:</strong> la demanda de bienes de lujo es más elástica que la de bienes necesarios. La insulina tiene una demanda muy inelástica; los cruceros, muy elástica.</li>
+										<li><strong>Horizonte temporal:</strong> la elasticidad es mayor en el largo plazo. Si sube la gasolina, a corto plazo casi nadie deja de usar el carro; con el tiempo, algunos se mudan más cerca del trabajo o cambian a un carro eléctrico.</li>
+									</ol>
+
+									<h3>La elasticidad no es la pendiente</h3>
+									<p>Una curva de demanda lineal tiene la misma pendiente en todos sus puntos, pero no la misma elasticidad. En la parte alta, con precios altos y cantidades bajas, un cambio de $1 es un porcentaje pequeño del precio, pero un porcentaje grande de la cantidad: la demanda es elástica. En la parte baja ocurre lo contrario. Mueva el precio:</p>
+									<div class="simulador">
+										<p class="oada-tit">Elasticidad y gasto a lo largo de una demanda lineal</p>
+										<div class="sim-controles">
+											<div></div>
+											<div class="sim-slider"><label for="elP">Precio: <strong id="elPTxt"></strong></label><input type="range" id="elP" min="1" max="28" step="1" value="22"></div>
+										</div>
+										<div class="ec-graf"><canvas id="elChart"></canvas></div>
+										<p class="oada-texto" id="elTxt"></p>
+									</div>
+
+									<h3>Elasticidad y gasto total</h3>
+									<p>El área sombreada en el gráfico es el <strong>gasto total</strong> de los consumidores, que es el ingreso total de los vendedores: \(G = P \times Q\). Cuando sube el precio pasan dos cosas opuestas: cada unidad se vende más cara (el gasto sube) y se venden menos unidades (el gasto baja). Cuál domina depende de la elasticidad:</p>
+									<ul>
+										<li>Si la demanda es <strong>elástica</strong> (\(\eta_P > 1\)), la cantidad cae proporcionalmente más de lo que sube el precio: un aumento de precio <em>reduce</em> el gasto total.</li>
+										<li>Si es <strong>inelástica</strong> (\(\eta_P < 1\)), la cantidad cae proporcionalmente menos: un aumento de precio <em>aumenta</em> el gasto total.</li>
+										<li>Si es <strong>unitaria</strong>, el gasto no cambia.</li>
+									</ul>
+									<p>Volviendo a la diseñadora: con una elasticidad de 1.8, si sube el precio a $250 vende 8 sitios e ingresa $2 000, menos que los $2 400 que ingresa con $200. En cambio, si su demanda fuera inelástica (digamos que a $250 todavía vendiera 10 sitios, con elasticidad de 0.82), ingresaría $2 500 y le convendría subir el precio.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>1.</strong> El precio de un plan de datos pasa de ₡10 000 a ₡12 000 y las suscripciones bajan de 1 100 a 900. Con el método del punto medio, la elasticidad precio de la demanda es:</p>
+											<ol class="opciones" data-ok="C" data-exp="Cambio en Q: (900 − 1 100) / 1 000 = −20%. Cambio en P: (12 000 − 10 000) / 11 000 = 18.2%. Elasticidad = 20 / 18.2 = 1.1: elástica."><li>0.5, inelástica.</li><li>0.91, inelástica.</li><li>1.1, elástica.</li><li>2, elástica.</li></ol>
+											<p><strong>2.</strong> Las droguerías aumentan el precio de la insulina en 10%. El gasto total en insulina:</p>
+											<ol class="opciones" data-ok="A" data-exp="La insulina no tiene sustitutos y es indispensable: su demanda es muy inelástica. La cantidad casi no cae y el gasto total aumenta."><li>Aumenta, porque la demanda es inelástica.</li><li>Disminuye, porque la demanda es elástica.</li><li>No cambia.</li><li>Disminuye, porque la gente compra menos.</li></ol>
+											<p><strong>3.</strong> Por una guerra de precios, el precio de los cruceros de lujo baja 20%. El ingreso de las empresas de cruceros:</p>
+											<ol class="opciones" data-ok="B" data-exp="Los cruceros de lujo tienen una demanda elástica (son un lujo con muchos sustitutos): la cantidad aumenta más que proporcionalmente y el ingreso total sube."><li>Disminuye, porque cobran menos.</li><li>Aumenta, porque la demanda es elástica.</li><li>No cambia.</li><li>Aumenta solo si la demanda es inelástica.</li></ol>
+										</div>
+									</div>
+
+									<h2>Otras elasticidades</h2>
+									<p>La misma idea sirve para medir cómo responde la demanda a otras variables.</p>
+									<p>La <strong>elasticidad ingreso de la demanda</strong> (\(\eta_I\)) mide cuánto responde la cantidad demandada a un cambio en el ingreso del consumidor:</p>
+									<p>\[ \eta_I = \frac{\text{cambio porcentual en } Q^d}{\text{cambio porcentual en } I} \]</p>
+									<p>Los bienes normales tienen \(\eta_I > 0\) y los inferiores \(\eta_I < 0\). Entre los normales, los <strong>bienes necesarios</strong> tienen \(0 < \eta_I < 1\) (la comida: cuando el ingreso se duplica, el gasto en comida aumenta, pero menos que el doble) y los <strong>bienes de lujo</strong> \(\eta_I > 1\) (los viajes al exterior).</p>
+									<p>La <strong>elasticidad precio cruzada</strong> (\(\eta_C\)) mide la respuesta de la demanda de un bien ante cambios en el precio de otro:</p>
+									<p>\[ \eta_C = \frac{\text{cambio porcentual en } Q^d \text{ del bien 1}}{\text{cambio porcentual en } P \text{ del bien 2}} \]</p>
+									<p>Para bienes sustitutos es positiva: si sube el precio de la carne de res, aumenta la demanda de pollo. Para bienes complementarios es negativa: si sube el precio de los celulares, disminuye la demanda de fundas y protectores.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>4.</strong> Cuando el ingreso de los hogares aumenta 10%, la cantidad demandada de transporte en bus baja 3%. La elasticidad ingreso es:</p>
+											<ol class="opciones" data-ok="D" data-exp="η = −3% / 10% = −0.3. Es negativa, así que el bus es un bien inferior para estos hogares: al tener más ingreso, lo sustituyen por el carro o por plataformas de transporte."><li>0.3: bien normal necesario.</li><li>3.3: bien de lujo.</li><li>−3.3: bien inferior.</li><li>−0.3: bien inferior.</li></ol>
+											<p><strong>5.</strong> Si el precio del café sube 20% y la demanda de azúcar cae 4%, la elasticidad cruzada indica que:</p>
+											<ol class="opciones" data-ok="A" data-exp="η = −4% / 20% = −0.2. Es negativa: al subir el precio del café cae la demanda de azúcar, así que son complementarios."><li>Son complementarios, con elasticidad cruzada de −0.2.</li><li>Son sustitutos, con elasticidad cruzada de 0.2.</li><li>Son complementarios, con elasticidad cruzada de −5.</li><li>No están relacionados.</li></ol>
+										</div>
+									</div>
+<script>
+(function () {
+	var C = EC.C, c = EC.grafico('dmChart', { xmax: 25, ymax: 8, xlab: 'Helados', ylab: 'Precio', ypre: '$', leyenda: true });
+	c.data.datasets = [EC.linea([[16, 0], [0, 8]], C.turq, { label: 'Daniela' }), EC.linea([[8, 0], [0, 8]], C.morado, { label: 'Jordy' }), EC.linea([[24, 0], [0, 8]], C.navy, { label: 'Mercado' }), EC.punto(10, 3, C.turq, 4), EC.punto(5, 3, C.morado, 4), EC.punto(15, 3, C.navy, 5)];
+	c.$guias = [{ x1: 0, y1: 3, x2: 15, y2: 3 }];
+	c.$etq = [{ t: '5 + 10 = 15', x: 15, y: 3, dx: 42, dy: -10, c: C.navy, f: 'bold 12px Arial' }];
+	c.update();
+})();
+EC.casosElasticidad({ canvas: 'ceChart', botones: 'ceBot', salida: 'ceTxt', tipo: 'demanda' });
+EC.elasticidadLineal({ canvas: 'elChart', slider: 'elP', salida: 'elTxt', a: 30, b: 0.5, xlab: 'Cantidad', ylab: 'Precio' });
+</script>
