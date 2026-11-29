@@ -1893,3 +1893,9 @@ html, body { max-width: 100%; overflow-x: hidden; }
 #colorlib-work .bpe-fila p { font-size: 13px; line-height: 1.5; margin: 0; }
 #colorlib-work .bpe-regla { text-align: center; font-size: 14px; font-weight: bold; color: #7A1828; padding: 8px; border-top: 2px solid rgba(122, 24, 40, 0.3); border-bottom: 2px solid rgba(122, 24, 40, 0.3); }
 @media (max-width: 700px) { #colorlib-work .bpe-items { grid-template-columns: 1fr 1fr; } #colorlib-work .bpe-fila { grid-template-columns: 1fr; } }
+#colorlib-work .clase-cod-rep { background: #6E5C88; min-width: 34px; text-align: center; }
+#colorlib-work .clase-pronto { background: rgba(255,255,255,0.5); border-style: dashed; }
+#colorlib-work .clase-pronto:hover { box-shadow: none; border-color: rgba(31, 52, 92, 0.15); }
+#colorlib-work .clase-pronto .clase-tit, #colorlib-work .clase-pronto .clase-desc { color: #aaa; }
+#colorlib-work .clase-pronto .clase-cod-rep { background: #bbb; }
+#colorlib-work .clase-pronto .clase-link:hover .clase-tit { text-decoration: none; }
