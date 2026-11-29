@@ -1858,3 +1858,6 @@ html, body { max-width: 100%; overflow-x: hidden; }
 #colorlib-work .re-tramo span { color: inherit; font-size: 13px; line-height: 1.4; }
 #colorlib-work .rb-fila .rb-etq { font-size: 13px; line-height: 1.3; text-align: left; color: #23394a; margin: 0; }
 #colorlib-work .sim-controles label { text-align: left; line-height: 1.4; }
+#colorlib-work .cadena-fila span, #colorlib-work .cadena-fila i { font-size: 13px !important; line-height: 1.4; padding: 3px 8px; }
+#colorlib-work .cadena-fila .cadena-tag { font-size: 12px !important; min-width: 80px; }
+#colorlib-work .cadena-fila i { padding: 0 !important; }
