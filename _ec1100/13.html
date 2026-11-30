@@ -109,7 +109,9 @@
 										<li><strong>Regresivo:</strong> el porcentaje disminuye conforme aumenta el ingreso. Reduce la equidad.</li>
 										<li><strong>Proporcional:</strong> todos pagan el mismo porcentaje de su ingreso.</li>
 									</ul>
-									<p>El impuesto sobre la renta al salario es progresivo: funciona por tramos, con una parte exenta y tasas de 10%, 15%, 20% y 25% que se aplican solo a la parte del salario que cae en cada tramo (los montos de los tramos se actualizan cada año por decreto). Por eso, conforme sube el ingreso, no solo aumenta el monto que se paga, sino también el porcentaje del ingreso. Un impuesto al consumo con tasa única, como el IVA, tiende a ser regresivo, porque los hogares de menores ingresos gastan en consumo una proporción mayor de su ingreso.</p>
+									<p>El impuesto sobre la renta al salario es progresivo: funciona por tramos, con una parte exenta y tasas de 10%, 15%, 20% y 25% que se aplican solo a la parte del salario que cae en cada tramo (los montos de los tramos se actualizan cada año por decreto). Por eso, conforme sube el ingreso, no solo aumenta el monto que se paga, sino también el porcentaje del ingreso:</p>
+									<div class="exercise-section"><div class="exercise-tag">El impuesto al salario en Costa Rica</div><div class="exercise-content" id="rentaTramos"><p>Cargando los tramos vigentes…</p></div></div>
+									<p> Un impuesto al consumo con tasa única, como el IVA, tiende a ser regresivo, porque los hogares de menores ingresos gastan en consumo una proporción mayor de su ingreso.</p>
 
 									<div class="exercise-section">
 										<div class="exercise-tag">Ejercicio</div>
@@ -126,7 +128,9 @@
 									<h2>En resumen</h2>
 									<p>Los controles de precios y los impuestos alteran la asignación de los recursos que haría el mercado. Un precio máximo vinculante genera escasez; uno mínimo, exceso de oferta. Un impuesto abre una brecha entre lo que pagan los compradores y lo que reciben los vendedores, y su carga recae sobre el lado menos elástico, sin importar a quién se lo cobre la ley. Todas estas políticas tienen costos de eficiencia, aunque pueden perseguir otros objetivos valiosos, como la equidad o financiar bienes públicos. Por eso es muy importante aplicarlas con cuidado y medir quién gana y quién pierde.</p>
 <!-- biblio: Card, D. y Krueger, A. (1994). | Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania. American Economic Review, 84(4). -->
+<!-- xlsx -->
 <script>
+EC.tramosRenta({ salida: 'rentaTramos' });
 EC.controles({ canvas: 'pmChart', slider: 'pmS', salida: 'pmTxt', modo: 'maximo', D: { a: 1700, b: 3 }, S: { c: -1000, d: 6 }, xmax: 550, ymax: 1300, xlab: 'Apartamentos', ylab: 'Alquiler mensual', botones: 'pmBot' });
 EC.controles({ canvas: 'pnChart', slider: 'pnS', salida: 'pnTxt', modo: 'minimo', D: { a: 150, b: 0.5 }, S: { c: 0, d: 1 }, xmax: 180, ymax: 160, xlab: 'Cuartos por noche', ylab: 'Precio por noche' });
 EC.controles({ canvas: 'imChart', slider: 'imS', salida: 'imTxt', modo: 'impuesto', D: { a: 150, b: 0.5 }, S: { c: 0, d: 1 }, xmax: 180, ymax: 200, xlab: 'Cuartos por noche', ylab: 'Precio por noche', botones: 'imBot' });

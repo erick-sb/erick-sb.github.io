@@ -491,6 +491,32 @@ window.EC = (function () {
 		pintar();
 	}
 
+
+	/* ---------- Tramos vigentes del impuesto sobre la renta (lee datos/4B-datos.xlsx, el mismo archivo de XE0156-4B) ---------- */
+	function tramosRenta(cfg) {
+		var RESPALDO = { anio: 2026, decreto: '45333-H', renta: [[0, 918000, 0], [918000, 1347000, 10], [1347000, 2364000, 15], [2364000, 4727000, 20], [4727000, null, 25]] };
+		function col(v) { return '₡' + num(v); }
+		function impuesto(sal, tr) { var t = 0; tr.forEach(function (f) { var top = f[1] === null ? Infinity : f[1]; if (sal > f[0]) t += (Math.min(sal, top) - f[0]) * f[2] / 100; }); return t; }
+		function aplicar(D) {
+			var tr = D.renta, html = '<p><strong>Tramos ' + D.anio + '</strong> (decreto ' + D.decreto + '):</p><ul style="margin-bottom: 10px;">';
+			tr.forEach(function (f, i) { html += '<li>' + (i === 0 ? 'Hasta ' + col(f[1]) + ': exento.' : 'Sobre el exceso de ' + col(f[0]) + (f[1] === null ? '' : ' y hasta ' + col(f[1])) + ': ' + f[2] + '%.') + '</li>'; });
+			html += '</ul>';
+			var ej = [1000000, 1500000, 3000000, 6000000];
+			html += '<table class="tabla-sobria"><thead><tr><th>Salario mensual</th><th>Impuesto</th><th>% del salario</th></tr></thead><tbody>' + ej.map(function (s) { var t = impuesto(s, tr); return '<tr><td>' + col(s) + '</td><td>' + col(Math.round(t)) + '</td><td>' + num(t / s * 100, 1) + '%</td></tr>'; }).join('') + '</tbody></table>';
+			texto(cfg.salida, html);
+		}
+		function leer(v) { if (v === null || v === undefined || v === '') return null; var n = typeof v === 'number' ? v : parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+		if (typeof XLSX === 'undefined' || !window.fetch) { aplicar(RESPALDO); return; }
+		fetch('datos/4B-datos.xlsx?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
+			var wb = XLSX.read(buf, { type: 'array' }), g = {}, tr = [];
+			XLSX.utils.sheet_to_json(wb.Sheets.General, { header: 1 }).slice(1).forEach(function (f) { if (f && f[0]) g[String(f[0]).trim()] = f[1]; });
+			var filas = XLSX.utils.sheet_to_json(wb.Sheets.Renta, { header: 1, blankrows: true });
+			for (var i = 1; i < filas.length; i++) { var f = filas[i]; if (!f || f[0] === undefined || f[0] === null || String(f[0]).trim() === '') break; tr.push([leer(f[0]), leer(f[1]), leer(f[2])]); }
+			if (!tr.length) throw new Error('sin tramos');
+			aplicar({ anio: g.anio_renta || '', decreto: g.decreto_renta || '', renta: tr });
+		}).catch(function () { aplicar(RESPALDO); });
+	}
+
 	return { C: C, num: num, grafico: grafico, linea: linea, punto: punto, curva: curva, botones: botones, slider: slider, texto: texto,
-		fpp: fpp, consumidor: consumidor, efectos: efectos, elasticidadLineal: elasticidadLineal, casosElasticidad: casosElasticidad, costosTabla: costosTabla, empresa: empresa, mercado: mercado, vpml: vpml, monopsonio: monopsonio, controles: controles, monopolio: monopolio, externalidad: externalidad };
+		fpp: fpp, consumidor: consumidor, efectos: efectos, elasticidadLineal: elasticidadLineal, casosElasticidad: casosElasticidad, costosTabla: costosTabla, empresa: empresa, mercado: mercado, vpml: vpml, monopsonio: monopsonio, controles: controles, monopolio: monopolio, externalidad: externalidad, tramosRenta: tramosRenta };
 })();
