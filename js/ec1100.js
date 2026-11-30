@@ -107,20 +107,30 @@ window.EC = (function () {
 			for (i = 1; i < n; i++) { x = b.xmax * i / n; y = b.ymax * (1 - i / n); u = cfg.utilidad(x, y, pp); if (!mejor || u > mejor.u) mejor = { x: x, y: y, u: u }; }
 			return mejor;
 		}
+		var EJ = { xmax: cfg.ejes.xmax, ymax: cfg.ejes.ymax };
+		function redondo(v) { var e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e; return (f <= 1 ? 1 : f <= 1.5 ? 1.5 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 3 ? 3 : f <= 4 ? 4 : f <= 5 ? 5 : f <= 6 ? 6 : f <= 8 ? 8 : 10) * e; }
+		function ajustarEjes(b) {
+			// los ejes se amplían solo si la restricción (o la base) se sale del área por defecto
+			var xm = Math.max(b.xmax, base ? base.b.xmax : 0), ym = Math.max(b.ymax, base ? base.b.ymax : 0);
+			EJ.xmax = xm > cfg.ejes.xmax ? redondo(xm * 1.05) : cfg.ejes.xmax;
+			EJ.ymax = ym > cfg.ejes.ymax ? redondo(ym * 1.05) : cfg.ejes.ymax;
+			c.options.scales.x.max = EJ.xmax; c.options.scales.y.max = EJ.ymax;
+		}
 		function indiferencia(u) {
 			// para cada x, busca y tal que U(x, y) = u (bisección)
-			var pts = [], X = cfg.ejes.xmax, Y = cfg.ejes.ymax * 3, i, x, lo, hi, k, m;
+			var pts = [], X = EJ.xmax, Y = EJ.ymax * 3, i, x, lo, hi, k, m;
 			for (i = 1; i <= 120; i++) {
 				x = X * i / 120; lo = 0; hi = Y;
 				if (cfg.utilidad(x, hi, p) < u) continue;
 				for (k = 0; k < 50; k++) { m = (lo + hi) / 2; if (cfg.utilidad(x, m, p) < u) lo = m; else hi = m; }
-				if (hi <= cfg.ejes.ymax * 1.05) pts.push([x, hi]);
+				if (hi <= EJ.ymax * 1.05) pts.push([x, hi]);
 			}
 			return pts;
 		}
 		function pintar() {
 			(cfg.sliders || []).forEach(function (s) { p[s.clave] = +$(s.id).value; if (s.fmt) texto(s.id + 'Txt', s.fmt(p[s.clave])); });
 			var b = cfg.presupuesto(p), o = optimo(b), sets = [], etq = [];
+			ajustarEjes(b);
 			if (base) { sets.push(linea([[0, base.b.ymax], [base.b.xmax, 0]], C.gris, { dash: [5, 4], w: 1.5 })); }
 			sets.push(linea([[0, b.ymax], [b.xmax, 0]], C.navy));
 			sets.push(linea(indiferencia(o.u), C.morado, { w: 2, tension: 0.3 }));

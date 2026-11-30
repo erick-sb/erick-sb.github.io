@@ -14,13 +14,15 @@
 	<link rel="stylesheet" href="css/owl.carousel.min.css">
 	<link rel="stylesheet" href="css/owl.theme.default.min.css">
 	<link rel="stylesheet" href="css/magnific-popup.css">
-	<link rel="stylesheet" href="css/style.css?v=38">
+	<link rel="stylesheet" href="css/style.css?v=39">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 	<script src="js/modernizr-2.6.2.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });"></script>
-	<script src="js/ec1100.js?v=2"></script>
+	<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+	<script src="js/ec-datos.js?v=1" defer></script>
+	<script src="js/ec1100.js?v=3"></script>
 	</head>
 	<body>
 
@@ -126,7 +128,7 @@
 									<h3>Una identidad fundamental: NCO = XN</h3>
 									<p>Toda transacción internacional implica intercambiar un bien o servicio por un activo, así que siempre se cumple que:</p>
 									<p>\[ NCO = XN \]</p>
-									<p>Si una empresa costarricense le vende a una japonesa un equipo médico por \(\$10\,000\), las exportaciones netas aumentan en \(\$10\,000\). Pero la empresa costarricense recibe algo a cambio, por ejemplo, dólares o un depósito en un banco extranjero: adquiere un activo extranjero, y la NCO también aumenta en \(\$10\,000\). Un país con superávit comercial está, necesariamente, acumulando activos en el exterior; uno con déficit está vendiendo activos a extranjeros o endeudándose con ellos.</p>
+									<p>Si una empresa costarricense le vende a una japonesa un equipo médico por $10 000, las exportaciones netas aumentan en $10 000. Pero la empresa costarricense recibe algo a cambio, por ejemplo, dólares o un depósito en un banco extranjero: adquiere un activo extranjero, y la NCO también aumenta en $10 000. Un país con superávit comercial está, necesariamente, acumulando activos en el exterior; uno con déficit está vendiendo activos a extranjeros o endeudándose con ellos.</p>
 									<h3>Ahorro, inversión y flujos de capital</h3>
 									<p>Partiendo de la identidad del PIB:</p>
 									<p>\[ Y = C + I + G + XN \;\Rightarrow\; Y - C - G = I + XN \;\Rightarrow\; S = I + XN \;\Rightarrow\; S = I + NCO \]</p>
@@ -138,8 +140,10 @@
 										</div>
 									</div>
 
+									<div class="cr-datos" data-cr="balanza"></div>
+
 									<h2>El tipo de cambio nominal</h2>
-									<p>El <strong>tipo de cambio nominal</strong> es la tasa a la que se intercambia la moneda de un país por la de otro. Se puede expresar de dos formas: en Costa Rica lo usual es expresarlo en colones por dólar (por ejemplo, ₡510 por dólar), pero Mankiw lo expresa en unidades de moneda extranjera por unidad de moneda nacional (\(1/510 = \$0.00196\) por colón). Es lo mismo visto al revés, y conviene tener claro cuál se está usando.</p>
+									<p>El <strong>tipo de cambio nominal</strong> es la tasa a la que se intercambia la moneda de un país por la de otro. Se puede expresar de dos formas: en Costa Rica lo usual es expresarlo en colones por dólar (por ejemplo, ₡510 por dólar), pero Mankiw lo expresa en unidades de moneda extranjera por unidad de moneda nacional (1/510 = $0.00196 por colón). Es lo mismo visto al revés, y conviene tener claro cuál se está usando.</p>
 									<ul>
 										<li>El colón se <strong>aprecia</strong> si con un colón se compran más dólares: el tipo de cambio en colones por dólar <em>baja</em> (por ejemplo, de ₡550 a ₡500 por dólar).</li>
 										<li>El colón se <strong>deprecia</strong> si con un colón se compran menos dólares: el tipo de cambio en colones por dólar <em>sube</em>.</li>
@@ -172,15 +176,26 @@
 										<li>Muchos bienes y servicios no se pueden comerciar fácilmente: un corte de pelo o un alquiler no se pueden importar, así que sus precios pueden diferir mucho entre países.</li>
 										<li>Aun los bienes comerciables no son sustitutos perfectos cuando se producen en países distintos: el café de Costa Rica y el de otro país no son idénticos para los consumidores.</li>
 									</ol>
-									<p>Por eso la PPA es sobre todo una explicación de la tendencia de largo plazo. En el tema <a href="XE0156-7B.html">7B del curso XE0156</a> se compara, con los datos más recientes del índice Big Mac, el colón con otras monedas, y se estudia la balanza de pagos de Costa Rica.</p>
+									<p>Por eso la PPA es sobre todo una explicación de la tendencia de largo plazo.</p>
+									<div class="cr-datos" data-cr="tipocambio"></div>
 
 									<div class="exercise-section">
 										<div class="exercise-tag">Ejercicio</div>
 										<div class="exercise-content">
 											<p><strong>1.</strong> ¿Cuál de estas afirmaciones sobre un país con déficit comercial es falsa?</p>
 											<ol class="opciones" data-ok="C" data-exp="Con déficit comercial, XN < 0, así que NCO < 0 y, como S = I + NCO, la inversión es mayor que el ahorro, no menor."><li>Sus exportaciones son menores que sus importaciones.</li><li>Su salida neta de capital es negativa.</li><li>Su inversión es menor que su ahorro.</li><li>Su ingreso es menor que C + I + G.</li></ol>
+										</div>
+									</div>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
 											<p><strong>2.</strong> Un carro se vende en $24 000 en Estados Unidos y en 720 000 rublos en Rusia. Si se cumpliera la PPA, el tipo de cambio sería:</p>
 											<ol class="opciones" data-ok="A" data-exp="Tipo de cambio de PPA = 720 000 / 24 000 = 30 rublos por dólar."><li>30 rublos por dólar.</li><li>0.033 rublos por dólar.</li><li>300 rublos por dólar.</li><li>24 rublos por dólar.</li></ol>
+										</div>
+									</div>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
 											<p><strong>3.</strong> Si el tipo de cambio pasa de ₡550 a ₡500 por dólar:</p>
 											<ol class="opciones" data-ok="B" data-exp="Con un dólar se compran menos colones: el colón vale más, se apreció. Los productos importados se abaratan en colones y las exportaciones costarricenses se encarecen en dólares."><li>El colón se depreció y las importaciones se encarecen.</li><li>El colón se apreció y las importaciones se abaratan.</li><li>El dólar se apreció.</li><li>Ninguna moneda cambió de valor.</li></ol>
 										</div>

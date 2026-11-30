@@ -14,13 +14,15 @@
 	<link rel="stylesheet" href="css/owl.carousel.min.css">
 	<link rel="stylesheet" href="css/owl.theme.default.min.css">
 	<link rel="stylesheet" href="css/magnific-popup.css">
-	<link rel="stylesheet" href="css/style.css?v=38">
+	<link rel="stylesheet" href="css/style.css?v=39">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 	<script src="js/modernizr-2.6.2.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });"></script>
-	<script src="js/ec1100.js?v=2"></script>
+	<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+	<script src="js/ec-datos.js?v=1" defer></script>
+	<script src="js/ec1100.js?v=3"></script>
 	</head>
 	<body>
 
@@ -127,12 +129,7 @@
 									<p>No hay que confundir la canasta básica de la medición de pobreza con la <strong>canasta básica tributaria</strong>, que es la lista de bienes que pagan un IVA reducido.</p>
 									<h3>La pobreza multidimensional</h3>
 									<p>El ingreso no lo dice todo. En 2010, la Iniciativa sobre Pobreza y Desarrollo Humano de la Universidad de Oxford y el PNUD lanzaron el <strong>Índice de Pobreza Multidimensional</strong> (IPM), que mide directamente las carencias de los hogares. El IPM del INEC considera cinco dimensiones: educación, vivienda y uso de internet, salud, trabajo y protección social. Las dos medidas no siempre coinciden: hay hogares pobres por ingreso que no lo son en el IPM, y hogares con ingresos por encima de la línea que acumulan muchas carencias. Una mide la capacidad de compra; la otra, las condiciones de vida.</p>
-									<div class="exercise-section">
-										<div class="exercise-tag">Costa Rica hoy</div>
-										<div class="exercise-content">
-											<p>Las líneas de pobreza vigentes, los porcentajes de hogares en pobreza y en pobreza multidimensional, y el coeficiente de Gini de Costa Rica se actualizan cada año en el tema <a href="XE0156-4A.html">4A del curso XE0156</a>, con los datos de la ENAHO.</p>
-										</div>
-									</div>
+									<div class="cr-datos" data-cr="pobreza"></div>
 									<h3>Crecimiento y pobreza</h3>
 									<p>El crecimiento económico suele ser una fuerza poderosa para reducir la pobreza. Al aumentar la producción, y sobre todo la productividad, suele aumentar el empleo y mejorar los salarios reales, lo que reduce tanto la pobreza causada por el desempleo como la de quienes trabajan con salarios muy bajos. Gracias al crecimiento, la pobreza extrema se ha reducido en casi todas las regiones del mundo durante las últimas décadas. Pero el crecimiento no basta por sí solo: importa en qué sectores se crece y si genera empleo para los hogares más pobres.</p>
 
@@ -167,7 +164,8 @@
 										<div class="ec-graf"><canvas id="loChart"></canvas></div>
 										<p class="oada-texto" id="loTxt"></p>
 									</div>
-									<p>Con cinco grupos, el Gini se puede calcular sumando áreas de trapecios bajo la curva de Lorenz. Con todos los hogares de la encuesta, el resultado es algo mayor, porque también se toma en cuenta la desigualdad dentro de cada quintil. Costa Rica tiene una desigualdad alta: su Gini se ha mantenido en torno a 0.5 durante las últimas dos décadas, uno de los más altos de América Latina, que a su vez es la región más desigual del mundo.</p>
+									<p>Con cinco grupos, el Gini se puede calcular sumando áreas de trapecios bajo la curva de Lorenz. Con todos los hogares de la encuesta, el resultado es algo mayor, porque también se toma en cuenta la desigualdad dentro de cada quintil.</p>
+									<div class="cr-datos" data-cr="desigualdad"></div>
 									<h3>Crecimiento y desigualdad</h3>
 									<p>El efecto del crecimiento sobre la pobreza absoluta es claro, pero su relación con la desigualdad no lo es tanto. Simon Kuznets propuso que, en una primera fase, el crecimiento aumenta la desigualdad (porque unos sectores se modernizan antes que otros) y que después la reduce: una curva en forma de U invertida. La evidencia de las últimas décadas no ha sido muy amable con esa idea: en muchos países ricos la desigualdad volvió a aumentar. Branko Milanovic resume lo que pasó a escala mundial desde fines de los ochenta: los más pobres del mundo mejoraron poco, los pobres no extremos de Asia (China e India) mejoraron muchísimo, las clases medias y bajas de los países ricos se estancaron, y el 1% más rico mejoró enormemente.</p>
 									<h3>La desigualdad se reproduce</h3>
@@ -178,6 +176,11 @@
 										<div class="exercise-content">
 											<p><strong>2.</strong> Si la curva de Lorenz de un país se aleja de la diagonal de un año a otro:</p>
 											<ol class="opciones" data-ok="B" data-exp="Una curva más alejada de la diagonal implica un área A mayor: el Gini sube y la desigualdad aumenta."><li>El Gini baja y la desigualdad disminuye.</li><li>El Gini sube y la desigualdad aumenta.</li><li>La pobreza necesariamente aumenta.</li><li>No cambia la desigualdad.</li></ol>
+										</div>
+									</div>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
 											<p><strong>3.</strong> Según la hipótesis de Kuznets:</p>
 											<ol class="opciones" data-ok="A" data-exp="Kuznets planteó una U invertida: la desigualdad sube en las primeras etapas del crecimiento y luego baja."><li>El crecimiento primero aumenta la desigualdad y luego la reduce.</li><li>El crecimiento siempre reduce la desigualdad.</li><li>El crecimiento siempre aumenta la desigualdad.</li><li>El crecimiento no tiene relación con la desigualdad.</li></ol>
 										</div>
@@ -191,7 +194,8 @@
 										<li><strong>Vertical:</strong> traslada recursos de los sectores con más ingresos a los de menos.</li>
 										<li><strong>Perversa:</strong> favorece a los que más tienen a costa de los demás, como pensiones muy privilegiadas o protecciones que pagan todos los consumidores.</li>
 									</ul>
-									<p>Para financiarse, el Estado cobra impuestos, y su efecto sobre la equidad depende de si son progresivos o regresivos (tema 13). Pero no basta con mirar los impuestos: importa también quién recibe el gasto. La educación pública es uno de los instrumentos más poderosos de redistribución vertical, y una de las principales formas de romper la herencia de la pobreza. El análisis completo de estas políticas, con datos de Costa Rica, está en el tema <a href="XE0156-4B.html">4B del curso XE0156</a>.</p>
+									<p>Para financiarse, el Estado cobra impuestos, y su efecto sobre la equidad depende de si son progresivos o regresivos (tema 13). Pero no basta con mirar los impuestos: importa también quién recibe el gasto. La educación pública es uno de los instrumentos más poderosos de redistribución vertical, y una de las principales formas de romper la herencia de la pobreza.</p>
+									<div class="cr-datos" data-cr="carga"></div>
 									<p>¿Hay un conflicto entre eficiencia y equidad? A corto plazo puede haberlo: los impuestos y las transferencias pueden reducir los incentivos a trabajar o a invertir, y generan pérdidas de eficiencia. Pero a largo plazo la equidad también puede favorecer la eficiencia: una población más sana y educada es más productiva, y la cohesión social da estabilidad. La pregunta no es si redistribuir, sino cómo hacerlo al menor costo en eficiencia.</p>
 <!-- biblio: Kuznets, S. (1955). | Economic Growth and Income Inequality. American Economic Review, 45(1). -->
 <!-- biblio: Milanovic, B. (2016). | Global Inequality: A New Approach for the Age of Globalization. Harvard University Press. -->

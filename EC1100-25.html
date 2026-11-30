@@ -14,13 +14,15 @@
 	<link rel="stylesheet" href="css/owl.carousel.min.css">
 	<link rel="stylesheet" href="css/owl.theme.default.min.css">
 	<link rel="stylesheet" href="css/magnific-popup.css">
-	<link rel="stylesheet" href="css/style.css?v=38">
+	<link rel="stylesheet" href="css/style.css?v=39">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 	<script src="js/modernizr-2.6.2.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });"></script>
-	<script src="js/ec1100.js?v=2"></script>
+	<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+	<script src="js/ec-datos.js?v=1" defer></script>
+	<script src="js/ec1100.js?v=3"></script>
 	</head>
 	<body>
 
@@ -141,8 +143,18 @@
 										<div class="exercise-content">
 											<p><strong>1.</strong> Si sube la tasa de interés, pero el ingreso y los precios no cambian, la cantidad demandada de dinero:</p>
 											<ol class="opciones" data-ok="B" data-exp="La tasa de interés es el costo de oportunidad de mantener dinero: si sube, la gente prefiere tener menos dinero y más bonos. Es un movimiento a lo largo de la curva de demanda de dinero."><li>Aumenta.</li><li>Disminuye.</li><li>No cambia.</li><li>La curva de demanda de dinero se desplaza a la derecha.</li></ol>
+										</div>
+									</div>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
 											<p><strong>2.</strong> El gobierno aumenta mucho su gasto y la economía se está sobrecalentando. Para estabilizar la producción, el Banco Central debería:</p>
 											<ol class="opciones" data-ok="C" data-exp="El mayor gasto desplaza la DA a la derecha. Para compensarlo, el Banco Central reduce la oferta de dinero, lo que sube la tasa de interés, reduce la inversión y desplaza la DA de vuelta a la izquierda."><li>Aumentar la oferta de dinero y bajar la tasa de interés.</li><li>No hacer nada, porque el gasto del gobierno no afecta la DA.</li><li>Reducir la oferta de dinero y subir la tasa de interés.</li><li>Comprar bonos para bajar la tasa de interés.</li></ol>
+										</div>
+									</div>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
 											<p><strong>3.</strong> Una guerra en otros países reduce las exportaciones costarricenses. Para estabilizar la producción, el Banco Central podría:</p>
 											<ol class="opciones" data-ok="A" data-exp="La caída de las exportaciones desplaza la DA a la izquierda. Una política expansiva (más dinero, menor tasa de interés) aumenta la inversión y compensa la caída."><li>Aumentar la oferta de dinero para bajar la tasa de interés.</li><li>Subir la tasa de interés.</li><li>Aumentar el encaje.</li><li>Vender bonos.</li></ol>
 										</div>
@@ -162,12 +174,7 @@
 										<li><strong>Las operaciones de mercado abierto (OMA):</strong> la compra y venta de títulos valores por parte del Banco Central. Si el BCCR compra títulos, paga con dinero nuevo: aumenta la base monetaria (inyecta liquidez). Si vende títulos, retira dinero de circulación. Comprar títulos del gobierno es una forma indirecta de prestarle, pero los bancos centrales evitan financiarlo directamente, porque eso es justamente lo que lleva a las hiperinflaciones (tema 22).</li>
 										<li><strong>La Tasa de Política Monetaria (TPM):</strong> es hoy el principal instrumento del BCCR, y del de la mayoría de los bancos centrales. Es una tasa de interés de muy corto plazo (a un día) que el BCCR usa como objetivo en el <strong>Mercado Integrado de Liquidez</strong> (MIL), donde los bancos se prestan liquidez entre sí y con el BCCR. Al subir o bajar la TPM, el BCCR señala la dirección de su política, y luego inyecta o retira liquidez en el MIL para que las tasas del mercado se muevan hacia ese objetivo. Los cambios en la TPM se transmiten, con el tiempo, al resto de las tasas de interés de la economía.</li>
 									</ul>
-									<div class="exercise-section">
-										<div class="exercise-tag">Costa Rica hoy</div>
-										<div class="exercise-content">
-											<p>La evolución de la TPM, el encaje vigente y la cadena de transmisión de la política monetaria en Costa Rica están en el tema <a href="XE0156-6B.html">6B del curso XE0156</a>, con datos que se actualizan cada año.</p>
-										</div>
-									</div>
+									<div class="cr-datos" data-cr="tpm"></div>
 									<h3>El señoreaje</h3>
 									<p>Por su capacidad exclusiva de crear dinero, los bancos centrales tienen una ventaja que nadie más tiene: la de obtener una ganancia a partir de la emisión monetaria. Imprimir un billete cuesta muy poco, pero con él se pueden comprar bienes o activos por su valor nominal. Esa ganancia es el <strong>señoreaje</strong>. Usarlo en exceso para financiar al gobierno es lo que genera el impuesto inflacionario.</p>
 

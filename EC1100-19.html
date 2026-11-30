@@ -14,13 +14,15 @@
 	<link rel="stylesheet" href="css/owl.carousel.min.css">
 	<link rel="stylesheet" href="css/owl.theme.default.min.css">
 	<link rel="stylesheet" href="css/magnific-popup.css">
-	<link rel="stylesheet" href="css/style.css?v=38">
+	<link rel="stylesheet" href="css/style.css?v=39">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 	<script src="js/modernizr-2.6.2.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });"></script>
-	<script src="js/ec1100.js?v=2"></script>
+	<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+	<script src="js/ec-datos.js?v=1" defer></script>
+	<script src="js/ec1100.js?v=3"></script>
 	</head>
 	<body>
 
@@ -120,14 +122,14 @@
 										<div class="exercise-content">
 											<p>En diciembre de 2022, según la ECE, había en Costa Rica 2 151 158 personas ocupadas, 287 321 desocupadas y 1 684 786 fuera de la fuerza de trabajo.</p>
 											<ul>
-												<li>Fuerza de trabajo: \(2\,151\,158 + 287\,321 = 2\,438\,479\).</li>
-												<li>Tasa de desempleo: \(287\,321 / 2\,438\,479 \times 100 = 11.8\%\).</li>
-												<li>Población de 15 años o más: \(2\,438\,479 + 1\,684\,786 = 4\,123\,265\).</li>
-												<li>Tasa neta de participación: \(2\,438\,479 / 4\,123\,265 \times 100 = 59.1\%\).</li>
+												<li>Fuerza de trabajo: 2 151 158 + 287 321 = 2 438 479.</li>
+												<li>Tasa de desempleo: 287 321 / 2 438 479 × 100 = 11.8%.</li>
+												<li>Población de 15 años o más: 2 438 479 + 1 684 786 = 4 123 265.</li>
+												<li>Tasa neta de participación: 2 438 479 / 4 123 265 × 100 = 59.1%.</li>
 											</ul>
-											<p>Los datos más recientes están en el tema <a href="XE0156-5A.html">5A del curso XE0156</a>.</p>
 										</div>
 									</div>
+									<div class="cr-datos" data-cr="empleo"></div>
 
 									<h2>Los problemas de la tasa de desempleo</h2>
 									<p>La tasa de desempleo no es un indicador exacto de la situación del mercado laboral:</p>
@@ -142,8 +144,18 @@
 										<div class="exercise-content">
 											<p><strong>1.</strong> Jordy ha estado sin trabajo desde que cerró la planta donde trabajaba hace un año. Se desanimó y dejó de buscar. Su caso:</p>
 											<ol class="opciones" data-ok="B" data-exp="Al dejar de buscar, Jordy sale de la fuerza de trabajo: la tasa de desempleo baja, aunque su situación no mejoró. La tasa de desempleo subestima el problema."><li>Aumenta la tasa de desempleo.</li><li>Reduce la tasa de desempleo, aunque su situación no mejoró.</li><li>No afecta ninguna estadística.</li><li>Aumenta la tasa de participación.</li></ol>
+										</div>
+									</div>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
 											<p><strong>2.</strong> Isaura perdió su trabajo de tiempo completo como contadora y aceptó un trabajo de medio tiempo como asistente mientras busca algo mejor. Para las estadísticas, Isaura:</p>
 											<ol class="opciones" data-ok="C" data-exp="Trabaja, así que cuenta como ocupada y la tasa de desempleo no cambia. Pero está subempleada: trabaja menos horas de las que quisiera y en un puesto por debajo de su calificación."><li>Es desempleada.</li><li>Está fuera de la fuerza de trabajo.</li><li>Es ocupada, aunque está subempleada.</li><li>Es una trabajadora desalentada.</li></ol>
+										</div>
+									</div>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
 											<p><strong>3.</strong> Una economía tiene 900 000 ocupados y 100 000 desempleados. La tasa de desempleo es:</p>
 											<ol class="opciones" data-ok="A" data-exp="100 000 / (900 000 + 100 000) × 100 = 10%. Se divide entre la fuerza de trabajo, no entre los ocupados."><li>10%.</li><li>11.1%.</li><li>9%.</li><li>No se puede saber sin la población total.</li></ol>
 										</div>
@@ -188,6 +200,11 @@
 										<div class="exercise-content">
 											<p><strong>4.</strong> Una persona recién graduada pasa tres meses buscando un trabajo acorde con su carrera. Ese desempleo es:</p>
 											<ol class="opciones" data-ok="A" data-exp="Es el tiempo normal que toma encontrar un empleo adecuado: desempleo friccional, de corta duración."><li>Friccional.</li><li>Estructural.</li><li>Cíclico.</li><li>Disfrazado.</li></ol>
+										</div>
+									</div>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
 											<p><strong>5.</strong> Una empresa paga más que el salario de mercado para que sus trabajadores no se vayan y se esfuercen más. Esto puede contribuir al desempleo porque:</p>
 											<ol class="opciones" data-ok="C" data-exp="Un salario de eficiencia está por encima del equilibrio: a ese salario más personas quieren trabajar que las que las empresas demandan, lo que genera desempleo estructural."><li>Reduce la oferta de trabajo.</li><li>Aumenta la demanda de trabajo.</li><li>Mantiene el salario por encima del equilibrio, y se ofrece más trabajo del que se demanda.</li><li>No contribuye al desempleo, porque es voluntario.</li></ol>
 										</div>
