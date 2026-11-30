@@ -128,28 +128,6 @@
 										<em>En 2025, 266 millones de personas en 47 países y territorios sufrieron niveles altos de inseguridad alimentaria aguda, casi el doble que en 2016 
 										(<a href="https://news.un.org/es/story/2026/04/1541377" target="_blank">Noticias ONU, 2026</a>). En total, unos 645 millones de personas pasaron hambre ese año, el 7.8% de la población mundial (<a href="https://www.paho.org/es/noticias/21-7-2026-informe-naciones-unidas-niveles-hambre-mundo-disminuyen-por-tercer-ano" target="_blank">FAO y otros, 2026</a>).</em>
 									</blockquote>
-								<p>Con los números de Smith: cada obrero sin adiestrar haría a lo sumo 20 alfileres al día; los diez obreros especializados hacían unos 48 000, es decir, 4 800 por persona. Pruebe con distintos tamaños de taller:</p>
-								<div class="simulador">
-									<p class="oada-tit">La fábrica de alfileres</p>
-									<div class="sim-controles" style="grid-template-columns: 1fr; max-width: 420px;">
-										<div class="sim-slider"><label for="alN">Número de obreros: <strong id="alNTxt"></strong></label><input type="range" id="alN" min="1" max="30" step="1" value="10"></div>
-									</div>
-									<div style="position: relative; height: 260px;"><canvas id="alChart"></canvas></div>
-									<p class="oada-texto" id="alTxt"></p>
-								</div>
-								<script>
-								(function () {
-									var ch = new Chart(document.getElementById('alChart').getContext('2d'), { type: 'bar', data: { labels: ['Cada uno trabaja solo', 'Con división del trabajo'], datasets: [{ data: [0, 0], backgroundColor: ['rgba(120, 130, 140, 0.55)', 'rgba(0, 67, 80, 0.75)'], borderWidth: 0, barPercentage: 0.5 }] },
-										options: { indexAxis: 'y', maintainAspectRatio: false, animation: { duration: 300 }, plugins: { legend: { display: false }, title: { display: true, text: 'Alfileres por día', font: { size: 15, weight: 'bold' } } }, scales: { x: { beginAtZero: true, ticks: { callback: function (v) { return v.toLocaleString('es-CR'); } } } } } });
-									function pintar() {
-										var n = +document.getElementById('alN').value, solo = 20 * n, esp = n >= 2 ? 4800 * n : 20;
-										document.getElementById('alNTxt').textContent = n;
-										ch.data.datasets[0].data = [solo, esp]; ch.update();
-										document.getElementById('alTxt').innerHTML = n < 2 ? 'Con un solo obrero no hay nada que dividir: hace todas las operaciones él mismo, y produce a lo sumo 20 alfileres al día.' : 'Trabajando cada uno por su cuenta, ' + n + ' obreros harían a lo sumo <strong>' + solo.toLocaleString('es-CR') + '</strong> alfileres al día. Repartiéndose las operaciones, harían unos <strong>' + esp.toLocaleString('es-CR') + '</strong>: <strong>240 veces más</strong>. La especialización aumenta enormemente la productividad, pero obliga a intercambiar: nadie produce todo lo que necesita.';
-									}
-									document.getElementById('alN').addEventListener('input', pintar); pintar();
-								})();
-								</script>
 									
 									<p>Entonces, parece que hay que enfocarse en cómo la sociedad resuelve el problema de la supervivencia. Esto hace que para muchos la Economía parezca muy lejana; la probabilidad de enfrentar necesidades severas es una idea que no solemos considerar en forma seria. Sin embargo, aún en sociedades prósperas hay incertidumbre, y es nuestro desamparo como individuos económicos. Eso nos deja dos tareas:</p>
 									<ul>
@@ -213,6 +191,28 @@
         <blockquote>
             <em>Un obrero que no haya sido adiestrado (…) apenas podría hacer un alfiler al día. Pero dada la manera como se practica hoy día (…): Un obrero estira el alambre, otro lo endereza, un tercero lo va cortando en trozos iguales, un cuarto hace la punta, un quinto obrero está ocupado en limar el extremo donde se va a colocar la cabeza (...) En fin, el importante trabajo de hacer un alfiler queda dividido de esta manera en unas dieciocho operaciones distintas, (…). He visto una pequeña fábrica de esta especie que no empleaba más que diez obreros, donde, por consiguiente, algunos de ellos tenían a su cargo dos o tres operaciones. Pero a pesar de que (...) no estaban bien provistos de la maquinaria debida, podían hacer entre todos, diariamente, (...) más de cuarenta y ocho mil alfileres (…) En cambio si cada uno hubiera trabajado separada e independientemente, y ninguno hubiera sido adiestrado en esa clase de tarea, es seguro que no hubiera podido.</em>
         </blockquote>
+								<p>Con los números de Smith: cada obrero sin adiestrar haría a lo sumo 20 alfileres al día; los diez obreros especializados hacían unos 48 000, es decir, 4 800 por persona. Pruebe con distintos tamaños de taller:</p>
+								<div class="simulador">
+									<p class="oada-tit">La fábrica de alfileres</p>
+									<div class="sim-controles" style="grid-template-columns: 1fr; max-width: 420px;">
+										<div class="sim-slider"><label for="alN">Número de obreros: <strong id="alNTxt"></strong></label><input type="range" id="alN" min="1" max="30" step="1" value="10"></div>
+									</div>
+									<div style="position: relative; height: 260px;"><canvas id="alChart"></canvas></div>
+									<p class="oada-texto" id="alTxt"></p>
+								</div>
+								<script>
+								(function () {
+									var ch = new Chart(document.getElementById('alChart').getContext('2d'), { type: 'bar', data: { labels: ['Cada uno trabaja solo', 'Con división del trabajo'], datasets: [{ data: [0, 0], backgroundColor: ['rgba(120, 130, 140, 0.55)', 'rgba(0, 67, 80, 0.75)'], borderWidth: 0, barPercentage: 0.5 }] },
+										options: { indexAxis: 'y', maintainAspectRatio: false, animation: { duration: 300 }, plugins: { legend: { display: false }, title: { display: true, text: 'Alfileres por día', font: { size: 15, weight: 'bold' } } }, scales: { x: { beginAtZero: true, ticks: { callback: function (v) { return v.toLocaleString('es-CR'); } } } } } });
+									function pintar() {
+										var n = +document.getElementById('alN').value, solo = 20 * n, esp = n >= 2 ? 4800 * n : 20;
+										document.getElementById('alNTxt').textContent = n;
+										ch.data.datasets[0].data = [solo, esp]; ch.update();
+										document.getElementById('alTxt').innerHTML = n < 2 ? 'Con un solo obrero no hay nada que dividir: hace todas las operaciones él mismo, y produce a lo sumo 20 alfileres al día.' : 'Trabajando cada uno por su cuenta, ' + n + ' obreros harían a lo sumo <strong>' + solo.toLocaleString('es-CR') + '</strong> alfileres al día. Repartiéndose las operaciones, harían unos <strong>' + esp.toLocaleString('es-CR') + '</strong>: <strong>240 veces más</strong>. La especialización aumenta enormemente la productividad, pero obliga a intercambiar: nadie produce todo lo que necesita.';
+									}
+									document.getElementById('alN').addEventListener('input', pintar); pintar();
+								})();
+								</script>
 
         <h4>2. Las ganancias del intercambio</h4>
         <p>En el intercambio, las partes actúan de manera racional y voluntaria, motivadas por su propio interés y partiendo de aquello que es de su propiedad que puede ser intercambiado. Es voluntario porque ambas partes sienten que ganan: obtienen los bienes que más valoran a cambio de los que valoran menos. Los incentivos, por ende, juegan un papel crucial en la economía de mercado.</p>
