@@ -1,0 +1,112 @@
+									<h2>Un modelo para la economía abierta</h2>
+									<p>El tema anterior presentó los conceptos: exportaciones netas, salida neta de capital, tipo de cambio real. Este tema los junta en un modelo que permite responder preguntas como: ¿qué pasa con la balanza comercial cuando el gobierno aumenta su déficit? ¿Sirve una cuota de importación para reducir el déficit comercial? ¿Qué ocurre cuando los inversionistas pierden la confianza en un país? El modelo tiene dos mercados conectados por la salida neta de capital, y es un modelo de largo plazo: supone que la producción está en su nivel natural.</p>
+
+									<h2>El mercado de fondos prestables</h2>
+									<p>En una economía abierta, el ahorro nacional financia la inversión en el país y la compra de activos en el exterior (tema 28):</p>
+									<p>\[ S = I + NCO \]</p>
+									<p>En el mercado de fondos prestables, la <strong>oferta</strong> viene del ahorro nacional, y la <strong>demanda</strong> viene de la inversión interna y de la salida neta de capital. Cuando la tasa de interés real del país sube, la inversión cae y, además, los activos nacionales se vuelven más atractivos que los extranjeros: los residentes compran menos activos en el exterior y los extranjeros compran más activos del país, así que la NCO cae. Por eso la demanda de fondos tiene pendiente negativa. La tasa de interés real se ajusta para equilibrar la oferta y la demanda de fondos.</p>
+
+									<h2>El mercado de divisas</h2>
+									<p>La identidad \(NCO = XN\) se puede leer como un mercado: el de colones a cambio de moneda extranjera.</p>
+									<ul>
+										<li>La <strong>demanda</strong> de colones viene de las exportaciones netas: los extranjeros necesitan colones para comprar bienes costarricenses. Si el tipo de cambio real (\(\varepsilon\)) sube, los bienes costarricenses se encarecen, las exportaciones netas caen y se demandan menos colones. La demanda tiene pendiente negativa.</li>
+										<li>La <strong>oferta</strong> de colones viene de la salida neta de capital: quien compra activos en el exterior ofrece colones a cambio de moneda extranjera. La NCO depende de la tasa de interés real, no del tipo de cambio, así que la oferta es una línea vertical.</li>
+									</ul>
+									<p>El tipo de cambio real se ajusta para que la cantidad de colones demandada para exportaciones netas sea igual a la ofrecida por la salida neta de capital.</p>
+									<h3>La conexión: la salida neta de capital</h3>
+									<p>La NCO es el vínculo entre los dos mercados. La tasa de interés real que sale del mercado de fondos prestables determina la NCO, y esa NCO es la oferta en el mercado de divisas, que determina el tipo de cambio real. El simulador muestra los tres gráficos juntos.</p>
+									<div class="simulador">
+										<p class="oada-tit">Fondos prestables, salida neta de capital y mercado de divisas</p>
+										<div class="oada-botones" id="maBot">
+											<button type="button" data-esc="base" class="activo">Equilibrio inicial</button>
+											<button type="button" data-esc="def">Aumento del déficit fiscal</button>
+											<button type="button" data-esc="cuota">Cuota de importación</button>
+											<button type="button" data-esc="fuga">Fuga de capitales</button>
+										</div>
+										<div class="exercise-content lado-a-lado" style="display: flex; margin-top: 10px;">
+											<div style="flex: 1;"><div class="ec-graf bajo"><canvas id="maFP"></canvas></div></div>
+											<div style="flex: 1;"><div class="ec-graf bajo"><canvas id="maNCO"></canvas></div></div>
+											<div style="flex: 1;"><div class="ec-graf bajo"><canvas id="maDiv"></canvas></div></div>
+										</div>
+										<p class="oada-texto" id="maTxt"></p>
+									</div>
+
+									<h2>Política y eventos en la economía abierta</h2>
+									<h3>Un déficit fiscal</h3>
+									<p>Cuando el gobierno gasta más de lo que recauda, el ahorro público cae y con él el ahorro nacional: la oferta de fondos prestables se desplaza a la izquierda. La tasa de interés real sube, la inversión cae (el efecto desplazamiento del tema 23) y la NCO también cae, porque los activos nacionales se vuelven más atractivos. Con menos NCO hay menos oferta de colones en el mercado de divisas: el tipo de cambio real se aprecia, los bienes nacionales se encarecen frente a los extranjeros y las exportaciones netas caen. El déficit fiscal termina generando un déficit comercial (o reduciendo el superávit). Por eso se habla de <strong>déficits gemelos</strong>: el déficit fiscal y el comercial tienden a ir juntos, como ocurrió en Estados Unidos en los años ochenta.</p>
+									<h3>Incentivos a la inversión</h3>
+									<p>Si el gobierno incentiva la inversión (por ejemplo, con un crédito fiscal), la demanda de fondos prestables aumenta: la tasa de interés real sube, la NCO cae, el tipo de cambio real se aprecia y las exportaciones netas caen. El resultado sobre la balanza comercial es parecido al del déficit fiscal, pero por una razón distinta: ahora el país invierte más, no ahorra menos.</p>
+									<h3>Una política comercial: la cuota de importación</h3>
+									<p>Suponga que, preocupado por el déficit comercial, el gobierno pone una cuota a la importación de carros. Con menos carros importados, a cada tipo de cambio real las exportaciones netas son mayores: la demanda de colones en el mercado de divisas se desplaza a la derecha. Pero nada cambió en el mercado de fondos prestables: el ahorro, la inversión, la tasa de interés y la NCO son los mismos. Como la oferta de colones es vertical, lo único que cambia es el tipo de cambio real, que se aprecia. Y la apreciación encarece las exportaciones y abarata las demás importaciones, justo lo suficiente para que las exportaciones netas vuelvan a ser iguales a la NCO.</p>
+									<p>Conclusión sorprendente: <strong>la cuota no reduce el déficit comercial</strong>. Se importan menos carros, pero se exporta menos y se importan más otros bienes. La cuota cambia la composición del comercio (beneficia a los productores nacionales de carros y perjudica a los exportadores), pero no su saldo, porque el saldo comercial lo determinan el ahorro y la inversión: \(XN = S - I\).</p>
+									<div class="exercise-section">
+										<div class="exercise-tag">Caso de estudio: China</div>
+										<div class="exercise-content">
+											<p>Durante años, China tuvo un superávit comercial enorme y un ahorro nacional muy alto. Muchos acusaban a su gobierno de mantener artificialmente barato el yuan comprando activos en dólares (bonos del Tesoro de Estados Unidos). En el modelo, esas compras aumentan la NCO de China: aumenta la oferta de yuanes, el tipo de cambio real se deprecia y las exportaciones netas aumentan. Ese superávit tiene como contraparte el déficit de otros países, que reciben la entrada de capital.</p>
+										</div>
+									</div>
+									<h3>La inestabilidad política y la fuga de capitales</h3>
+									<p>Si los inversionistas pierden de pronto la confianza en un país (por inestabilidad política, por temor a que no pague su deuda), quieren vender sus activos en ese país y comprar activos en el exterior: la NCO aumenta a cada tasa de interés. Eso es una <strong>fuga de capitales</strong>. En el mercado de fondos prestables aumenta la demanda (porque la NCO es parte de ella) y la tasa de interés sube. En el mercado de divisas aumenta la oferta de moneda nacional, y el tipo de cambio real se deprecia.</p>
+									<p>Eso fue lo que pasó en México en 1994: la inestabilidad política (el levantamiento zapatista y el asesinato de un candidato presidencial) provocó una salida masiva de capitales, una fuerte depreciación del peso y un alza de las tasas de interés. Algo parecido ocurrió en el sudeste asiático en 1997 y en Rusia en 1998.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>1.</strong> Si aumenta el déficit fiscal de un país, en el largo plazo:</p>
+											<ol class="opciones" data-ok="A" data-exp="El déficit reduce el ahorro nacional: sube la tasa de interés, cae la NCO, se reduce la oferta de moneda nacional en el mercado de divisas, el tipo de cambio real se aprecia y las exportaciones netas caen."><li>Sube la tasa de interés, se aprecia el tipo de cambio real y caen las exportaciones netas.</li><li>Baja la tasa de interés y se deprecia el tipo de cambio real.</li><li>Sube la tasa de interés, se deprecia el tipo de cambio real y aumentan las exportaciones netas.</li><li>No cambia nada, porque el déficit se financia con deuda.</li></ol>
+											<p><strong>2.</strong> Una cuota a la importación de carros:</p>
+											<ol class="opciones" data-ok="C" data-exp="La cuota desplaza la demanda de moneda nacional, pero no cambia el ahorro, la inversión ni la NCO. El tipo de cambio real se aprecia hasta que las exportaciones netas vuelven a su nivel original."><li>Reduce el déficit comercial, porque se importan menos carros.</li><li>Deprecia el tipo de cambio real.</li><li>Aprecia el tipo de cambio real y deja las exportaciones netas sin cambio.</li><li>Reduce la tasa de interés real.</li></ol>
+											<p><strong>3.</strong> En una fuga de capitales:</p>
+											<ol class="opciones" data-ok="B" data-exp="La NCO aumenta a cada tasa de interés: aumenta la demanda de fondos prestables (sube la tasa de interés) y aumenta la oferta de moneda nacional en el mercado de divisas (se deprecia el tipo de cambio real)."><li>Baja la tasa de interés y se aprecia la moneda.</li><li>Sube la tasa de interés y se deprecia la moneda.</li><li>Baja la tasa de interés y se deprecia la moneda.</li><li>Las exportaciones netas caen.</li></ol>
+										</div>
+									</div>
+<script>
+(function () {
+	var C = EC.C, esc = 'base';
+	// S = s0 + 10r; I = 60 − 5r; NCO = n0 − 5r; XN = x0 − ε
+	var E = {
+		base: { s0: 40, n0: 30, x0: 117.5 }, def: { s0: 20, n0: 30, x0: 117.5 },
+		cuota: { s0: 40, n0: 30, x0: 127.5 }, fuga: { s0: 40, n0: 45, x0: 117.5 }
+	};
+	function eq(p) { var r = (60 + p.n0 - p.s0) / 20, nco = p.n0 - 5 * r; return { r: r, Q: p.s0 + 10 * r, nco: nco, eps: p.x0 - nco, inv: 60 - 5 * r }; }
+	var b = E.base, e0 = eq(b);
+	var gF = EC.grafico('maFP', { xmax: 120, ymax: 6, xlab: 'Fondos prestables', ylab: 'Tasa de interés real (%)', titulo: 'Fondos prestables', leyenda: true }),
+		gN = EC.grafico('maNCO', { xmax: 50, ymax: 6, xlab: 'Salida neta de capital', ylab: 'Tasa de interés real (%)', titulo: 'Salida neta de capital', leyenda: true }),
+		gD = EC.grafico('maDiv', { xmax: 50, ymax: 140, xlab: 'Colones intercambiados', ylab: 'Tipo de cambio real (índice)', titulo: 'Mercado de divisas', leyenda: true });
+	gD.options.scales.y.min = 60;
+	function pintar() {
+		var p = E[esc], e = eq(p), cambio = esc !== 'base', g = '#bbb';
+		var sF = [], sN = [], sD = [], eF = [], eN = [], eD = [];
+		// Fondos prestables
+		if (cambio && p.s0 !== b.s0) sF.push(EC.linea([[b.s0, 0], [b.s0 + 60, 6]], g, { w: 1.5, dash: [5, 4] }));
+		if (cambio && p.n0 !== b.n0) sF.push(EC.linea([[90, 0], [30, 6]], g, { w: 1.5, dash: [5, 4] }));
+		sF.push(EC.linea([[p.s0, 0], [p.s0 + 60, 6]], C.turq, { label: 'Oferta (S)' }), EC.linea([[60 + p.n0, 0], [p.n0, 6]], C.navy, { label: 'Demanda (I + NCO)' }), EC.punto(e.Q, e.r, C.vino, 6));
+		if (cambio) sF.push(EC.punto(e0.Q, e0.r, g, 5));
+		gF.$guias = [{ x1: 0, y1: e.r, x2: e.Q, y2: e.r }, { x1: e.Q, y1: 0, x2: e.Q, y2: e.r }];
+		eF.push({ t: 'r = ' + EC.num(e.r, 2) + '%', x: 3, y: e.r, dy: -10, c: C.vino, f: 'bold 11px Arial', a: 'left' });
+		// NCO
+		if (cambio && p.n0 !== b.n0) sN.push(EC.linea([[b.n0, 0], [b.n0 - 30, 6]], g, { w: 1.5, dash: [5, 4] }));
+		sN.push(EC.linea([[p.n0, 0], [p.n0 - 30, 6]], C.morado, { label: 'NCO' }), EC.punto(e.nco, e.r, C.vino, 6));
+		if (cambio) sN.push(EC.punto(e0.nco, e0.r, g, 5));
+		gN.$guias = [{ x1: 0, y1: e.r, x2: e.nco, y2: e.r }, { x1: e.nco, y1: 0, x2: e.nco, y2: e.r }];
+		eN.push({ t: 'NCO = ' + EC.num(e.nco, 2), x: e.nco, y: 0.4, dx: 6, c: C.vino, f: 'bold 11px Arial', a: 'left' });
+		// Divisas
+		if (cambio && e.nco !== e0.nco) sD.push(EC.linea([[e0.nco, 60], [e0.nco, 140]], g, { w: 1.5, dash: [5, 4] }));
+		if (cambio && p.x0 !== b.x0) sD.push(EC.linea([[50, b.x0 - 50], [0, b.x0]], g, { w: 1.5, dash: [5, 4] }));
+		sD.push(EC.linea([[e.nco, 60], [e.nco, 140]], C.morado, { label: 'Oferta (NCO)' }), EC.linea([[50, p.x0 - 50], [0, p.x0]], C.navy, { label: 'Demanda (XN)' }), EC.punto(e.nco, e.eps, C.vino, 6));
+		if (cambio) sD.push(EC.punto(e0.nco, e0.eps, g, 5));
+		gD.$guias = [{ x1: 0, y1: e.eps, x2: e.nco, y2: e.eps }];
+		eD.push({ t: 'ε = ' + EC.num(e.eps, 1), x: 2, y: e.eps, dy: -10, c: C.vino, f: 'bold 11px Arial', a: 'left' });
+		gF.$etq = eF; gN.$etq = eN; gD.$etq = eD;
+		gF.data.datasets = sF; gN.data.datasets = sN; gD.data.datasets = sD; gF.update(); gN.update(); gD.update();
+		var txt = {
+			base: 'En el equilibrio inicial, la tasa de interés real es 2.5%, el ahorro nacional (65) financia la inversión (47.5) y la salida neta de capital (17.5), y el tipo de cambio real (índice 100) hace que las exportaciones netas también sean 17.5.',
+			def: 'El déficit fiscal reduce el ahorro nacional: la oferta de fondos se desplaza a la izquierda y la tasa de interés sube a ' + EC.num(e.r, 2) + '%. La inversión cae a ' + EC.num(e.inv, 1) + ' y la NCO a ' + EC.num(e.nco, 1) + '. Con menos oferta de colones, el tipo de cambio real se <strong>aprecia</strong> (índice ' + EC.num(e.eps, 1) + ') y las exportaciones netas caen a ' + EC.num(e.nco, 1) + ': <strong>déficits gemelos</strong>.',
+			cuota: 'La cuota aumenta las exportaciones netas a cada tipo de cambio: la demanda de colones se desplaza a la derecha. Pero la tasa de interés y la NCO no cambian, así que el tipo de cambio real se <strong>aprecia</strong> (índice ' + EC.num(e.eps, 1) + ') y las exportaciones netas siguen siendo ' + EC.num(e.nco, 1) + '. <strong>El saldo comercial no cambia.</strong>',
+			fuga: 'La fuga de capitales aumenta la NCO a cada tasa de interés: aumenta la demanda de fondos prestables y la tasa de interés sube a ' + EC.num(e.r, 2) + '%. La NCO aumenta a ' + EC.num(e.nco, 2) + ', la oferta de colones aumenta y el tipo de cambio real se <strong>deprecia</strong> (índice ' + EC.num(e.eps, 1) + '). Las exportaciones netas aumentan, a costa de menos inversión (' + EC.num(e.inv, 1) + ').'
+		};
+		EC.texto('maTxt', txt[esc]);
+	}
+	EC.botones('maBot', function (bt) { esc = bt.getAttribute('data-esc'); pintar(); }); pintar();
+})();
+</script>

@@ -39,6 +39,10 @@ TEMAS = [
     (23, 'Ahorro, inversión y sistema financiero', 'Sistema financiero', '23-Tasa de interés real.pdf'),
     (24, 'La demanda y la oferta agregada', 'Demanda y oferta agregada', '24-Oferta y demanda agregada.pdf'),
     (25, 'La política monetaria y la demanda agregada', 'Política monetaria', '25-Política monetaria.pdf'),
+    (26, 'La política fiscal y la demanda agregada', 'Política fiscal', '26-Política fiscal.pdf'),
+    (27, 'Interdependencia y ganancias del comercio', 'Comercio', '28-Ganancias del comercio.pdf'),
+    (28, 'Macroeconomía abierta: conceptos básicos', 'Economía abierta', '29-Macro abierta.pdf'),
+    (29, 'Tasa de interés real y tipo de cambio real', 'Tipo de cambio real', '30-Tasa de interés y tipo de cambio real.pdf'),
 ]
 
 CABEZA = '''<!DOCTYPE HTML>
