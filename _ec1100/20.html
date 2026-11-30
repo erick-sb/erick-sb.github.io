@@ -7,9 +7,11 @@
 										<li><strong>Fijar la canasta.</strong> El INEC, con la Encuesta Nacional de Ingresos y Gastos de los Hogares, determina qué bienes y servicios compra un consumidor típico y en qué proporciones.</li>
 										<li><strong>Encontrar los precios</strong> de cada bien y servicio de la canasta, cada mes.</li>
 										<li><strong>Calcular el costo de la canasta</strong> con esos precios.</li>
-										<li><strong>Escoger un año base</strong> y calcular el índice: \( IPC_t = \dfrac{\text{costo de la canasta en } t}{\text{costo de la canasta en el año base}} \times 100 \)</li>
-										<li><strong>Calcular la inflación</strong>, el cambio porcentual del índice: \( \pi_t = \dfrac{IPC_t - IPC_{t-1}}{IPC_{t-1}} \times 100 \)</li>
+										<li><strong>Escoger un año base</strong> y calcular el índice (fórmula 1, abajo).</li>
+										<li><strong>Calcular la inflación</strong>, el cambio porcentual del índice (fórmula 2).</li>
 									</ol>
+									<p>\[ (1)\quad IPC_t = \frac{\text{costo en } t}{\text{costo en el año base}} \times 100 \]</p>
+									<p>\[ (2)\quad \pi_t = \frac{IPC_t - IPC_{t-1}}{IPC_{t-1}} \times 100 \]</p>
 									<p>Suponga que la canasta típica es de 4 pizzas y 10 helados, y que 2020 es el año base. Cambie los precios de 2022:</p>
 									<div class="simulador">
 										<p class="oada-tit">Calcule el IPC</p>
@@ -100,7 +102,7 @@
 			filas += '<tr><td>' + a + '</td><td>$' + precios[a][0] + '</td><td>$' + precios[a][1] + '</td><td>$' + EC.num(costo, 2) + '</td><td>' + EC.num(ipc, 1) + '</td><td>' + inf + '</td></tr>';
 			ipcs.push(ipc); ant = ipc;
 		});
-		EC.texto('ipTabla', '<table class="tabla-sobria"><thead><tr><th>Año</th><th>P pizza</th><th>P helado</th><th>Costo de la canasta (4 pizzas, 10 helados)</th><th>IPC (2020 = 100)</th><th>Inflación</th></tr></thead><tbody>' + filas + '</tbody></table>');
+		EC.texto('ipTabla', '<table class="tabla-sobria" style="margin: 0 auto;"><thead><tr><th>Año</th><th>Pizza</th><th>Helado</th><th>Costo de la canasta</th><th>IPC</th><th>Inflación</th></tr></thead><tbody>' + filas + '</tbody></table><p class="cr-nota" style="text-align: center;">Canasta: 4 pizzas y 10 helados. IPC con base 2020 = 100.</p>');
 		var inf = (ipcs[2] - ipcs[1]) / ipcs[1] * 100;
 		EC.texto('ipTxt', 'En 2022 la canasta cuesta $' + EC.num(Q[0] * p + Q[1] * h, 2) + '. Inflación de 2022: <strong>' + EC.num(inf, 1) + '%</strong>' + (inf < 0 ? ' (es decir, deflación: el nivel de precios bajó).' : '.'));
 	}

@@ -24,7 +24,7 @@ TEMAS = [
     (13, 'Políticas gubernamentales: controles', 'Precios mínimos y máximos, cuotas e impuestos, y sus efectos sobre los resultados del mercado.', '13-Control de precios.pdf', [('Ejercicio de práctica', 'https://1drv.ms/w/s!Ah9eYw5AXSsliKAGWKBHfUzxqY1MVg?e=8uqvcW')]),
     (14, 'Externalidades', 'Costos y beneficios que no se reflejan en los precios, y las soluciones públicas y privadas para internalizarlos.', '14-Externalidades.pdf', []),
     (15, 'Bienes públicos y recursos comunes', 'La clasificación de los bienes según si son rivales y excluibles, y los problemas que eso genera.', '15-Tipos de bienes (publicos).pdf', []),
-    (16, 'Pobreza, desigualdad y Estado de bienestar', 'Causas y formas de medir la pobreza y la desigualdad, y el papel del Estado de bienestar.', '16-Pobreza y desigualdad.pdf', [('Nota técnica', 'https://1drv.ms/b/s!Ah9eYw5AXSsliKNhhJmBDir_2CSDPQ?e=23CkgN'), ('Ejemplo de Gini', 'docs/Curva de Lorenz y coeficiente de Gini.xlsx')]),
+    (16, 'Pobreza, desigualdad y Estado de bienestar', 'Causas y formas de medir la pobreza y la desigualdad, y el papel del Estado de bienestar.', '16-Pobreza y desigualdad.pdf', [('Nota técnica', 'https://1drv.ms/b/s!Ah9eYw5AXSsliKNhhJmBDir_2CSDPQ?e=23CkgN')]),
     (17, 'Medición del ingreso de una nación', 'Qué es el Producto Interno Bruto, cuáles son sus componentes y cómo se mide.', '17-Medición del ingreso.pdf', []),
     (18, 'Producción y crecimiento', 'Por qué la productividad es clave para el crecimiento económico y qué la determina.', '18-Producción y crecimiento.pdf', []),
     (19, 'Desempleo', 'Cómo se mide el desempleo y por qué siempre hay personas desempleadas.', '19-Desempleo.pdf', []),

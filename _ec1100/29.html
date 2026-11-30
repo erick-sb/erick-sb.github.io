@@ -14,7 +14,7 @@
 									</ul>
 									<p>El tipo de cambio real se ajusta para que la cantidad de colones demandada para exportaciones netas sea igual a la ofrecida por la salida neta de capital.</p>
 									<h3>La conexión: la salida neta de capital</h3>
-									<p>La NCO es el vínculo entre los dos mercados. La tasa de interés real que sale del mercado de fondos prestables determina la NCO, y esa NCO es la oferta en el mercado de divisas, que determina el tipo de cambio real. El simulador muestra los tres gráficos juntos.</p>
+									<p>La NCO es el vínculo entre los dos mercados. La tasa de interés real que sale del mercado de fondos prestables determina la NCO, y esa NCO es la oferta en el mercado de divisas, que determina el tipo de cambio real. El simulador muestra los tres gráficos juntos: el mercado de divisas va debajo del de salida neta de capital porque la NCO que se determina arriba es la oferta de colones de abajo.</p>
 									<div class="simulador">
 										<p class="oada-tit">Fondos prestables, salida neta de capital y mercado de divisas</p>
 										<div class="oada-botones" id="maBot">
@@ -23,10 +23,10 @@
 											<button type="button" data-esc="cuota">Cuota de importación</button>
 											<button type="button" data-esc="fuga">Fuga de capitales</button>
 										</div>
-										<div class="exercise-content lado-a-lado" style="display: flex; margin-top: 10px;">
-											<div style="flex: 1;"><div class="ec-graf bajo"><canvas id="maFP"></canvas></div></div>
-											<div style="flex: 1;"><div class="ec-graf bajo"><canvas id="maNCO"></canvas></div></div>
-											<div style="flex: 1;"><div class="ec-graf bajo"><canvas id="maDiv"></canvas></div></div>
+										<div class="cuadrantes">
+											<div><div class="ec-graf bajo"><canvas id="maFP"></canvas></div></div>
+											<div><div class="ec-graf bajo"><canvas id="maNCO"></canvas></div></div>
+											<div class="q4"><div class="ec-graf bajo"><canvas id="maDiv"></canvas></div></div>
 										</div>
 										<p class="oada-texto" id="maTxt"></p>
 									</div>

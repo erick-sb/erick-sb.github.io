@@ -1948,7 +1948,8 @@ body.visor-sin-scroll { overflow: hidden; }
 @media (max-width: 768px) { .visor-capa { padding: 0; } .visor-caja { border-radius: 0; } }
 
 /* ===== EC1100 ===== */
-#colorlib-work .ec1100 .katex { font-size: 1.07em; color: #23394a; }
+#colorlib-work .ec1100 .katex { font-size: 0.95em; color: #23394a; }
+#colorlib-work .ec1100 .katex-display > .katex { font-size: 1.05em; }
 #colorlib-work .ec1100 .katex-display { margin: 16px 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 #colorlib-work .ec-princ { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 15px 0 25px; }
 #colorlib-work .ec-princ > div { border-left: 3px solid #004350; background: rgba(0, 67, 80, 0.04); padding: 10px 14px; font-size: 15px; line-height: 1.55; }
@@ -1962,7 +1963,7 @@ body.visor-sin-scroll { overflow: hidden; }
 #colorlib-work .ec-princ > div { text-align: left; }
 @media (max-width: 600px) { #colorlib-work .ec1100 .sim-controles { grid-template-columns: 1fr !important; gap: 12px; } }
 /* EC1100: fórmulas del mismo tamaño que el texto en los cuadros; tabla y gráfico lado a lado sin traslaparse */
-#colorlib-work .ec1100 .exercise-content .katex { font-size: 1em; }
+#colorlib-work .ec1100 .exercise-content .katex { font-size: 0.95em; }
 #colorlib-work .ec1100 .lado-a-lado > div:has(> table) { flex: 0 0 auto !important; min-width: 0; }
 #colorlib-work .ec1100 .lado-a-lado > div:has(> .ec-graf) { flex: 1 1 300px !important; min-width: 280px; }
 @media (max-width: 760px) {
@@ -1973,3 +1974,6 @@ body.visor-sin-scroll { overflow: hidden; }
 #colorlib-work .cr-nota { font-size: 12px; color: #888; margin: 4px 0 12px; }
 #colorlib-work .cr-datos { margin: 10px 0 20px; }
 #colorlib-work .cr-datos:empty { min-height: 40px; }
+#colorlib-work .ec1100 .cuadrantes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-top: 10px; }
+#colorlib-work .ec1100 .cuadrantes > .q4 { grid-column: 2; }
+@media (max-width: 700px) { #colorlib-work .ec1100 .cuadrantes { grid-template-columns: 1fr; } #colorlib-work .ec1100 .cuadrantes > .q4 { grid-column: 1; } }
