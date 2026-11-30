@@ -16,7 +16,7 @@
 	<link rel="stylesheet" href="css/owl.carousel.min.css">
 	<link rel="stylesheet" href="css/owl.theme.default.min.css">
 	<link rel="stylesheet" href="css/magnific-popup.css">
-	<link rel="stylesheet" href="css/style.css?v=43">
+	<link rel="stylesheet" href="css/style.css?v=45">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 	<script src="js/modernizr-2.6.2.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -117,6 +117,15 @@
 									</ul>
 									<p>En el largo plazo, el nivel de precios se ajusta hasta que la cantidad demandada de dinero es igual a la ofrecida. Si el Banco Central aumenta la oferta monetaria, hay más dinero del que la gente quiere mantener; la gente lo gasta, la demanda de bienes sube, los precios suben, y el valor del dinero baja hasta un nuevo equilibrio.</p>
 
+									<div class="simulador">
+										<p class="oada-tit">El mercado de dinero y el valor del dinero</p>
+										<div class="sim-controles" style="grid-template-columns: 1fr; max-width: 420px;">
+											<div class="sim-slider"><label for="mdM">Oferta monetaria (millones): <strong id="mdMTxt"></strong></label><input type="range" id="mdM" min="500" max="3000" step="100" value="1000"></div>
+										</div>
+										<div class="ec-graf bajo"><canvas id="mdChart"></canvas></div>
+										<p class="oada-texto" id="mdTxt"></p>
+									</div>
+
 									<h2>Variables reales y nominales</h2>
 									<p>Las <strong>variables nominales</strong> se miden en unidades monetarias: el PIB nominal, la tasa de interés nominal, el salario nominal. Las <strong>variables reales</strong> se miden en unidades físicas: el PIB real, la tasa de interés real, el salario real. Un precio expresado en colones es nominal, pero un <strong>precio relativo</strong>, el precio de un bien en términos de otro, es real. El precio relativo más importante es el salario real:</p>
 									<p>\[ \text{Salario real} = \frac{W}{P} \]</p>
@@ -182,6 +191,14 @@
 										<li><strong>Confusión e inconveniencia:</strong> la inflación cambia el valor de la unidad de cuenta, lo que hace más difícil comparar valores en el tiempo y planificar.</li>
 										<li><strong>Redistribución arbitraria de la riqueza:</strong> una inflación inesperada perjudica a los acreedores y beneficia a los deudores, porque las deudas se pagan con dinero que vale menos.</li>
 									</ul>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejemplo: la inflación y los impuestos al ahorro</div>
+										<div class="exercise-content">
+											<p>Usted deposita $1 000 en el banco por un año, y el impuesto sobre los intereses es de 25%. Compare dos casos con la misma tasa de interés real (10%):</p>
+											<p><table class="tabla-sobria" style="margin: 6px auto;"><thead><tr><th></th><th>Caso 1</th><th>Caso 2</th></tr></thead><tbody><tr><td>Inflación</td><td>0%</td><td>10%</td></tr><tr><td>Tasa de interés nominal</td><td>10%</td><td>20%</td></tr><tr><td>Intereses ganados</td><td>$100</td><td>$200</td></tr><tr><td>Impuesto (25%)</td><td>$25</td><td>$50</td></tr><tr><td>Tasa nominal después de impuestos</td><td>7.5%</td><td>15%</td></tr><tr><td>Tasa real después de impuestos</td><td>7.5%</td><td>5%</td></tr></tbody></table></p>
+											<p>Antes de impuestos, el depósito crece 10% en términos reales en ambos casos. Pero el impuesto se cobra sobre los intereses nominales, que incluyen la parte que solo compensa la inflación. Con inflación, el ahorrante paga más impuestos y su rendimiento real cae de 7.5% a 5%: la inflación desincentiva el ahorro.</p>
+										</div>
+									</div>
 									<p>Por eso la mayoría de los bancos centrales, incluido el BCCR, buscan una inflación baja y estable. El objetivo de inflación del BCCR es de 3%, con un margen de tolerancia de un punto porcentual hacia arriba y hacia abajo.</p>
 									<div class="exercise-section">
 										<div class="exercise-tag">Ejercicio</div>
@@ -214,6 +231,23 @@
 							</div>
 						</div>
 <script>
+(function () {
+	var C = EC.C, Y = 100, V = 2, c = EC.grafico('mdChart', { xmax: 3200, ymax: 0.12, xlab: 'Cantidad de dinero (millones)', ylab: 'Valor del dinero (1/P)', ydec: 2, leyenda: true });
+	var md = EC.curva(function (m) { return Y / (V * m); }, 420, 3200, 140).filter(function (q) { return q[1] <= 0.12; });
+	function pintar() {
+		var M = +document.getElementById('mdM').value, v = Y / (V * M), P = 1 / v;
+		document.getElementById('mdMTxt').textContent = EC.num(M);
+		c.data.datasets = [EC.linea(md, C.navy, { label: 'Demanda de dinero' }), EC.linea([[M, 0], [M, 0.12]], C.turq, { label: 'Oferta de dinero' }), EC.punto(M, v, C.vino, 6)];
+		if (M !== 1000) c.data.datasets.push(EC.punto(1000, Y / (V * 1000), '#aaa', 5));
+		c.$guias = [{ x1: 0, y1: v, x2: M, y2: v }];
+		c.$etq = [{ t: '1/P = ' + EC.num(v, 3) + '  (P = ' + EC.num(P, 1) + ')', x: M, y: v, dx: 70, dy: -14, c: C.vino, f: 'bold 11px Arial' }];
+		c.update();
+		EC.texto('mdTxt', M === 1000 ? 'Con una oferta de 1 000 millones, el valor del dinero de equilibrio es 0.05: el nivel de precios es 20. Aumente la oferta monetaria.' :
+			'Con una oferta de ' + EC.num(M) + ' millones, el nivel de precios pasa de 20 a <strong>' + EC.num(P, 1) + '</strong> (' + (P > 20 ? '+' : '') + EC.num((P / 20 - 1) * 100, 0) + '%): el dinero vale ' + (P > 20 ? 'menos' : 'más') + '. Como la producción y la velocidad no cambian, los precios cambian en la misma proporción que la cantidad de dinero.');
+	}
+	document.getElementById('mdM').addEventListener('input', pintar); pintar();
+})();
+
 (function () {
 	var C = EC.C, c = EC.grafico('qtChart', { xmax: 10, ymax: 3, xlab: 'Años', ylab: 'Índice (año 0 = 1)', ypre: '', ydec: 1, leyenda: true });
 	function pintar() {

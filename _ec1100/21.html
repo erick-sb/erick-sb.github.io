@@ -70,6 +70,15 @@
 										<tbody><tr><td>Reservas</td><td>$200</td><td>Depósitos</td><td>$800</td></tr><tr><td>Préstamos</td><td>$700</td><td>Deuda</td><td>$150</td></tr><tr><td>Valores</td><td>$100</td><td>Capital</td><td>$50</td></tr></tbody>
 									</table>
 									<p>El <strong>apalancamiento</strong> es el uso de dinero prestado para financiar inversiones. La <strong>razón de apalancamiento</strong> es el cociente entre los activos y el capital: aquí, 1 000 / 50 = 20. Por cada dólar que pusieron los dueños, el banco tiene $20 de activos. El apalancamiento amplifica tanto las ganancias como las pérdidas. Si los activos aumentan de valor 5% (a $1 050), el capital pasa de $50 a $100: se duplica. Pero si caen 5%, el capital desaparece por completo, y el banco no puede pagar todas sus deudas: es insolvente.</p>
+									<div class="simulador">
+										<p class="oada-tit">El apalancamiento amplifica ganancias y pérdidas</p>
+										<div class="oada-botones" id="apBot"><button type="button" data-k="100">Capital $100 (apalancamiento 10)</button><button type="button" data-k="50" class="activo">Capital $50 (apalancamiento 20)</button><button type="button" data-k="25">Capital $25 (apalancamiento 40)</button></div>
+										<div class="sim-controles" style="grid-template-columns: 1fr; max-width: 460px; margin-top: 14px;">
+											<div class="sim-slider"><label for="apC">Cambio en el valor de los activos: <strong id="apCTxt"></strong></label><input type="range" id="apC" min="-10" max="10" step="1" value="-3"></div>
+										</div>
+										<div id="apTabla" style="overflow-x: auto;"></div>
+										<p class="oada-texto" id="apTxt"></p>
+									</div>
 									<p>Eso fue lo que pasó en la crisis financiera de 2008-2009: muchos bancos muy apalancados sufrieron pérdidas con préstamos hipotecarios y con títulos respaldados por hipotecas. Al perder capital, redujeron sus préstamos (un <em>credit crunch</em>), lo que agravó la recesión. Para evitarlo, los gobiernos inyectaron capital a los bancos. Por eso los reguladores exigen hoy a los bancos un <strong>capital mínimo</strong> con respecto a sus activos.</p>
 
 									<h2>La base monetaria</h2>
@@ -77,6 +86,18 @@
 									<p>\[ \text{Oferta monetaria} = \text{multiplicador monetario} \times \text{base monetaria} \]</p>
 									<p>Por eso el Banco Central puede cambiar la oferta monetaria modificando la base (por ejemplo, comprando o vendiendo títulos) o modificando el multiplicador (por ejemplo, cambiando el encaje). Pero su control no es perfecto: si las personas deciden guardar más efectivo, o si los bancos deciden mantener más reservas, el multiplicador cae y la oferta monetaria se reduce, aunque el Banco Central no haga nada. Las herramientas concretas del BCCR se estudian en el tema 25.</p>
 <script>
+(function () {
+	var K = 50;
+	function pintar() {
+		var c = +document.getElementById('apC').value, act = 1000 * (1 + c / 100), deuda = 1000 - K, cap = act - deuda, rc = (cap / K - 1) * 100;
+		EC.texto('apCTxt', (c > 0 ? '+' : '') + c + '%');
+		EC.texto('apTabla', '<table class="tabla-sobria" style="margin: 0 auto;"><thead><tr><th></th><th>Antes</th><th>Después</th></tr></thead><tbody><tr><td>Activos</td><td>$1 000</td><td>$' + EC.num(act) + '</td></tr><tr><td>Depósitos y deuda</td><td>$' + EC.num(deuda) + '</td><td>$' + EC.num(deuda) + '</td></tr><tr><td><strong>Capital</strong></td><td>$' + K + '</td><td><strong>$' + EC.num(cap) + '</strong></td></tr></tbody></table>');
+		EC.texto('apTxt', c === 0 ? 'Mueva el valor de los activos.' : 'Los activos ' + (c > 0 ? 'suben' : 'bajan') + ' ' + Math.abs(c) + '%, pero el capital de los dueños ' + (rc >= 0 ? 'sube' : 'baja') + ' <strong>' + EC.num(Math.abs(rc), 0) + '%</strong>: el apalancamiento (' + (1000 / K) + ') multiplica el cambio. ' + (cap < 0 ? '<strong>El banco es insolvente</strong>: sus activos ya no alcanzan para pagar sus deudas.' : cap === 0 ? '<strong>El banco perdió todo su capital.</strong>' : '') + ' Por eso se exigen requisitos mínimos de capital.');
+	}
+	document.getElementById('apC').addEventListener('input', pintar);
+	EC.botones('apBot', function (b) { K = +b.getAttribute('data-k'); pintar(); }); pintar();
+})();
+
 (function () {
 	var C = EC.C, c = EC.grafico('mmChart', { xmax: 21, ymax: 2100, xlab: 'Ronda de préstamos (banco)', ylab: 'Depósitos acumulados ($)', ypre: '$', leyenda: true });
 	function pintar() {

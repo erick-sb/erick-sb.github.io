@@ -39,14 +39,16 @@
 	<!-- Magnific Popup -->
 	<link rel="stylesheet" href="css/magnific-popup.css">
 
-	<link rel="stylesheet" href="css/style.css?v=43">
+	<link rel="stylesheet" href="css/style.css?v=45">
 
 
 	<!-- Modernizr JS -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });"></script>
 	<script src="js/modernizr-2.6.2.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/echarts@5.3.2/dist/echarts.min.js"></script>
 
 	</head>
 	<body>
@@ -60,21 +62,21 @@
 						<ul>
 							<li><a href="index.html">Página principal</a></li>
 							<li><a href="XE0156.html">Contenidos del curso</a></li>
-							<li><a href="XE0156-1A.html">1A-El problema económico y el intercambio</a></li>
-							<li><a href="XE0156-1B.html">1B-La oferta, la demanda y el equilibrio del mercado</a></li>
-							<li><a href="XE0156-2A.html">2A-La competencia perfecta, los impuestos sobre bienes y el salario mínimo</a></li>
-							<li><a href="XE0156-2B.html">2B-El poder de mercado: monopolio, oligopolio y competencia monopolística</a></li>
-							<li><a href="XE0156-3A.html">3A-Las externalidades: costos y beneficios que no se reflejan en los precios</a></li>
-							<li><a href="XE0156-3B.html">3B-Los bienes públicos y los recursos comunes</a></li>
-							<li><a href="XE0156-4A.html">4A-La pobreza y la desigualdad</a></li>
-							<li><a href="XE0156-4B.html">4B-El Estado de bienestar</a></li>
-							<li><a href="XE0156-5A.html">5A-La Macroeconomía y la medición agregada: producción, precios y [des]empleo</a></li>
-							<li><a href="XE0156-5B.html">5B-El crecimiento económico y sus fuentes, el ciclo económico y el desarrollo humano</a></li>
-							<li><a href="XE0156-6A.html">6A-El ahorro, la inversión, el sistema financiero y el modelo de oferta y demanda agregadas</a></li>
-							<li><a href="XE0156-6B.html">6B-El dinero, la política monetaria y las tasas de interés</a></li>
-							<li><a href="XE0156-6C.html">6C-La política fiscal y la deuda</a></li>
-							<li><a href="XE0156-7A.html">7A-El comercio internacional y las medidas de protección</a></li>
-							<li><a href="XE0156-7B.html">7B-Los flujos de capital y los tipos de cambio</a></li>
+							<li><a href="XE0156-1A.html">1A. El problema económico y el intercambio</a></li>
+							<li><a href="XE0156-1B.html">1B. La oferta, la demanda y el equilibrio del mercado</a></li>
+							<li><a href="XE0156-2A.html">2A. La competencia perfecta, los impuestos sobre bienes y el salario mínimo</a></li>
+							<li><a href="XE0156-2B.html">2B. El poder de mercado: monopolio, oligopolio y competencia monopolística</a></li>
+							<li><a href="XE0156-3A.html">3A. Las externalidades: costos y beneficios que no se reflejan en los precios</a></li>
+							<li><a href="XE0156-3B.html">3B. Los bienes públicos y los recursos comunes</a></li>
+							<li><a href="XE0156-4A.html">4A. La pobreza y la desigualdad</a></li>
+							<li><a href="XE0156-4B.html">4B. El Estado de bienestar</a></li>
+							<li><a href="XE0156-5A.html">5A. La Macroeconomía y la medición agregada: producción, precios y [des]empleo</a></li>
+							<li><a href="XE0156-5B.html">5B. El crecimiento económico y sus fuentes, el ciclo económico y el desarrollo humano</a></li>
+							<li><a href="XE0156-6A.html">6A. El ahorro, la inversión, el sistema financiero y el modelo de oferta y demanda agregadas</a></li>
+							<li><a href="XE0156-6B.html">6B. El dinero, la política monetaria y las tasas de interés</a></li>
+							<li><a href="XE0156-6C.html">6C. La política fiscal y la deuda</a></li>
+							<li><a href="XE0156-7A.html">7A. El comercio internacional y las medidas de protección</a></li>
+							<li><a href="XE0156-7B.html">7B. Los flujos de capital y los tipos de cambio</a></li>
 						</ul>
 					</div>
 				</div>
@@ -139,7 +141,7 @@
 
 									<h3>La tasa de crecimiento</h3>
 									<p>En economía, el crecimiento se mide normalmente como porcentaje: la <strong>tasa de crecimiento anual</strong>. Para el año t respecto al año anterior:</p>
-									<p style="text-align: center;"><strong>tasa de crecimiento = (PIB<sub>t</sub> − PIB<sub>t−1</sub>) / PIB<sub>t−1</sub> × 100</strong></p>
+									<p>\[ \text{tasa de crecimiento} = \dfrac{PIB_t - PIB_{t-1}}{PIB_{t-1}} \times 100 \]</p>
 									<div style="flex: 1; margin: 10px;">
 										<canvas id="crpcChart" style="width: 100%; height: 300px;"></canvas>
 									</div>
@@ -159,10 +161,14 @@
 									</div>
 
 									<h3>El índice de crecimiento</h3>
-									<p>Otra forma de medir el crecimiento es con un índice: se toma un año base, se le asigna el valor 100 y se calcula <strong>índice del año t = PIB del año t / PIB del año base × 100</strong>. Si el PIB real per cápita de Costa Rica en <span data-dato="crpc_anio_ini">1990</span> vale 100, en <span data-dato="crpc_anio_fin">2025</span> vale <strong><span data-dato="indice_cr">259</span></strong>: la producción por habitante se multiplicó por <span data-dato="veces_cr">2.6</span>. En una escala más larga, el PIB real per cápita de Estados Unidos en 2010 era unas 7.6 veces el de 1900.</p>
+									<p>Otra forma de medir el crecimiento es con un índice: se toma un año base, se le asigna el valor 100 y se calcula:</p>
+									<p>\[ \text{índice}_t = \dfrac{PIB_t}{PIB_{\text{base}}} \times 100 \]</p>
+									<p>Si el PIB real per cápita de Costa Rica en <span data-dato="crpc_anio_ini">1990</span> vale 100, en <span data-dato="crpc_anio_fin">2025</span> vale <strong><span data-dato="indice_cr">259</span></strong>: la producción por habitante se multiplicó por <span data-dato="veces_cr">2.6</span>. En una escala más larga, el PIB real per cápita de Estados Unidos en 2010 era unas 7.6 veces el de 1900.</p>
 
 									<h3>La regla del 70</h3>
-									<p>¿Cuántos años tarda en duplicarse el PIB per cápita? Si crece 1% al año, uno podría pensar que tarda 100 años, pero no: el crecimiento es acumulativo, porque cada año se crece sobre lo que ya se había crecido (como vimos en la 5A, los porcentajes no se suman: se multiplican). Una regla práctica para estimarlo es: <strong>años para duplicarse = 70 / tasa de crecimiento anual</strong>. A 1% anual, el PIB se duplica en unos 70 años.</p>
+									<p>¿Cuántos años tarda en duplicarse el PIB per cápita? Si crece 1% al año, uno podría pensar que tarda 100 años, pero no: el crecimiento es acumulativo, porque cada año se crece sobre lo que ya se había crecido (como vimos en la 5A, los porcentajes no se suman: se multiplican). Una regla práctica para estimarlo es:</p>
+									<p>\[ \text{años para duplicarse} \approx \dfrac{70}{\text{tasa de crecimiento anual (\%)}} \]</p>
+									<p>A 1% anual, el PIB se duplica en unos 70 años.</p>
 									<p>Si se mantuvieran las tasas promedio de <span data-dato="rk_ini">2000</span>-<span data-dato="rk_fin">2025</span>, el PIB per cápita de China (<span data-dato="r70_chn_tasa">7.5%</span>) se duplicaría en unos <span data-dato="r70_chn">9</span> años, el de Costa Rica (<span data-dato="r70_cri_tasa">2.9%</span>) en unos <span data-dato="r70_cri">24</span> y el de México (<span data-dato="r70_mex_tasa">0.3%</span>) en unos <span data-dato="r70_mex">257</span>.</p>
 
 									<h2>¿Cómo se logra el crecimiento?</h2>
@@ -224,7 +230,6 @@
 											<p>El crecimiento y la productividad dependen de cómo se resuelva, a través del ahorro, la decisión entre consumo e inversión: de si se puede aumentar el capital físico, mejorar el capital humano, lograr avances tecnológicos y obtener rentas de los recursos naturales. El ahorro y la inversión son factores críticos, igual que una institucionalidad adecuada.</p>
 										</div>
 									</div>
-									<p> </p>
 
 									<h3>Los países crecen a ritmos muy distintos</h3>
 									<div style="flex: 1; margin: 10px;">

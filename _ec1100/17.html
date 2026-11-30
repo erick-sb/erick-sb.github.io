@@ -56,15 +56,18 @@
 										<li>El <strong>PIB nominal</strong> valora la producción a los precios corrientes de cada año. Está "inflado" por los precios.</li>
 										<li>El <strong>PIB real</strong> valora la producción a los precios de un año base. Solo cambia si cambian las cantidades.</li>
 									</ul>
-									<table class="tabla-sobria">
-										<thead><tr><th>Año</th><th>P pizza</th><th>Q pizza</th><th>P helado</th><th>Q helado</th><th>PIB nominal</th><th>PIB real (base 2020)</th><th>Deflactor</th></tr></thead>
-										<tbody>
-											<tr><td>2020</td><td>$10</td><td>400</td><td>$2</td><td>1 000</td><td>$6 000</td><td>$6 000</td><td>100.0</td></tr>
-											<tr><td>2021</td><td>$11</td><td>500</td><td>$2.5</td><td>1 100</td><td>$8 250</td><td>$7 200</td><td>114.6</td></tr>
-											<tr><td>2022</td><td>$12</td><td>600</td><td>$3</td><td>1 200</td><td>$10 800</td><td>$8 400</td><td>128.6</td></tr>
-										</tbody>
-									</table>
-									<p>El PIB nominal de 2021 es 11 × 500 + 2.5 × 1 100 = 8 250; el real, con precios de 2020, 10 × 500 + 2 × 1 100 = 7 200. Entre 2020 y 2021 el PIB nominal creció 37.5%, pero el real solo 20%: el resto fue aumento de precios. El cambio en el PIB real es el que habría habido si los precios no hubieran cambiado; por eso es la medida que se usa para saber si la economía crece.</p>
+									<div class="simulador">
+										<p class="oada-tit">PIB nominal, PIB real y deflactor</p>
+										<div class="sim-controles" style="grid-template-columns: repeat(4, 1fr);">
+											<div class="sim-slider"><label for="pbPp">Precio de la pizza en 2022: <strong id="pbPpTxt"></strong></label><input type="range" id="pbPp" min="8" max="20" step="0.5" value="12"></div>
+											<div class="sim-slider"><label for="pbQp">Pizzas en 2022: <strong id="pbQpTxt"></strong></label><input type="range" id="pbQp" min="300" max="900" step="50" value="600"></div>
+											<div class="sim-slider"><label for="pbPh">Precio del helado en 2022: <strong id="pbPhTxt"></strong></label><input type="range" id="pbPh" min="1" max="6" step="0.25" value="3"></div>
+											<div class="sim-slider"><label for="pbQh">Helados en 2022: <strong id="pbQhTxt"></strong></label><input type="range" id="pbQh" min="800" max="1800" step="50" value="1200"></div>
+										</div>
+										<div id="pbTabla" style="overflow-x: auto; margin-top: 12px;"></div>
+										<p class="oada-texto" id="pbTxt"></p>
+									</div>
+									<p>Mueva los precios y las cantidades de 2022: el PIB nominal reacciona a ambos, pero el PIB real solo a las cantidades. El PIB nominal de 2021 es 11 × 500 + 2.5 × 1 100 = 8 250; el real, con precios de 2020, 10 × 500 + 2 × 1 100 = 7 200. Entre 2020 y 2021 el PIB nominal creció 37.5%, pero el real solo 20%: el resto fue aumento de precios. El cambio en el PIB real es el que habría habido si los precios no hubieran cambiado; por eso es la medida que se usa para saber si la economía crece.</p>
 									<h3>El deflactor del PIB</h3>
 									<p>El <strong>deflactor del PIB</strong> es una medida del nivel general de precios de todo lo que se produce:</p>
 									<p>\[ \text{Deflactor} = \frac{\text{PIB nominal}}{\text{PIB real}} \times 100 \]</p>
@@ -90,3 +93,23 @@
 									<p>Entonces, ¿por qué interesa tanto? Porque un PIB alto le permite a un país financiar mejores escuelas, un ambiente más limpio, mejor atención médica. Los países con mayor PIB per cápita tienden a tener mayor esperanza de vida, más alfabetización y más escolaridad. El PIB no es el bienestar, pero sí es uno de sus medios más importantes. Por eso se complementa con otros indicadores, como el Índice de Desarrollo Humano, que se verá en el tema siguiente.</p>
 									<div class="cr-datos" data-cr="regimen"></div>
 									<div class="cr-datos" data-cr="pibpc"></div>
+<script>
+(function () {
+	var A = [[2020, 10, 400, 2, 1000], [2021, 11, 500, 2.5, 1100]];
+	function d(v) { return EC.num(v, 2); }
+	function pintar() {
+		var v = ['pbPp', 'pbQp', 'pbPh', 'pbQh'].map(function (id) { return +document.getElementById(id).value; });
+		EC.texto('pbPpTxt', '$' + d(v[0])); EC.texto('pbQpTxt', EC.num(v[1])); EC.texto('pbPhTxt', '$' + d(v[2])); EC.texto('pbQhTxt', EC.num(v[3]));
+		var filas = A.concat([[2022, v[0], v[1], v[2], v[3]]]), b = A[0], html = '', ant = null, res = [];
+		filas.forEach(function (f) {
+			var nom = f[1] * f[2] + f[3] * f[4], real = b[1] * f[2] + b[3] * f[4], def = nom / real * 100;
+			res.push([nom, real, def]);
+			html += '<tr><td>' + f[0] + '</td><td>$' + d(f[1]) + '</td><td>' + EC.num(f[2]) + '</td><td>$' + d(f[3]) + '</td><td>' + EC.num(f[4]) + '</td><td>$' + EC.num(nom) + '</td><td>$' + EC.num(real) + '</td><td>' + def.toFixed(1) + '</td></tr>';
+		});
+		EC.texto('pbTabla', '<table class="tabla-sobria" style="margin: 0 auto;"><thead><tr><th>Año</th><th>Precio pizza</th><th>Pizzas</th><th>Precio helado</th><th>Helados</th><th>PIB nominal</th><th>PIB real</th><th>Deflactor</th></tr></thead><tbody>' + html + '</tbody></table><p class="cr-nota" style="text-align: center;">PIB real a precios de 2020 (año base). Deflactor = PIB nominal / PIB real × 100.</p>');
+		var r1 = res[1], r2 = res[2], cn = (r2[0] / r1[0] - 1) * 100, cr = (r2[1] / r1[1] - 1) * 100, cd = (r2[2] / r1[2] - 1) * 100;
+		EC.texto('pbTxt', 'Entre 2021 y 2022, el PIB nominal ' + (cn >= 0 ? 'creció ' : 'cayó ') + '<strong>' + EC.num(Math.abs(cn), 1) + '%</strong>, el PIB real ' + (cr >= 0 ? 'creció ' : 'cayó ') + '<strong>' + EC.num(Math.abs(cr), 1) + '%</strong> y el deflactor ' + (cd >= 0 ? 'subió ' : 'bajó ') + '<strong>' + EC.num(Math.abs(cd), 1) + '%</strong>. Note que el crecimiento nominal es aproximadamente la suma del real y del aumento de precios.');
+	}
+	['pbPp', 'pbQp', 'pbPh', 'pbQh'].forEach(function (id) { document.getElementById(id).addEventListener('input', pintar); }); pintar();
+})();
+</script>

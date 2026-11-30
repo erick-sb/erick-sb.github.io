@@ -39,11 +39,12 @@
 	<!-- Magnific Popup -->
 	<link rel="stylesheet" href="css/magnific-popup.css">
 
-	<link rel="stylesheet" href="css/style.css?v=43">
+	<link rel="stylesheet" href="css/style.css?v=45">
 
 
 	<!-- Modernizr JS -->
 	<script src="js/modernizr-2.6.2.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 	<!-- FOR IE9 below -->
 	<!--[if lt IE 9]>
 	<script src="js/respond.min.js"></script>
@@ -61,21 +62,21 @@
 						<ul>
 							<li><a href="index.html">Página principal</a></li>
 							<li><a href="XE0156.html">Contenidos del curso</a></li>
-							<li><a href="XE0156-1A.html">1A-El problema económico y el intercambio</a></li>
-							<li><a href="XE0156-1B.html">1B-La oferta, la demanda y el equilibrio del mercado</a></li>
-							<li><a href="XE0156-2A.html">2A-La competencia perfecta, los impuestos sobre bienes y el salario mínimo</a></li>
-							<li><a href="XE0156-2B.html">2B-El poder de mercado: monopolio, oligopolio y competencia monopolística</a></li>
-							<li><a href="XE0156-3A.html">3A-Las externalidades: costos y beneficios que no se reflejan en los precios</a></li>
-							<li><a href="XE0156-3B.html">3B-Los bienes públicos y los recursos comunes</a></li>
-							<li><a href="XE0156-4A.html">4A-La pobreza y la desigualdad</a></li>
-							<li><a href="XE0156-4B.html">4B-El Estado de bienestar</a></li>
-							<li><a href="XE0156-5A.html">5A-La Macroeconomía y la medición agregada: producción, precios y [des]empleo</a></li>
-							<li><a href="XE0156-5B.html">5B-El crecimiento económico y sus fuentes, el ciclo económico y el desarrollo humano</a></li>
-							<li><a href="XE0156-6A.html">6A-El ahorro, la inversión, el sistema financiero y el modelo de oferta y demanda agregadas</a></li>
-							<li><a href="XE0156-6B.html">6B-El dinero, la política monetaria y las tasas de interés</a></li>
-							<li><a href="XE0156-6C.html">6C-La política fiscal y la deuda</a></li>
-							<li><a href="XE0156-7A.html">7A-El comercio internacional y las medidas de protección</a></li>
-							<li><a href="XE0156-7B.html">7B-Los flujos de capital y los tipos de cambio</a></li>
+							<li><a href="XE0156-1A.html">1A. El problema económico y el intercambio</a></li>
+							<li><a href="XE0156-1B.html">1B. La oferta, la demanda y el equilibrio del mercado</a></li>
+							<li><a href="XE0156-2A.html">2A. La competencia perfecta, los impuestos sobre bienes y el salario mínimo</a></li>
+							<li><a href="XE0156-2B.html">2B. El poder de mercado: monopolio, oligopolio y competencia monopolística</a></li>
+							<li><a href="XE0156-3A.html">3A. Las externalidades: costos y beneficios que no se reflejan en los precios</a></li>
+							<li><a href="XE0156-3B.html">3B. Los bienes públicos y los recursos comunes</a></li>
+							<li><a href="XE0156-4A.html">4A. La pobreza y la desigualdad</a></li>
+							<li><a href="XE0156-4B.html">4B. El Estado de bienestar</a></li>
+							<li><a href="XE0156-5A.html">5A. La Macroeconomía y la medición agregada: producción, precios y [des]empleo</a></li>
+							<li><a href="XE0156-5B.html">5B. El crecimiento económico y sus fuentes, el ciclo económico y el desarrollo humano</a></li>
+							<li><a href="XE0156-6A.html">6A. El ahorro, la inversión, el sistema financiero y el modelo de oferta y demanda agregadas</a></li>
+							<li><a href="XE0156-6B.html">6B. El dinero, la política monetaria y las tasas de interés</a></li>
+							<li><a href="XE0156-6C.html">6C. La política fiscal y la deuda</a></li>
+							<li><a href="XE0156-7A.html">7A. El comercio internacional y las medidas de protección</a></li>
+							<li><a href="XE0156-7B.html">7B. Los flujos de capital y los tipos de cambio</a></li>
 						</ul>
 					</div>
 				</div>
@@ -127,6 +128,28 @@
 										<em>En 2025, 266 millones de personas en 47 países y territorios sufrieron niveles altos de inseguridad alimentaria aguda, casi el doble que en 2016 
 										(<a href="https://news.un.org/es/story/2026/04/1541377" target="_blank">Noticias ONU, 2026</a>). En total, unos 645 millones de personas pasaron hambre ese año, el 7.8% de la población mundial (<a href="https://www.paho.org/es/noticias/21-7-2026-informe-naciones-unidas-niveles-hambre-mundo-disminuyen-por-tercer-ano" target="_blank">FAO y otros, 2026</a>).</em>
 									</blockquote>
+								<p>Con los números de Smith: cada obrero sin adiestrar haría a lo sumo 20 alfileres al día; los diez obreros especializados hacían unos 48 000, es decir, 4 800 por persona. Pruebe con distintos tamaños de taller:</p>
+								<div class="simulador">
+									<p class="oada-tit">La fábrica de alfileres</p>
+									<div class="sim-controles" style="grid-template-columns: 1fr; max-width: 420px;">
+										<div class="sim-slider"><label for="alN">Número de obreros: <strong id="alNTxt"></strong></label><input type="range" id="alN" min="1" max="30" step="1" value="10"></div>
+									</div>
+									<div style="position: relative; height: 260px;"><canvas id="alChart"></canvas></div>
+									<p class="oada-texto" id="alTxt"></p>
+								</div>
+								<script>
+								(function () {
+									var ch = new Chart(document.getElementById('alChart').getContext('2d'), { type: 'bar', data: { labels: ['Cada uno trabaja solo', 'Con división del trabajo'], datasets: [{ data: [0, 0], backgroundColor: ['rgba(120, 130, 140, 0.55)', 'rgba(0, 67, 80, 0.75)'], borderWidth: 0, barPercentage: 0.5 }] },
+										options: { indexAxis: 'y', maintainAspectRatio: false, animation: { duration: 300 }, plugins: { legend: { display: false }, title: { display: true, text: 'Alfileres por día', font: { size: 15, weight: 'bold' } } }, scales: { x: { beginAtZero: true, ticks: { callback: function (v) { return v.toLocaleString('es-CR'); } } } } } });
+									function pintar() {
+										var n = +document.getElementById('alN').value, solo = 20 * n, esp = n >= 2 ? 4800 * n : 20;
+										document.getElementById('alNTxt').textContent = n;
+										ch.data.datasets[0].data = [solo, esp]; ch.update();
+										document.getElementById('alTxt').innerHTML = n < 2 ? 'Con un solo obrero no hay nada que dividir: hace todas las operaciones él mismo, y produce a lo sumo 20 alfileres al día.' : 'Trabajando cada uno por su cuenta, ' + n + ' obreros harían a lo sumo <strong>' + solo.toLocaleString('es-CR') + '</strong> alfileres al día. Repartiéndose las operaciones, harían unos <strong>' + esp.toLocaleString('es-CR') + '</strong>: <strong>240 veces más</strong>. La especialización aumenta enormemente la productividad, pero obliga a intercambiar: nadie produce todo lo que necesita.';
+									}
+									document.getElementById('alN').addEventListener('input', pintar); pintar();
+								})();
+								</script>
 									
 									<p>Entonces, parece que hay que enfocarse en cómo la sociedad resuelve el problema de la supervivencia. Esto hace que para muchos la Economía parezca muy lejana; la probabilidad de enfrentar necesidades severas es una idea que no solemos considerar en forma seria. Sin embargo, aún en sociedades prósperas hay incertidumbre, y es nuestro desamparo como individuos económicos. Eso nos deja dos tareas:</p>
 									<ul>
@@ -305,84 +328,6 @@
 		</div>
 	</div>
 	
-
-
-
-
-
-<!--
-
-
-
-		<footer>
-			<div id="footer">
-				<div class="container">
-					<div class="row">
-						<div class="col-md-4 col-pb-sm">
-							<div class="row">
-								<div class="col-md-10">
-									<h2>Let's Talk</h2>
-									<p>A small river named Duden flows by their place and supplies.</p>
-									<p><a href="#">noah@info.com</a></p>
-									<p class="colorlib-social-icons">
-										<a href="#"><i class="icon-facebook4"></i></a>
-										<a href="#"><i class="icon-twitter3"></i></a>
-										<a href="#"><i class="icon-googleplus"></i></a>
-										<a href="#"><i class="icon-dribbble2"></i></a>
-									</p>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-4 col-pb-sm">
-							<h2>Latest Blog</h2>
-							<div class="f-entry">
-								<a href="#" class="featured-img" style="background-image: url(images/img-1.jpg);"></a>
-								<div class="desc">
-									<span>February 15, 2018</span>
-									<h3><a href="#">Art Gallery in Japan</a></h3>
-								</div>
-							</div>
-							<div class="f-entry">
-								<a href="#" class="featured-img" style="background-image: url(images/img-2.jpg);"></a>
-								<div class="desc">
-									<span>February 9, 2018</span>
-									<h3><a href="#">A Japanese Constellation</a></h3>
-								</div>
-							</div>
-							<div class="f-entry">
-								<a href="#" class="featured-img" style="background-image: url(images/img-3.jpg);"></a>
-								<div class="desc">
-									<span>February 15, 2018</span>
-									<h3><a href="#">Road Trip</a></h3>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-4 col-pb-sm">
-							<h2>Newsletter</h2>
-							<p>A small river named Duden flows by their place and supplies it with the necessary regelialia</p>
-							<div class="subscribe text-center">
-								<div class="form-group">
-									<input type="text" class="form-control text-center" placeholder="Enter Email address">
-									<input type="submit" value="Subscribe" class="btn btn-primary btn-custom">
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-md-12 text-center">
-							<p>
-								
-							</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</footer>
-	
-	</div>  
-	
-	-->
-
 
 	<!-- jQuery -->
 	<script src="js/jquery.min.js"></script>
