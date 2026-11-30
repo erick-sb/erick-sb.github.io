@@ -29,6 +29,16 @@ TEMAS = [
     (13, 'Las decisiones del Estado: controles de precios e impuestos', 'Controles e impuestos', '13-Control de precios.pdf'),
     (14, 'Las externalidades', 'Externalidades', '14-Externalidades.pdf'),
     (15, 'Los bienes públicos y los recursos comunes', 'Bienes públicos', '15-Tipos de bienes (publicos).pdf'),
+    (16, 'Pobreza, desigualdad y Estado de bienestar', 'Pobreza y desigualdad', '16-Pobreza y desigualdad.pdf'),
+    (17, 'La medición del ingreso de una nación', 'El PIB', '17-Medición del ingreso.pdf'),
+    (18, 'Producción y crecimiento', 'Crecimiento', '18-Producción y crecimiento.pdf'),
+    (19, 'El desempleo', 'Desempleo', '19-Desempleo.pdf'),
+    (20, 'La medición del costo de vida', 'Costo de vida', '20-Medición del costo de vida.pdf'),
+    (21, 'El sistema monetario', 'Sistema monetario', '21-Sistema monetario.pdf'),
+    (22, 'Crecimiento del dinero e inflación', 'Dinero e inflación', '22-Dinero e inflación.pdf'),
+    (23, 'Ahorro, inversión y sistema financiero', 'Sistema financiero', '23-Tasa de interés real.pdf'),
+    (24, 'La demanda y la oferta agregada', 'Demanda y oferta agregada', '24-Oferta y demanda agregada.pdf'),
+    (25, 'La política monetaria y la demanda agregada', 'Política monetaria', '25-Política monetaria.pdf'),
 ]
 
 CABEZA = '''<!DOCTYPE HTML>

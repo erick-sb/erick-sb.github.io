@@ -1,0 +1,98 @@
+									<h2>¿Cuánto más caro está todo?</h2>
+									<p>¿Era el salario mínimo de hace 20 años mejor o peor que el de hoy? ¿Vale lo mismo ₡10 000 hoy que hace cinco años? Para responder hay que medir cómo cambia el costo de vida. La herramienta principal es el Índice de Precios al Consumidor.</p>
+
+									<h2>El Índice de Precios al Consumidor (IPC)</h2>
+									<p>El <strong>IPC</strong> mide el costo de vida de un consumidor típico. Es la base para ajustar muchos contratos, salarios, pensiones y alquileres por el costo de vida. Se construye en cinco pasos:</p>
+									<ol>
+										<li><strong>Fijar la canasta.</strong> El INEC, con la Encuesta Nacional de Ingresos y Gastos de los Hogares, determina qué bienes y servicios compra un consumidor típico y en qué proporciones.</li>
+										<li><strong>Encontrar los precios</strong> de cada bien y servicio de la canasta, cada mes.</li>
+										<li><strong>Calcular el costo de la canasta</strong> con esos precios.</li>
+										<li><strong>Escoger un año base</strong> y calcular el índice: \( IPC_t = \dfrac{\text{costo de la canasta en } t}{\text{costo de la canasta en el año base}} \times 100 \)</li>
+										<li><strong>Calcular la inflación</strong>, el cambio porcentual del índice: \( \pi_t = \dfrac{IPC_t - IPC_{t-1}}{IPC_{t-1}} \times 100 \)</li>
+									</ol>
+									<p>Suponga que la canasta típica es de 4 pizzas y 10 helados, y que 2020 es el año base. Cambie los precios de 2022:</p>
+									<div class="simulador">
+										<p class="oada-tit">Calcule el IPC</p>
+										<div class="sim-controles" style="grid-template-columns: 1fr 1fr;">
+											<div class="sim-slider"><label for="ipP">Precio de la pizza en 2022: <strong id="ipPTxt"></strong></label><input type="range" id="ipP" min="8" max="20" step="0.5" value="12"></div>
+											<div class="sim-slider"><label for="ipH">Precio del helado en 2022: <strong id="ipHTxt"></strong></label><input type="range" id="ipH" min="1" max="6" step="0.25" value="3"></div>
+										</div>
+										<div id="ipTabla" style="overflow-x: auto; margin-top: 12px;"></div>
+										<p class="oada-texto" id="ipTxt"></p>
+									</div>
+
+									<h2>Los problemas del IPC</h2>
+									<p>El IPC busca medir cuánto tienen que aumentar los ingresos para mantener constante el nivel de vida. Pero no es una medida perfecta, y tiende a <strong>sobreestimar</strong> el aumento del costo de vida por tres razones:</p>
+									<ul>
+										<li><strong>Sesgo de sustitución:</strong> algunos precios suben más que otros, y los consumidores sustituyen hacia los bienes relativamente más baratos. Como el IPC usa una canasta fija, no capta esa sustitución.</li>
+										<li><strong>Introducción de nuevos bienes:</strong> cuando aparece un bien nuevo, los consumidores tienen más opciones y cada colón rinde más. El IPC usa una canasta fija y tarda en incorporarlos.</li>
+										<li><strong>Cambios en la calidad no medidos:</strong> si la calidad de un bien mejora y su precio sube, parte del aumento no es inflación, sino un mejor producto. El INEC trata de ajustar por calidad, pero es difícil hacerlo bien.</li>
+									</ul>
+									<p>Por eso el INEC actualiza la canasta periódicamente. La última base del IPC es de diciembre de 2020.</p>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejemplo</div>
+										<div class="exercise-content">
+											<p>La canasta es de 10 libras de carne y 20 de pollo. En 2020 ambos costaban $4; en 2021, $5; y en 2022 la carne sube a $9 y el pollo a $6. Con base 2020, el IPC es 100, 125 y 175 (la canasta cuesta $120, $150 y $210). La inflación de 2022 es \((175 - 125) / 125 = 40\%\).</p>
+											<p>Pero en 2022, ante el alza de la carne, los hogares compraron 5 libras de carne y 25 de pollo: gastaron \(5 \times 9 + 25 \times 6 = 195\) en vez de 210. Con esa canasta, el costo de vida subió 30% (de 150 a 195), no 40%. Esa diferencia es el sesgo de sustitución.</p>
+										</div>
+									</div>
+
+									<h2>El IPC y el deflactor del PIB</h2>
+									<p>Ambos miden el nivel de precios, pero hay diferencias importantes:</p>
+									<ul>
+										<li><strong>Bienes importados:</strong> se incluyen en el IPC (si los consumen los hogares), pero no en el deflactor, que solo incluye lo que se produce en el país. Si sube el precio del petróleo importado, el IPC sube mucho más que el deflactor.</li>
+										<li><strong>Bienes de capital:</strong> se excluyen del IPC (los hogares no compran maquinaria), pero se incluyen en el deflactor.</li>
+										<li><strong>La canasta:</strong> el IPC usa una canasta fija; el deflactor usa la canasta de lo que se produce cada año, que cambia automáticamente.</li>
+									</ul>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>1.</strong> Una empresa de San Antonio de Belén que fabrica tanques industriales de alta presión, y los vende a otras empresas, aumenta su precio. ¿Qué índice cambia?</p>
+											<ol class="opciones" data-ok="B" data-exp="Los tanques son bienes de capital producidos en el país: entran en el deflactor del PIB, pero no en el IPC, porque los hogares no los compran."><li>El IPC y el deflactor.</li><li>Solo el deflactor del PIB.</li><li>Solo el IPC.</li><li>Ninguno.</li></ol>
+											<p><strong>2.</strong> Sube el precio de los carros importados de Japón. ¿Qué índice cambia?</p>
+											<ol class="opciones" data-ok="C" data-exp="Los carros importados son parte de la canasta de los hogares (IPC), pero no se producen en el país (no entran en el deflactor)."><li>El IPC y el deflactor.</li><li>Solo el deflactor del PIB.</li><li>Solo el IPC.</li><li>Ninguno.</li></ol>
+										</div>
+									</div>
+
+									<h2>Corregir por la inflación</h2>
+									<p>La inflación dificulta comparar montos de dinero de distintos momentos. Para expresar un monto del año \(t-1\) en colones del año \(t\):</p>
+									<p>\[ \text{Monto en colones de } t = \text{monto en } t-1 \times \frac{IPC_t}{IPC_{t-1}} \]</p>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejemplo</div>
+										<div class="exercise-content">
+											<p>En Estados Unidos, el salario mínimo era de $1.25 por hora en diciembre de 1963 y de $7.25 en diciembre de 2013. ¿Cuándo valía más? El IPC era 30.9 en 1963 y 234.6 en 2013. En dólares de 2013, el salario mínimo de 1963 equivalía a \(1.25 \times 234.6 / 30.9 = \$9.49\): ¡más que los $7.25 de 2013!</p>
+										</div>
+									</div>
+									<p>Un monto está <strong>indexado</strong> si se corrige automáticamente por inflación, por ley o por contrato: por ejemplo, ajustes salariales según el IPC, pensiones o alquileres. En Costa Rica, los aumentos salariales del sector público y la fijación de los salarios mínimos toman en cuenta la inflación. Para calcular equivalencias entre años con el IPC de Costa Rica, puede usar la calculadora del tema <a href="XE0156-5A.html">5A del curso XE0156</a>.</p>
+									<h3>Tasa de interés nominal y real</h3>
+									<p>La <strong>tasa de interés nominal</strong> no está corregida por la inflación: es la tasa a la que crece, en colones, un depósito o una deuda. La <strong>tasa de interés real</strong> está corregida por la inflación: es la tasa a la que crece el poder adquisitivo de ese depósito. Aproximadamente:</p>
+									<p>\[ \text{Tasa de interés real} \approx \text{tasa de interés nominal} - \text{inflación} \]</p>
+									<p>Si un certificado a plazo paga 5% anual y la inflación es de 3%, el ahorro solo gana 2% en poder adquisitivo. Si la inflación fuera de 7%, la tasa real sería negativa: aunque el saldo en colones crece, con él se puede comprar menos que antes. Lo que importa para las decisiones de ahorrar y de invertir, como se vio en el tema 3, es la tasa real.</p>
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>3.</strong> Un préstamo cobra 9% de interés anual y la inflación es 4%. La tasa de interés real es aproximadamente:</p>
+											<ol class="opciones" data-ok="A" data-exp="Tasa real ≈ 9% − 4% = 5%."><li>5%.</li><li>13%.</li><li>2.25%.</li><li>9%.</li></ol>
+											<p><strong>4.</strong> El IPC de un país pasa de 150 a 165 en un año. La inflación fue de:</p>
+											<ol class="opciones" data-ok="D" data-exp="(165 − 150) / 150 × 100 = 10%. No son 15%: el cambio de 15 puntos se divide entre el valor inicial."><li>15%.</li><li>9.1%.</li><li>65%.</li><li>10%.</li></ol>
+										</div>
+									</div>
+<script>
+(function () {
+	var Q = [4, 10], PR = { 2020: [10, 2], 2021: [11, 2.5] };
+	function pintar() {
+		var p = +document.getElementById('ipP').value, h = +document.getElementById('ipH').value;
+		document.getElementById('ipPTxt').textContent = '$' + p; document.getElementById('ipHTxt').textContent = '$' + h;
+		var precios = { 2020: PR[2020], 2021: PR[2021], 2022: [p, h] }, base = Q[0] * PR[2020][0] + Q[1] * PR[2020][1], filas = '', ant = null, ipcs = [];
+		[2020, 2021, 2022].forEach(function (a) {
+			var costo = Q[0] * precios[a][0] + Q[1] * precios[a][1], ipc = costo / base * 100, inf = ant === null ? '–' : EC.num((ipc - ant) / ant * 100, 1) + '%';
+			filas += '<tr><td>' + a + '</td><td>$' + precios[a][0] + '</td><td>$' + precios[a][1] + '</td><td>$' + EC.num(costo, 2) + '</td><td>' + EC.num(ipc, 1) + '</td><td>' + inf + '</td></tr>';
+			ipcs.push(ipc); ant = ipc;
+		});
+		EC.texto('ipTabla', '<table class="tabla-sobria"><thead><tr><th>Año</th><th>P pizza</th><th>P helado</th><th>Costo de la canasta (4 pizzas, 10 helados)</th><th>IPC (2020 = 100)</th><th>Inflación</th></tr></thead><tbody>' + filas + '</tbody></table>');
+		var inf = (ipcs[2] - ipcs[1]) / ipcs[1] * 100;
+		EC.texto('ipTxt', 'En 2022 la canasta cuesta $' + EC.num(Q[0] * p + Q[1] * h, 2) + '. Inflación de 2022: <strong>' + EC.num(inf, 1) + '%</strong>' + (inf < 0 ? ' (es decir, deflación: el nivel de precios bajó).' : '.'));
+	}
+	document.getElementById('ipP').addEventListener('input', pintar); document.getElementById('ipH').addEventListener('input', pintar); pintar();
+})();
+</script>

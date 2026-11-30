@@ -1,0 +1,120 @@
+									<h2>¿Por qué unos países son más ricos que otros?</h2>
+									<p>Hay diferencias enormes en el nivel de vida alrededor del mundo. En los países de ingreso alto, la mortalidad infantil es una fracción pequeña de la de los países de ingreso bajo, y casi todos los jóvenes terminan la secundaria. Y las tasas de crecimiento también son muy distintas: en las últimas décadas, China creció a tasas cercanas al 7% anual por persona, mientras otros países apenas crecieron.</p>
+									<p>Como las tasas de crecimiento difieren, el ranking de los países cambia con el tiempo. Los países pobres no están condenados a serlo para siempre: el ingreso por persona de Singapur o de Corea del Sur era muy bajo en los años sesenta, y hoy están entre los más altos del mundo. Y los países ricos tampoco tienen garantizado seguir siéndolo: Argentina estaba entre los países más ricos del mundo a inicios del siglo XX.</p>
+
+									<h2>El poder del crecimiento compuesto</h2>
+									<p>Pequeñas diferencias en la tasa de crecimiento producen enormes diferencias con el tiempo, porque el crecimiento es acumulativo: cada año se crece sobre lo que ya se había crecido. Si el PIB per cápita crece a una tasa \(g\) durante \(t\) años:</p>
+									<p>\[ Y_t = Y_0 \,(1 + g)^t \]</p>
+									<p>Y una regla práctica para estimar cuántos años tarda en duplicarse es la <strong>regla del 70</strong>: \(\text{años para duplicarse} \approx 70 / g\), con \(g\) en porcentaje.</p>
+									<div class="simulador">
+										<p class="oada-tit">Dos países que empiezan igual</p>
+										<div class="sim-controles" style="grid-template-columns: 1fr 1fr;">
+											<div class="sim-slider"><label for="cgA">Crecimiento del país A: <strong id="cgATxt"></strong></label><input type="range" id="cgA" min="0" max="8" step="0.5" value="1"></div>
+											<div class="sim-slider"><label for="cgB">Crecimiento del país B: <strong id="cgBTxt"></strong></label><input type="range" id="cgB" min="0" max="8" step="0.5" value="3"></div>
+										</div>
+										<div class="ec-graf bajo"><canvas id="cgChart"></canvas></div>
+										<p class="oada-texto" id="cgTxt"></p>
+									</div>
+
+									<h2>La productividad</h2>
+									<p>Uno de los diez principios dice que el nivel de vida de un país depende de su capacidad para producir bienes y servicios. Esa capacidad depende de la <strong>productividad</strong>: la cantidad de bienes y servicios que produce, en promedio, cada unidad de trabajo. Si \(Y\) es el PIB real y \(L\) la cantidad de trabajo, la productividad es \(Y/L\). Cuando los trabajadores de un país son muy productivos, el PIB real y los ingresos son altos; cuando la productividad crece rápido, el nivel de vida mejora rápido. ¿Qué la determina?</p>
+									<ul>
+										<li><strong>Capital físico por trabajador (K/L):</strong> el equipo y las estructuras que se usan para producir. Un trabajador con un tractor produce más que uno con una pala.</li>
+										<li><strong>Capital humano por trabajador (H/L):</strong> el conocimiento y las habilidades que se adquieren con educación, capacitación y experiencia.</li>
+										<li><strong>Recursos naturales por trabajador (N/L):</strong> la tierra, los minerales, el agua. Ayudan, pero no son indispensables: Japón o Singapur tienen muy pocos recursos naturales y son muy productivos, porque importan lo que necesitan.</li>
+										<li><strong>El conocimiento tecnológico (A):</strong> la comprensión que tiene la sociedad de la mejor manera de producir. No es solo tener computadoras más rápidas: también son mejores formas de organizar la producción, como la línea de montaje, o mejores prácticas agrícolas.</li>
+									</ul>
+									<h3>La función de producción</h3>
+									<p>Todo esto se resume en una función de producción:</p>
+									<p>\[ Y = A \cdot F(L, K, H, N) \]</p>
+									<p>Si se supone que tiene <strong>rendimientos constantes a escala</strong> (si se duplican todos los insumos, se duplica la producción), se puede dividir todo entre \(L\):</p>
+									<p>\[ \frac{Y}{L} = A \cdot F\!\left(1, \frac{K}{L}, \frac{H}{L}, \frac{N}{L}\right) \]</p>
+									<p>Es decir, la productividad depende de la tecnología y de la cantidad de capital físico, capital humano y recursos naturales que tiene cada trabajador.</p>
+
+									<h2>Ahorro, inversión y rendimientos decrecientes</h2>
+									<p>Una forma de aumentar la productividad es aumentar el capital. Pero eso requiere inversión, y como los recursos son escasos, producir más bienes de capital implica producir menos bienes de consumo hoy: hay que ahorrar. Es la disyuntiva entre consumir hoy y crecer mañana. Además del ahorro nacional, un país puede atraer <strong>inversión extranjera directa</strong> (capital cuyos dueños y operación son extranjeros, como las empresas en zonas francas) o <strong>inversión extranjera de cartera</strong> (financiada con dinero extranjero, pero operada por residentes).</p>
+									<p>Pero hay un límite: el capital tiene <strong>rendimientos decrecientes</strong>. Cuando los trabajadores tienen poco capital, darles un poco más aumenta mucho su productividad; cuando ya tienen mucho, una unidad adicional la aumenta poco. Por eso, un aumento del ahorro y la inversión acelera el crecimiento durante un tiempo, pero no para siempre. Mueva el capital por trabajador:</p>
+									<div class="simulador">
+										<p class="oada-tit">Rendimientos decrecientes del capital</p>
+										<div class="sim-controles">
+											<div class="oada-botones" id="rdBot" style="align-self: end;">
+												<button type="button" data-a="1" class="activo">Tecnología inicial</button>
+												<button type="button" data-a="1.3">Progreso tecnológico</button>
+											</div>
+											<div class="sim-slider"><label for="rdK">Capital por trabajador (K/L): <strong id="rdKTxt"></strong></label><input type="range" id="rdK" min="5" max="95" step="5" value="15"></div>
+										</div>
+										<div class="ec-graf bajo"><canvas id="rdChart"></canvas></div>
+										<p class="oada-texto" id="rdTxt"></p>
+									</div>
+									<p>Esto genera el <strong>efecto convergencia</strong>: los países pobres, que empiezan con poco capital, tienden a crecer más rápido que los ricos ante el mismo esfuerzo de inversión. Entre 1960 y 1990, Estados Unidos y Corea del Sur invirtieron una proporción parecida de su PIB, pero Corea creció a más del 6% anual por persona y Estados Unidos a cerca del 2%. Y el progreso tecnológico es lo único que puede sostener el crecimiento en el largo plazo: desplaza toda la curva hacia arriba.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>1.</strong> Según la regla del 70, si un país crece 3.5% al año, su PIB per cápita se duplica en aproximadamente:</p>
+											<ol class="opciones" data-ok="C" data-exp="70 / 3.5 = 20 años."><li>35 años.</li><li>70 años.</li><li>20 años.</li><li>7 años.</li></ol>
+											<p><strong>2.</strong> Dos países aumentan su inversión en la misma proporción. Es de esperar que crezca más rápido:</p>
+											<ol class="opciones" data-ok="A" data-exp="Por los rendimientos decrecientes del capital, una unidad adicional de capital aumenta más la productividad donde hay poco capital: el efecto convergencia."><li>El país con menos capital por trabajador.</li><li>El país con más capital por trabajador.</li><li>Ambos igual.</li><li>El país con más recursos naturales.</li></ol>
+										</div>
+									</div>
+
+									<h2>Crecimiento y política pública</h2>
+									<p>¿Cómo puede la política pública contribuir al crecimiento de la productividad y del nivel de vida en el largo plazo?</p>
+									<ol>
+										<li><strong>Educación.</strong> Es la inversión en capital humano. El Estado puede proveer educación pública, becas o transferencias condicionadas, como el programa Avancemos. Los estudios internacionales encuentran rendimientos altos: cada año adicional de escolaridad aumenta el salario de una persona alrededor de un 10% (Psacharopoulos y Patrinos, 2004). Y la educación tiene externalidades positivas: las personas educadas generan ideas que benefician a otros.</li>
+										<li><strong>Salud y nutrición.</strong> Son también inversión en capital humano: trabajadores más sanos son más productivos.</li>
+										<li><strong>Derechos de propiedad y estabilidad política.</strong> Los mercados requieren que se respeten los derechos de propiedad y que los contratos se cumplan. Cuando las personas temen que su capital sea robado o confiscado, se invierte menos, tanto nacional como extranjero. La corrupción y la inestabilidad política tienen el mismo efecto.</li>
+										<li><strong>Libre comercio.</strong> Las políticas "hacia adentro" (aranceles, límites a la inversión extranjera) buscan crecer aislándose del mundo; las políticas "hacia afuera" buscan integrarse. La evidencia muestra, en general, que los países con políticas hacia afuera han crecido más. Costa Rica es un ejemplo: su estrategia de apertura y atracción de inversión desde los años ochenta transformó su estructura productiva.</li>
+										<li><strong>Investigación y desarrollo.</strong> El progreso tecnológico es la razón principal del aumento del nivel de vida en el largo plazo. Como el conocimiento es en gran medida un bien público, el mercado produce menos del deseable, y se justifica apoyarlo con universidades públicas, financiamiento a la investigación y patentes.</li>
+										<li><strong>Crecimiento de la población.</strong> Tiene efectos en direcciones opuestas. Malthus argumentó hace más de 200 años que el crecimiento de la población agotaría la capacidad de producir alimentos; se equivocó, porque el progreso tecnológico aumentó la producción mucho más rápido. Un crecimiento rápido de la población puede diluir el capital (menos K/L y H/L), pero también puede impulsar el progreso tecnológico: más personas implica más científicos, inventores e ideas, como mostró Michael Kremer (1993).</li>
+									</ol>
+									<p>¿Son los recursos naturales un límite para el crecimiento? Algunos argumentan que el crecimiento está agotando los recursos no renovables. Hasta ahora, el cambio tecnológico ha encontrado formas de usarlos mejor o de sustituirlos, y los precios de muchos recursos no han subido en el largo plazo. Pero esto no significa que el crecimiento pueda ignorar el ambiente: el cambio climático es una externalidad negativa a escala planetaria, y la sostenibilidad del crecimiento es uno de los grandes debates actuales.</p>
+
+									<div class="exercise-section">
+										<div class="exercise-tag">Ejercicio</div>
+										<div class="exercise-content">
+											<p><strong>3.</strong> ¿Cuál de estos factores es el único que puede sostener el crecimiento de la productividad en el muy largo plazo?</p>
+											<ol class="opciones" data-ok="D" data-exp="Por los rendimientos decrecientes, acumular capital físico eleva la productividad cada vez menos. Solo el progreso tecnológico puede desplazar la función de producción hacia arriba de forma continua."><li>La acumulación de capital físico.</li><li>El crecimiento de la población.</li><li>Los recursos naturales.</li><li>El progreso tecnológico.</li></ol>
+										</div>
+									</div>
+									<div class="exercise-section">
+										<div class="exercise-tag">Costa Rica hoy</div>
+										<div class="exercise-content">
+											<p>El crecimiento del PIB per cápita de Costa Rica, su comparación con otros países y su posición en el Índice de Desarrollo Humano están en el tema <a href="XE0156-5B.html">5B del curso XE0156</a>.</p>
+										</div>
+									</div>
+<!-- biblio: Kremer, M. (1993). | Population Growth and Technological Change: One Million B.C. to 1990. Quarterly Journal of Economics, 108(3). -->
+<!-- biblio: Psacharopoulos, G. y Patrinos, H. (2004). | Returns to Investment in Education: A Further Update. Education Economics, 12(2). -->
+<script>
+(function () {
+	var C = EC.C, c = EC.grafico('cgChart', { xmax: 50, ymax: 12, xlab: 'Años', ylab: 'Ingreso per cápita (inicial = 1)', ypre: '', ydec: 1, leyenda: true });
+	function pintar() {
+		var a = +document.getElementById('cgA').value, b = +document.getElementById('cgB').value;
+		document.getElementById('cgATxt').textContent = a + '%'; document.getElementById('cgBTxt').textContent = b + '%';
+		function serie(g) { return EC.curva(function (t) { return Math.pow(1 + g / 100, t); }, 0, 50, 50); }
+		var fa = Math.pow(1 + a / 100, 50), fb = Math.pow(1 + b / 100, 50);
+		c.options.scales.y.max = Math.max(2, Math.ceil(Math.max(fa, fb) * 1.1));
+		c.data.datasets = [EC.linea(serie(a), C.gris, { label: 'País A (' + a + '%)' }), EC.linea(serie(b), C.navy, { label: 'País B (' + b + '%)' })];
+		c.update();
+		EC.texto('cgTxt', 'En 50 años, el ingreso per cápita del país A se multiplica por ' + EC.num(fa, 1) + ' y el del país B por ' + EC.num(fb, 1) + '. ' + (b ? 'Con ' + b + '%, el país B duplica su ingreso cada ' + EC.num(70 / b, 0) + ' años, aproximadamente.' : '') + (fb > fa ? ' Al final, el país B es ' + EC.num(fb / fa, 1) + ' veces más rico que el A, aunque empezaron igual.' : ''));
+	}
+	document.getElementById('cgA').addEventListener('input', pintar); document.getElementById('cgB').addEventListener('input', pintar); pintar();
+})();
+(function () {
+	var C = EC.C, A = 1, c = EC.grafico('rdChart', { xmax: 100, ymax: 14, xlab: 'Capital por trabajador (K/L)', ylab: 'Producto por trabajador (Y/L)', ypre: '', leyenda: true });
+	function f(k, a) { return a * Math.sqrt(k); }
+	function pintar() {
+		var k = +document.getElementById('rdK').value; document.getElementById('rdKTxt').textContent = k;
+		var sets = [];
+		if (A !== 1) sets.push(EC.linea(EC.curva(function (x) { return f(x, 1); }, 0, 100, 80), C.gris, { label: 'Tecnología inicial', w: 1.5, dash: [5, 4] }));
+		sets.push(EC.linea(EC.curva(function (x) { return f(x, A); }, 0, 100, 80), C.navy, { label: A === 1 ? 'Función de producción' : 'Con progreso tecnológico' }), EC.punto(k, f(k, A), C.vino, 6), EC.punto(k + 5, f(k + 5, A), C.turq, 5));
+		c.$guias = [{ x1: k, y1: f(k, A), x2: k + 5, y2: f(k, A) }, { x1: k + 5, y1: f(k, A), x2: k + 5, y2: f(k + 5, A) }];
+		c.data.datasets = sets; c.update();
+		var g = f(k + 5, A) - f(k, A);
+		EC.texto('rdTxt', 'Con K/L = ' + k + ', cada trabajador produce ' + EC.num(f(k, A), 2) + '. Si se le dan 5 unidades más de capital, su producción aumenta en <strong>' + EC.num(g, 2) + '</strong> (' + EC.num(g / f(k, A) * 100, 1) + '%). Pruebe con poco y con mucho capital: el mismo aumento rinde cada vez menos.');
+	}
+	document.getElementById('rdK').addEventListener('input', pintar);
+	EC.botones('rdBot', function (b) { A = +b.getAttribute('data-a'); pintar(); });
+	pintar();
+})();
+</script>

@@ -416,17 +416,17 @@ window.EC = (function () {
 				} else { polys.push({ pts: [[0, a], [0, pe], [qe, pe]], c: AREA.ec }, { pts: [[0, pe], [0, cc], [qe, pe]], c: AREA.ep }); msg = 'Sin impuesto: P = ' + pre + num(pe, 2) + ', Q = ' + num(qe, 1) + '. Excedente total: ' + pre + num(EC0 + EP0, 1) + '.'; }
 			} else {
 				texto(cfg.slider + 'Txt', pre + num(v));
-				sets.push(linea([[0, v], [cfg.xmax, v]], C.vino, { label: cfg.modo === 'maximo' ? 'Precio máximo' : 'Precio mínimo', w: 2 }));
+				sets.push(linea([[0, v], [cfg.xmax, v]], C.vino, { label: cfg.nomControl || (cfg.modo === 'maximo' ? 'Precio máximo' : 'Precio mínimo'), w: 2 }));
 				var qd = Math.max(0, (a - v) / b), qs = Math.max(0, (v - cc) / d);
 				var vinc = cfg.modo === 'maximo' ? v < pe : v > pe;
-				if (!vinc) { msg = 'Con ' + (cfg.modo === 'maximo' ? 'un precio máximo' : 'un precio mínimo') + ' de ' + pre + num(v) + ' el control <strong>no es vinculante</strong>: el precio de equilibrio (' + pre + num(pe) + ') ya lo cumple, y el mercado funciona igual que sin control.'; sets.push(punto(qe, pe, C.vino, 5)); }
+				if (!vinc) { msg = 'Con ' + (cfg.nomControl ? 'un ' + cfg.nomControl.toLowerCase() : cfg.modo === 'maximo' ? 'un precio máximo' : 'un precio mínimo') + ' de ' + pre + num(v) + ' el control <strong>no es vinculante</strong>: el precio de equilibrio (' + pre + num(pe) + ') ya lo cumple, y el mercado funciona igual que sin control.'; sets.push(punto(qe, pe, C.vino, 5)); }
 				else {
 					var q2 = Math.min(qd, qs), pd2 = a - b * q2, ps2 = cc + d * q2;
 					sets.push(punto(qd, v, C.navy, 5), punto(qs, v, C.turq, 5));
 					polys.push({ pts: [[q2, pd2], [qe, pe], [q2, ps2]], c: AREA.pie });
-					etq.push({ t: (cfg.modo === 'maximo' ? 'Escasez: ' : 'Exceso de oferta: ') + num(Math.abs(qd - qs), 1), x: (qd + qs) / 2, y: v, dy: cfg.modo === 'maximo' ? 14 : -14, c: C.vino, f: 'bold 12px Arial' });
+					etq.push({ t: (cfg.modo === 'maximo' ? 'Escasez: ' : (cfg.nomExceso || 'Exceso de oferta') + ': ') + num(Math.abs(qd - qs), 1), x: (qd + qs) / 2, y: v, dy: cfg.modo === 'maximo' ? 14 : -14, c: C.vino, f: 'bold 12px Arial' });
 					var pie2 = (qe - q2) * (pd2 - ps2) / 2;
-					msg = 'A ' + pre + num(v) + ' se demandan ' + num(qd, 1) + ' y se ofrecen ' + num(qs, 1) + '. ' + (cfg.modo === 'maximo' ? 'Hay <strong>escasez</strong>: solo se intercambia lo que los vendedores ofrecen (' + num(q2, 1) + ').' : 'Hay <strong>exceso de oferta</strong>: solo se intercambia lo que los compradores demandan (' + num(q2, 1) + ').') + ' Pérdida irrecuperable: <strong>' + pre + num(pie2, 1) + '</strong> (como mínimo: si el bien no llega a quienes más lo valoran, la pérdida es mayor).';
+					msg = 'A ' + pre + num(v) + ' se demandan ' + num(qd, 1) + ' y se ofrecen ' + num(qs, 1) + '. ' + (cfg.modo === 'maximo' ? 'Hay <strong>escasez</strong>: solo se intercambia lo que los vendedores ofrecen (' + num(q2, 1) + ').' : (cfg.nomExceso ? 'Hay <strong>' + cfg.nomExceso.toLowerCase() + '</strong>: ' + num(qs - qd, 1) + (cfg.unidadQ || '') + ' personas quieren trabajar a ese salario y no encuentran empleo; solo se contrata a ' + num(q2, 1) + (cfg.unidadQ || '') + '.' : 'Hay <strong>exceso de oferta</strong>: solo se intercambia lo que los compradores demandan (' + num(q2, 1) + ').')) + ' Pérdida irrecuperable: <strong>' + pre + num(pie2, 1) + '</strong> (como mínimo: si el bien no llega a quienes más lo valoran, la pérdida es mayor).';
 				}
 			}
 			c.$polys = polys; c.$etq = etq; c.$guias = guias; c.data.datasets = sets; c.update();
