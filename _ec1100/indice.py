@@ -109,3 +109,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    # Ajustes para buscadores (descripción, idioma, canonical, sitemap)
+    import runpy, os
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '_herramientas', 'seo.py'), run_name='__main__')
