@@ -44,7 +44,8 @@
 		'4A': function (wb) { return { general: general(wb),
 			series: filas(wb, 'Series').map(function (f) { return [num(f[0]), num(f[1]), num(f[2]), num(f[3]), num(f[4])]; }).sort(porAnio),
 			quintiles: filas(wb, 'Quintiles').map(function (f) { return [f[0], num(f[1]), num(f[2]), num(f[3])]; }),
-			lineas: filas(wb, 'Lineas').map(function (f) { return [f[0], num(f[1]), num(f[2])]; }) }; },
+			lineas: filas(wb, 'Lineas').map(function (f) { return [f[0], num(f[1]), num(f[2])]; }),
+			cruce: filas(wb, 'Cruce').map(function (f) { return [f[0], num(f[1]), num(f[2])]; }) }; },
 		'4B': function (wb) { return { general: general(wb),
 			carga: filas(wb, 'Carga').map(function (f) { return [String(f[0]).trim(), num(f[1]), (f[3] === undefined ? 'Sí' : String(f[3]).trim())]; }) }; },
 		'5A': function (wb) { return { general: general(wb),
@@ -79,6 +80,7 @@
 			'<p>Según la ENAHO ' + ult[0] + ', la línea de pobreza en la zona urbana es de <strong>₡' + miles(l[0] && l[0][1]) + '</strong> por persona al mes, y la de pobreza extrema de ₡' + miles(l[0] && l[0][2]) + ' (en la zona rural, ₡' + miles(l[1] && l[1][1]) + ' y ₡' + miles(l[1] && l[1][2]) + '). Para un hogar urbano de cuatro personas, eso significa que necesita un ingreso de al menos ₡' + miles(l[0] && l[0][1] * 4) + ' al mes para no ser pobre.</p>' +
 			'<p>El <strong>' + pct(ult[1]) + '</strong> de los hogares del país está en condición de pobreza y el <strong>' + pct(ult[2]) + '</strong> en pobreza extrema (un año antes, ' + pct(prev[1]) + ' y ' + pct(prev[2]) + '). ' + (g.comentario_pobreza || '') + ' En pobreza multidimensional está el ' + pct(ult[3]) + ' de los hogares.</p>' +
 			lienzo(id + 'a', 340) +
+			(D.cruce.length >= 4 ? '<p>Las dos mediciones no identifican exactamente a los mismos hogares. En ' + ult[0] + ', un ' + pct(D.cruce[0][1]) + ' de los hogares era pobre por ambos criterios; un ' + pct(D.cruce[1][1]) + ' era pobre por ingreso, pero no en el IPM; y un ' + pct(D.cruce[2][1]) + ' era pobre multidimensional aunque su ingreso estaba por encima de la línea de pobreza. En total, un ' + pct(D.cruce[0][1] + D.cruce[1][1] + D.cruce[2][1]) + ' de los hogares era pobre por al menos uno de los dos criterios.</p>' : '') +
 			'<p>Durante la década de 2010 la pobreza se mantuvo prácticamente estancada alrededor del 20% de los hogares. La pandemia la disparó: en ' + max[0] + ' llegó al ' + pct(max[1]) + ', el nivel más alto de la serie. En los años siguientes bajó, hasta llegar a los niveles más bajos desde que inició la ENAHO en 2010. Hay que leer estas cifras con cuidado: si la inflación es muy baja, o incluso negativa, la línea de pobreza casi no sube, y la pobreza puede caer aunque los ingresos no hayan mejorado mucho. El IPM, en cambio, ha bajado de forma mucho más sostenida, lo que refleja en buena parte la expansión de la inversión social en educación, salud y servicios básicos.</p>';
 		var serie = function (k) { return s.map(function (f) { return { x: f[0], y: f[k] }; }); };
 		grafico(id + 'a', { type: 'line', data: { datasets: [
