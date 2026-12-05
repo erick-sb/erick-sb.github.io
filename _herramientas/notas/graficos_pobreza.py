@@ -8,6 +8,8 @@ for f in ['/root/.fonts/Karla[wght].ttf', '/root/.fonts/PlayfairDisplay[wght].tt
 plt.rcParams.update({'font.family': ['Karla', 'DejaVu Sans'], 'font.size': 10, 'axes.edgecolor': '#bbbbbb', 'axes.labelcolor': '#444', 'xtick.color': '#555', 'ytick.color': '#555', 'axes.spines.top': False, 'axes.spines.right': False})
 D = json.load(open(sys.argv[1])); OUT = sys.argv[2]
 VINO, VINO_C, MOR, NAVY, GRIS, TXT = '#A8606F', '#E7C9CF', '#6E5C88', '#5E7395', '#E2E5E9', '#3D4650'
+FONDO = '#F2F6F7'  # mismo fondo del recuadro de la nota
+plt.rcParams['axes.facecolor'] = FONDO
 mil = lambda v: f'{v:,.0f}'.replace(',', ' ')
 
 # ---------- Gráfico 1: la recta del ingreso per cápita ----------
@@ -28,7 +30,7 @@ for ax, (zona, lpe, lp) in zip(axs, [('Urbana', D['lpe_u'], D['lp_u']), ('Rural'
     ax.set_xticks([])
 axs[0].text(185000, 0, 'Fuera de la pobreza', ha='right', va='center', fontsize=7.5, color='#555')
 axs[1].set_xlim(0, xmax); axs[1].set_xlabel('Ingreso per cápita del hogar (colones al mes)', fontsize=8.5, labelpad=14)
-plt.tight_layout(h_pad=0.3); plt.savefig(OUT + '/g1.png'); plt.close()
+plt.tight_layout(h_pad=0.3); plt.savefig(OUT + '/g1.png', facecolor=FONDO); plt.close()
 
 # ---------- Gráfico 2: el cartón de privaciones de cada familia ----------
 DIM = [('Educación', ['No asistencia', 'Rezago educativo', 'Sin bachillerato', 'Capital humano']),
@@ -51,10 +53,10 @@ for ax, (nom, marc) in zip(axs, FAM):
             ax.add_patch(FancyBboxPatch((c + 0.05, 3.15 - r * 0.95), 0.9, 0.82, boxstyle='round,pad=0,rounding_size=0.06', fc=VINO if on else '#F3F4F6', ec='none'))
             ax.text(c + 0.5, 3.56 - r * 0.95, ind.replace(' ', '\n', 1) if len(ind) > 11 else ind, ha='center', va='center', fontsize=5.6, color='white' if on else '#8A8F96', linespacing=1.0)
     # barra del puntaje
-    ax.add_patch(FancyBboxPatch((0.05, -0.75), 4.9, 0.3, boxstyle='round,pad=0,rounding_size=0.05', fc='#F3F4F6', ec='none'))
+    ax.add_patch(FancyBboxPatch((0.05, -0.75), 4.9, 0.3, boxstyle='round,pad=0,rounding_size=0.05', fc='#FFFFFF', ec='none'))
     ax.add_patch(FancyBboxPatch((0.05, -0.75), 4.9 * tot / 40, 0.3, boxstyle='round,pad=0,rounding_size=0.05', fc=VINO, ec='none'))
     ax.plot([0.05 + 4.9 * 0.5] * 2, [-0.92, -0.28], color='#333', lw=1, ls=(0, (3, 2)))
     ax.text(0.05 + 4.9 * 0.5, -0.2, 'umbral 20%', ha='center', fontsize=6.5, color='#333')
     ax.text(2.5, -1.35, f'Puntaje {tot:.2f}%: en pobreza multidimensional', ha='center', fontsize=8, color='#6B2E3B', weight='bold')
-plt.tight_layout(w_pad=1.2); plt.savefig(OUT + '/g2.png'); plt.close()
+plt.tight_layout(w_pad=1.2); plt.savefig(OUT + '/g2.png', facecolor=FONDO); plt.close()
 print('ok')

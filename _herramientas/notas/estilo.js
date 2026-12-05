@@ -72,19 +72,19 @@ function caja(hijos, o = {}) {
   const grupos = hijos.map(h => Array.isArray(h) ? h : [h]);
   return new d.Table({ width: { size: 9360, type: d.WidthType.DXA }, columnWidths: [9360], alignment: d.AlignmentType.CENTER,
     rows: grupos.map((g, k) => new d.TableRow({ cantSplit: !!o.junto, children: [new d.TableCell({ width: { size: 9360, type: d.WidthType.DXA },
-      borders: { top: nada, bottom: nada, right: nada, left: { style: d.BorderStyle.SINGLE, size: 18, color: o.color || C.mor } },
-      shading: { type: d.ShadingType.CLEAR, fill: o.fondo || 'F6F5F9', color: 'auto' },
-      margins: { top: k === 0 ? 140 : 0, bottom: k === grupos.length - 1 ? 120 : 0, left: 220, right: 220 }, children: g })] })) });
+      borders: { top: nada, bottom: nada, right: nada, left: { style: d.BorderStyle.SINGLE, size: 10, color: o.color || 'A9B6C8' } },
+      shading: { type: d.ShadingType.CLEAR, fill: o.fondo || 'F2F6F7', color: 'auto' },
+      margins: { top: k === 0 ? (o.junto ? 110 : 140) : 0, bottom: k === grupos.length - 1 ? (o.junto ? 90 : 120) : 0, left: 220, right: 220 }, children: g })] })) });
 }
-function etiqueta(texto) { return new d.Paragraph({ spacing: { after: 80 }, children: [t(texto.toUpperCase(), { size: 15, bold: true, color: C.mor, characterSpacing: 30 })] }); }
+function etiqueta(texto) { return new d.Paragraph({ spacing: { after: 80 }, children: [t(texto.toUpperCase(), { size: 15, bold: true, color: C.navy, characterSpacing: 30 })] }); }
 const separa = (pts = 160) => new d.Paragraph({ spacing: { before: 0, after: pts }, children: [] });
 function recuadro(titulo, hijos) { const h = hijos.slice(); h[0] = [etiqueta(titulo)].concat(h[0]); return [separa(60), caja(h), separa(200)]; }
 // Pregunta con su respuesta debajo, en gris
 function pregunta(num, texto, respuesta) {
   return [caja([[
-    new d.Paragraph({ keepNext: true, spacing: { after: 100, line: 300 }, alignment: d.AlignmentType.JUSTIFIED, children: [t(num + '. ', { bold: true, color: C.mor }), ...amarrar([texto]).map(x => t(x))] }),
-    new d.Paragraph({ spacing: { line: 290 }, alignment: d.AlignmentType.JUSTIFIED, children: [t('Respuesta. ', { size: 20, bold: true, color: '9A9A9A' }), ...amarrar([respuesta]).map(x => t(x, { size: 20, color: '7F858C' }))] })]],
-    { junto: true, fondo: 'F8F8F8', color: C.claro }), separa(140)];
+    new d.Paragraph({ keepNext: true, spacing: { after: 60, line: 290 }, alignment: d.AlignmentType.JUSTIFIED, children: [t(num + '. ', { bold: true, color: C.navy }), ...amarrar([texto]).map(x => t(x))] }),
+    new d.Paragraph({ spacing: { line: 276 }, alignment: d.AlignmentType.JUSTIFIED, children: [t('Respuesta. ', { size: 20, bold: true, color: '9A9A9A' }), ...amarrar([respuesta]).map(x => t(x, { size: 20, color: '7F858C' }))] })]],
+    { junto: true, fondo: 'F8F8F8', color: 'D2D2D2' }), separa(90)];
 }
 // Referencias con el mismo formato de sección (sin número)
 function referencias(lista) {
