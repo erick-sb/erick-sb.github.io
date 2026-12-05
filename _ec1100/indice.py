@@ -36,7 +36,7 @@ TEMAS = [
     (25, 'Política monetaria y demanda agregada', 'Cómo el Banco Central puede usar la política monetaria para desplazar la demanda agregada.', '25-Política monetaria.pdf', [('Nota técnica', 'https://1drv.ms/b/s!Ah9eYw5AXSsliKNgWh7GaNmpBAoqWg?e=cmzbYB'), ('Ejercicio de práctica', 'https://1drv.ms/w/s!Ah9eYw5AXSsliKJS9wAwvvP3sp8YGw?e=N5wt8T')]),
     (26, 'Política fiscal y demanda agregada', 'Cómo el Gobierno puede usar la política fiscal para desplazar la demanda agregada.', '26-Política fiscal.pdf', []),
     (27, 'Interdependencia y ganancias del comercio', 'Por qué comercian los países y cómo puede mejorar el bienestar.', '28-Ganancias del comercio.pdf', []),
-    (28, 'Macroeconomía abierta: conceptos básicos', 'Cómo se relacionan los flujos de bienes y servicios con los flujos de capital.', '29-Macro abierta.pdf', [('Nota sobre el Índice Big Mac', 'https://1drv.ms/b/s!Ah9eYw5AXSsliKNaQUColu-rhvug8g?e=3SAgas')]),
+    (28, 'Macroeconomía abierta: conceptos básicos', 'Cómo se relacionan los flujos de bienes y servicios con los flujos de capital.', '29-Macro abierta.pdf', [('Nota sobre el Índice Big Mac', 'docs/Sequeira-Benavides (2026) - Indice Big Mac y PPA.pdf')]),
     (29, 'Tasa de interés real y tipo de cambio real', 'Cómo se conecta el mercado de fondos prestables con el mercado de divisas.', '30-Tasa de interés y tipo de cambio real.pdf', []),
 ]
 

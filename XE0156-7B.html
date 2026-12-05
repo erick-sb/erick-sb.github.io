@@ -251,8 +251,13 @@
 									</div>
 
 									<h2>La paridad de poder adquisitivo</h2>
+									<p>Empecemos por una idea más simple, la <strong>ley de un solo precio</strong>: si un bien se puede comerciar libremente y sin costos, debería costar lo mismo en todas partes una vez expresado en la misma moneda. Si el oro fuera más barato en Costa Rica que en Estados Unidos, alguien lo compraría aquí para venderlo allá. Esa compra sube el precio aquí y la venta lo baja allá, hasta que la diferencia desaparece. A esa operación se le llama <strong>arbitraje</strong>.</p>
 									<p>¿Hay un tipo de cambio "correcto"? Una referencia es el tipo de cambio de <strong>paridad de poder adquisitivo (PPA)</strong>: el que haría que una misma canasta costara lo mismo en dos países. Si una canasta cuesta $100 en Estados Unidos y ₡60 000 en Costa Rica, el tipo de cambio de PPA sería ₡600 por dólar. Con el tipo de cambio de mercado en ₡450, esa canasta le cuesta a un estadounidense $133: Costa Rica le resulta cara.</p>
+									<p>En general, si \(P\) es el precio de la canasta en el país (en colones) y \(P^*\) su precio en el extranjero (en dólares), el tipo de cambio de PPA es:</p>
+									<p>\[ e_{PPA} = \frac{P}{P^*} \]</p>
+									<p>Como el tipo de cambio \(e\) se expresa en colones por dólar, igual que lo publica el BCCR, cuando \(e\) sube el colón se deprecia y cuando baja se aprecia.</p>
 									<p>Cuando el tipo de cambio está por debajo del de PPA, la moneda está <strong>sobrevaluada</strong>: los bienes del país son artificialmente caros para los extranjeros, lo que castiga las exportaciones y estimula las importaciones. Cuando está por encima, la moneda está <strong>subvaluada</strong>: se abaratan las exportaciones y se encarecen las importaciones.</p>
+									<p>La PPA tiene también una <strong>versión relativa</strong>, que no habla del nivel del tipo de cambio sino de cómo cambia: la moneda del país con más inflación debería depreciarse en la diferencia de inflaciones, \( \%\Delta e \approx \pi - \pi^* \). Si Costa Rica tuviera 5% de inflación y Estados Unidos 2%, el colón debería depreciarse cerca de 3% al año. Si la inflación de Costa Rica fuera menor, el colón debería apreciarse.</p>
 
 									<h3>El Índice Big Mac</h3>
 									<p>The Economist inventó en 1986 una versión sencilla de esta idea, con una canasta de un solo producto: la Big Mac. Si la hamburguesa cuesta más dólares en un país que en Estados Unidos, su moneda estaría sobrevaluada; si cuesta menos, subvaluada.</p>
@@ -260,7 +265,16 @@
 										<div style="position: relative; height: 420px;"><canvas id="bigmacChart"></canvas></div>
 										<p style="font-size: 12px; color: #888; margin: 4px 0 0;">Fuente: The Economist, Big Mac Index (datos abiertos en GitHub). La línea marca el precio en Estados Unidos.</p>
 									</div>
-									<p>En <span data-dato="bigmac_fecha">julio de 2026</span>, una Big Mac costaba ₡<span data-dato="bigmac_cr_colones">3 150</span> en Costa Rica: $<span data-dato="bigmac_cr_usd">7.00</span> al tipo de cambio de ese momento, frente a $<span data-dato="bigmac_us_usd">6.22</span> en Estados Unidos. Según el índice, el colón estaría <strong><span data-dato="bigmac_estado">sobrevaluado</span></strong> en un <span data-dato="bigmac_pct">13%</span> frente al dólar. En 2022, antes de la apreciación, la Big Mac costaba en Costa Rica menos que en Estados Unidos y el índice decía lo contrario. Claro que es solo una aproximación: el precio de una hamburguesa incluye salarios, alquileres e impuestos locales que no se comercian entre países.</p>
+									<p>En <span data-dato="bigmac_fecha">julio de 2026</span>, una Big Mac costaba ₡<span data-dato="bigmac_cr_colones">3 150</span> en Costa Rica: $<span data-dato="bigmac_cr_usd">7.00</span> al tipo de cambio de ese momento, frente a $<span data-dato="bigmac_us_usd">6.22</span> en Estados Unidos. Según el índice, el colón estaría <strong><span data-dato="bigmac_estado">sobrevaluado</span></strong> en un <span data-dato="bigmac_pct">13%</span> frente al dólar.</p>
+
+									<h3>El colón a lo largo del tiempo</h3>
+									<div style="flex: 1; margin: 10px;">
+										<div style="position: relative; height: 360px;"><canvas id="bmHistChart"></canvas></div>
+										<p style="font-size: 12px; color: #888; margin: 4px 0 0;">Fuente: The Economist, Big Mac Index. Barras: índice sin ajustar; línea: índice ajustado por PIB per cápita (disponible para Costa Rica desde 2021).</p>
+									</div>
+									<p>El índice ha cambiado varias veces de signo. Al final de las minidevaluaciones y en los primeros meses de las bandas (2005-2007), el colón aparecía subvaluado, hasta en 27%. Entre 2008 y mediados de 2014, durante las bandas, pasó a estar levemente sobrevaluado. Desde mediados de 2014, y ya con la flotación administrada a partir de 2015, volvió a mostrarse subvaluado durante casi una década, con más de 20% entre 2019 y 2022, cuando el tipo de cambio llegó a su máximo. Con la fuerte apreciación desde 2023, en 2026 el índice mostró, por primera vez en más de una década, un colón claramente sobrevaluado.</p>
+									<p>El episodio también muestra los límites de la PPA relativa. Entre julio de 2022 y julio de 2026, la Big Mac subió 19% en Costa Rica y 21% en Estados Unidos: casi lo mismo, así que el tipo de cambio debería haberse mantenido estable. En cambio, pasó de ₡678 a ₡450 por dólar. En el corto y mediano plazo, el tipo de cambio responde mucho más a los flujos de capital, al turismo, a la inversión extranjera y a la política del Banco Central que a la diferencia de inflaciones.</p>
+									<p>Además, el índice es solo una aproximación: el precio de una hamburguesa incluye salarios, alquileres e impuestos locales que no se comercian entre países. En los países ricos esos costos son más altos, así que es normal que ahí la Big Mac sea más cara. Por eso The Economist publica también un <strong>índice ajustado por PIB per cápita</strong>, que compara a cada país con lo que se esperaría según su nivel de ingreso. Con ese ajuste, el colón aparece <strong><span data-dato="bigmac_adj">sobrevaluado en un 38%</span></strong>. Para profundizar: <a href="docs/Sequeira-Benavides (2026) - Indice Big Mac y PPA.pdf" target="_blank">nota técnica sobre el Índice Big Mac y la PPA (PDF)</a>.</p>
 
 									<div class="exercise-section">
 										<div class="exercise-tag">Ejercicio</div>
@@ -294,7 +308,7 @@
 									<ul class="references-list" style="list-style-type: none; padding-left: 0;">
 										<li style="margin-bottom: 10px;">
 											<span style="font-weight: bold;">Sequeira-Benavides, E.</span>
-											<span><a href="https://1drv.ms/b/s!Ah9eYw5AXSsliKNaQUColu-rhvug8g?e=TeRFpM" target="_blank">Nota sobre el Índice Big Mac</a>. Nota técnica elaborada para la Cátedra.</span>
+											<span>(2026). <a href="docs/Sequeira-Benavides (2026) - Indice Big Mac y PPA.pdf" target="_blank">Índice Big Mac y paridad de poder adquisitivo</a>. Nota técnica, Escuela de Economía, Universidad de Costa Rica.</span>
 										</li>
 										<li style="margin-bottom: 10px;">
 											<span style="font-weight: bold;">Fondo Monetario Internacional (2009).</span>
@@ -423,7 +437,8 @@
 								general: { tc_reciente: 446.10, tc_reciente_fecha: '13 de noviembre de 2026', tc_max_2022: 696.76, peso_mx: 17.39, bigmac_fecha: 'julio de 2026', bigmac_cr_colones: 3150, bigmac_cr_tc: 450.28, bigmac_cr_usd: 7.00, bigmac_us_usd: 6.22, bp_anio: 2025 },
 								bp: { bienes: -900.03, servicios: 9460.02, viajes_x: 5571.29, ose_x: 7570.97, tic_x: 2667.84, ingreso_primario: -9730.29, ingreso_secundario: 632.35, remesas_recibidas: 769.85, cuenta_corriente: -537.96, cuenta_capital: 23.73, cuenta_financiera: -2894.07, ied_activos: 383.56, ied_pasivos: 5597.40, cartera_activos: 5524.47, cartera_pasivos: 1865.66, errores_omisiones: 304.98, activos_reserva: 2684.81 },
 								tc: [[1960,5.62],[1961,5.95],[1962,6.63],[1963,6.63],[1964,6.63],[1965,6.63],[1966,6.63],[1967,6.63],[1968,6.63],[1969,6.63],[1970,6.63],[1971,6.63],[1972,6.63],[1973,6.65],[1974,7.93],[1975,8.57],[1976,8.57],[1977,8.57],[1978,8.57],[1979,8.57],[1980,8.57],[1981,21.76],[1982,37.41],[1983,41.09],[1984,44.53],[1985,50.45],[1986,55.99],[1987,62.78],[1988,75.80],[1989,81.50],[1990,91.58],[1991,122.43],[1992,134.51],[1993,142.17],[1994,157.07],[1995,179.73],[1996,207.69],[1997,232.60],[1998,257.23],[1999,285.68],[2000,308.19],[2001,328.87],[2002,359.82],[2003,398.66],[2004,437.94],[2005,477.79],[2006,511.30],[2007,516.62],[2008,526.24],[2009,573.29],[2010,525.83],[2011,505.66],[2012,502.90],[2013,499.77],[2014,538.32],[2015,534.57],[2016,544.74],[2017,567.51],[2018,576.97],[2019,587.29],[2020,584.90],[2021,620.78],[2022,647.14],[2023,544.05],[2024,515.11],[2025,503.50]],
-								bigmac: [['India',2.45],['Japón',3.08],['China',3.91],['Guatemala',4.46],['Brasil',4.71],['Honduras',5.19],['Chile',5.41],['Canadá',5.81],['Estados Unidos',6.22],['México',6.27],['Costa Rica',7.00],['Zona del euro',7.08],['Colombia',8.00],['Suiza',9.04]]
+								bigmac: [['India',2.45],['Japón',3.08],['China',3.91],['Guatemala',4.46],['Brasil',4.71],['Honduras',5.19],['Chile',5.41],['Canadá',5.81],['Estados Unidos',6.22],['México',6.27],['Costa Rica',7.00],['Zona del euro',7.08],['Colombia',8.00],['Suiza',9.04]],
+								bmhist: [['2004-05',5.5,null],['2005-06',-7.9,null],['2006-05',-20.2,null],['2007-01',-23.3,null],['2007-06',-27.4,null],['2008-06',1.8,null],['2009-07',0.1,null],['2010-01',2.6,null],['2010-07',8.5,null],['2011-07',11.7,null],['2012-01',5.6,null],['2013-01',9,null],['2013-07',3.1,null],['2014-01',1,null],['2014-07',-6.7,null],['2015-01',-6.5,null],['2015-07',-6,null],['2016-01',-6.4,null],['2016-07',-8.5,null],['2017-01',-9.8,null],['2017-07',-11.1,null],['2018-01',-12.6,null],['2018-07',-12.7,null],['2019-01',-19.9,null],['2019-07',-16.5,null],['2020-01',-14.5,null],['2020-07',-16.2,null],['2021-01',-21.7,6.4],['2021-07',-22.2,6.1],['2022-01',-18.2,10.7],['2022-07',-24.1,-4],['2023-01',-7.4,12.8],['2023-07',-3,17.4],['2024-01',0.4,23.4],['2024-07',-1.1,22.3],['2025-01',1.9,26],['2025-07',-1,30.3],['2026-01',-1.3,25.5],['2026-07',12.5,38.1]]
 							};
 							function num(v) { if (v === null || v === undefined || v === '') return null; var n = (typeof v === 'number') ? v : parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
 							function filas(wb, nombre) {
@@ -438,7 +453,8 @@
 								filas(wb, 'BalanzaPagos').forEach(function (f) { var k = String(f[0]).trim(); if (/^[a-z_]+$/.test(k)) bp[k] = num(f[1]); });
 								return { general: g, bp: bp,
 									tc: filas(wb, 'TipoCambio').map(function (f) { return [Math.round(num(f[0])), num(f[1])]; }).filter(function (f) { return f[1] !== null; }),
-									bigmac: filas(wb, 'BigMac').map(function (f) { return [String(f[0]).trim(), num(f[1])]; }) };
+									bigmac: filas(wb, 'BigMac').map(function (f) { return [String(f[0]).trim(), num(f[1])]; }),
+									bmhist: filas(wb, 'BigMacHistoria').map(function (f) { return [String(f[0]).trim(), num(f[1]), num(f[2])]; }).filter(function (f) { return f[1] !== null; }) };
 							}
 							var tcChart = null, TC = [];
 							function aplicar(D) {
@@ -448,6 +464,8 @@
 								var v = { bp_anio: String(Math.round(num(g.bp_anio))), bp_anio2: String(Math.round(num(g.bp_anio))), viajes_x: miles(b.viajes_x), ose_tic_x: miles(b.ose_x + b.tic_x), cc_abs: miles(Math.abs(b.cuenta_corriente)), ied_neta: miles(ied), reservas: miles(b.activos_reserva),
 									tc_max_2022: Math.round(num(g.tc_max_2022)), tc_reciente: Math.round(num(g.tc_reciente)), tc_reciente2: Math.round(num(g.tc_reciente)), tc_reciente_fecha: g.tc_reciente_fecha, peso_mx: num(g.peso_mx).toFixed(1),
 									bigmac_fecha: g.bigmac_fecha, bigmac_cr_colones: miles(num(g.bigmac_cr_colones)), bigmac_cr_usd: num(g.bigmac_cr_usd).toFixed(2), bigmac_us_usd: num(g.bigmac_us_usd).toFixed(2), bigmac_estado: bmEst, bigmac_pct: bmPct + '%' };
+								var H = D.bmhist || [], adj = H.length ? H[H.length - 1][2] : null;
+								if (adj !== null) v.bigmac_adj = (adj >= 0 ? 'sobrevaluado' : 'subvaluado') + ' en un ' + Math.round(Math.abs(adj)) + '%';
 								document.querySelectorAll('[data-dato]').forEach(function (el) { var k = el.getAttribute('data-dato'); if (v[k] !== undefined && v[k] !== null && v[k] !== '') el.textContent = v[k]; });
 								document.getElementById('bpIdentidad').textContent = un(b.cuenta_corriente) + ' + ' + un(b.cuenta_capital) + ' − (' + un(b.cuenta_financiera) + ') + ' + un(b.errores_omisiones) + ' = ' + un(b.activos_reserva);
 
@@ -485,6 +503,17 @@
 										ctx.font = '11px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
 										c.getDatasetMeta(0).data.forEach(function (bar, j) { ctx.fillStyle = BM[j][0] === 'Costa Rica' ? VINO : '#23394a'; ctx.fillText('$' + BM[j][1].toFixed(2), bar.x + 5, bar.y); });
 										ctx.restore(); } }]
+								});
+								// Big Mac en el tiempo
+								if (H.length) new Chart(document.getElementById('bmHistChart').getContext('2d'), {
+									type: 'bar', data: { labels: H.map(function (f) { return f[0]; }), datasets: [
+										{ type: 'line', label: 'Índice ajustado por PIB per cápita', data: H.map(function (f) { return f[2]; }), borderColor: VINO, backgroundColor: VINO, borderWidth: 2, pointRadius: 2.5, spanGaps: false, order: 0 },
+										{ label: 'Índice Big Mac', data: H.map(function (f) { return f[1]; }), backgroundColor: H.map(function (f) { return f[1] >= 0 ? 'rgba(0, 67, 80, 0.75)' : 'rgba(110, 92, 136, 0.65)'; }), borderWidth: 0, order: 1 }] },
+									options: { maintainAspectRatio: false,
+										plugins: { title: titulo('Costa Rica: sobrevaluación (+) o subvaluación (−) del colón'), legend: { position: 'bottom', labels: { boxWidth: 14, font: { size: 12 } } },
+											tooltip: { callbacks: { label: function (it) { return it.dataset.label + ': ' + (it.raw > 0 ? '+' : '') + it.raw.toFixed(1) + '%'; } } } },
+										scales: { x: { ticks: { autoSkip: false, maxRotation: 0, callback: function (val) { var t = H[val][0], y = t.slice(0, 4); return (val === 0 || H[val - 1][0].slice(0, 4) !== y) && +y % 4 === 0 ? y : ''; } }, grid: { display: false } },
+											y: { ticks: { callback: function (val) { return (val > 0 ? '+' : '') + val + '%'; } }, grid: { color: function (c) { return c.tick.value === 0 ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.08)'; } } } } }
 								});
 							}
 							var REG = [[1960, 1980.5, 'Tipo de cambio fijo', 'rgba(31,52,92,0.05)'], [1980.5, 1984.5, 'Crisis', 'rgba(122,24,40,0.10)'], [1984.5, 2006.5, 'Minidevaluaciones', 'rgba(110,92,136,0.08)'], [2006.5, 2014.5, 'Bandas', 'rgba(0,67,80,0.08)'], [2014.5, 2026, 'Flotación administrada', 'rgba(31,52,92,0.08)']];
