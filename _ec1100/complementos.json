@@ -1,5 +1,12 @@
 [
  {
+  "tema": 12,
+  "url": "https://1drv.ms/w/s!Ah9eYw5AXSsliKJXLs8988Xi5Lc4Vw?e=iqapPM",
+  "titulo": "Ejercicio de práctica sobre poder de mercado",
+  "fuente": "Cátedra de Introducción a la Economía",
+  "corto": "Ejercicio de práctica sobre poder de mercado"
+ },
+ {
   "tema": 13,
   "url": "https://youtu.be/MAC6LjNE6bI",
   "titulo": "Cómo el salario mínimo afecta realmente al desempleo [1/2]",
@@ -12,6 +19,13 @@
   "titulo": "Cómo el salario mínimo afecta realmente al desempleo [2/2]",
   "fuente": "VisualEconomik",
   "corto": "VisualEconomik (2/2)"
+ },
+ {
+  "tema": 13,
+  "url": "https://1drv.ms/w/s!Ah9eYw5AXSsliKAGWKBHfUzxqY1MVg?e=8uqvcW",
+  "titulo": "Ejercicio de práctica sobre controles de precios e impuestos",
+  "fuente": "Cátedra de Introducción a la Economía",
+  "corto": "Ejercicio de práctica sobre controles de precios e impuestos"
  },
  {
   "tema": 16,
@@ -98,10 +112,24 @@
   "corto": "TED-Ed: otra economía"
  },
  {
+  "tema": 21,
+  "url": "Blockchain.html",
+  "titulo": "¿Puede el bitcoin ser dinero?",
+  "fuente": "Erick Sequeira-Benavides",
+  "corto": "¿Puede el bitcoin ser dinero?"
+ },
+ {
   "tema": 23,
   "url": "https://www.youtube.com/watch?v=HLIJkmy3vy8",
   "titulo": "Entender el sistema financiero",
   "fuente": "TED talk de Hernán Casciari",
   "corto": "Hernán Casciari"
+ },
+ {
+  "tema": 25,
+  "url": "https://1drv.ms/w/s!Ah9eYw5AXSsliKJS9wAwvvP3sp8YGw?e=N5wt8T",
+  "titulo": "Ejercicio de práctica sobre política monetaria",
+  "fuente": "Cátedra de Introducción a la Economía",
+  "corto": "Ejercicio de práctica sobre política monetaria"
  }
 ]
