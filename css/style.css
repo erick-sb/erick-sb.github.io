@@ -2072,3 +2072,33 @@ body.visor-sin-scroll { overflow: hidden; }
   #colorlib-work .indice-editorial .clase-link { grid-template-columns: 32px minmax(0, 1fr); }
   #colorlib-work .indice-editorial .clase-extra { padding-left: 32px; }
 }
+/* Índice mínimo: número, tema y subtemas (sin descripciones) */
+#colorlib-work .indice-editorial { max-width: 820px; margin-top: 0; }
+#colorlib-work .indice-editorial .tema-bloque { grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; padding: 20px 0; border-top: 1px solid rgba(0, 0, 0, 0.12); }
+#colorlib-work .indice-editorial .tema-num { font-size: 46px; line-height: 0.9; color: #cfcfcf; }
+#colorlib-work .indice-editorial .tema-cab .tema-titulo { font-size: 22px; margin: 0 0 8px !important; }
+#colorlib-work .indice-editorial .clase-desc { display: none; }
+#colorlib-work .indice-editorial .clase-card, #colorlib-work .indice-editorial .clase-card:hover { margin: 0; }
+#colorlib-work .indice-editorial .clase-link { grid-template-columns: 34px minmax(0, 1fr); }
+#colorlib-work .indice-editorial .clase-tit { font-size: 16px; font-weight: normal; color: #3b4b5a; line-height: 1.95; }
+#colorlib-work .indice-editorial .clase-cod { margin: 0; line-height: 2.7; font-size: 11px; color: #aaa; }
+#colorlib-work .indice-editorial .clase-link:hover .clase-tit { color: #6E5C88; text-decoration: underline; text-underline-offset: 3px; }
+#colorlib-work .indice-editorial .clase-card { display: flex; flex-wrap: wrap; align-items: baseline; }
+#colorlib-work .indice-editorial .clase-extra { padding: 0 0 0 14px; display: inline; }
+#colorlib-work .indice-editorial .clase-btn, #colorlib-work .indice-editorial .clase-btn:hover { font-size: 12px; margin: 0 12px 0 0; }
+#colorlib-work .indice-editorial .tema-repaso .clases-grid { display: block; }
+@media (max-width: 768px) {
+  #colorlib-work .indice-editorial .tema-bloque { grid-template-columns: 50px minmax(0, 1fr); column-gap: 10px; padding: 18px 0; }
+  #colorlib-work .indice-editorial .tema-num { font-size: 32px; }
+  #colorlib-work .indice-editorial .tema-cab .tema-titulo { font-size: 19px; }
+  #colorlib-work .indice-editorial .clase-tit { font-size: 15px; line-height: 1.5; padding: 4px 0; }
+  #colorlib-work .indice-editorial .clase-cod { line-height: 2.2; }
+  #colorlib-work .indice-editorial .clase-extra { padding: 0 0 6px 34px; display: block; width: 100%; }
+}
+@media (min-width: 769px) {
+  #colorlib-work .indice-editorial .clase-card { flex-wrap: nowrap; }
+  #colorlib-work .indice-editorial .clase-link { display: inline-grid; flex: none; max-width: calc(100% - 120px); }
+  #colorlib-work .indice-editorial .clase-extra { white-space: nowrap; }
+}
+#colorlib-work .indice-editorial .clase-card { flex-direction: row; }
+@media (max-width: 768px) { #colorlib-work .indice-editorial .clase-card { flex-direction: column; align-items: stretch; } }
