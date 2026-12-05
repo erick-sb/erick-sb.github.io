@@ -67,7 +67,8 @@
 			var bp = {}; filas(wb, 'BalanzaPagos').forEach(function (f) { var k = String(f[0]).trim(); if (/^[a-z_]+$/.test(k)) bp[k] = num(f[1]); });
 			return { general: general(wb), bp: bp,
 				tc: filas(wb, 'TipoCambio').map(function (f) { return [Math.round(num(f[0])), num(f[1])]; }).filter(function (f) { return f[1] !== null; }),
-				bigmac: filas(wb, 'BigMac').map(function (f) { return [String(f[0]).trim(), num(f[1])]; }) }; }
+				bigmac: filas(wb, 'BigMac').map(function (f) { return [String(f[0]).trim(), num(f[1])]; }),
+				bmhist: filas(wb, 'BigMacHistoria').map(function (f) { return [String(f[0]).trim(), num(f[1]), num(f[2])]; }).filter(function (f) { return f[1] !== null; }) }; }
 	};
 
 	// ---------- Secciones ----------
@@ -342,13 +343,17 @@
 
 	// Tema 28: tipo de cambio y Big Mac
 	S.tipocambio = { f: '7B', pintar: function (D, el, id) {
-		var g = D.general, TC = D.tc, BM = D.bigmac, us = num(g.bigmac_us_usd), crU = num(g.bigmac_cr_usd), est = crU > us ? 'sobrevaluado' : 'subvaluado', bmPct = Math.round(Math.abs(crU / us - 1) * 100), ult = TC[TC.length - 1];
+		var g = D.general, TC = D.tc, BM = D.bigmac, us = num(g.bigmac_us_usd), crU = num(g.bigmac_cr_usd), est = crU > us ? 'sobrevaluado' : 'subvaluado', bmPct = Math.round(Math.abs(crU / us - 1) * 100), ult = TC[TC.length - 1], H = D.bmhist || [], adj = H.length ? H[H.length - 1][2] : null;
 		el.innerHTML = '<h3>El tipo de cambio en Costa Rica</h3>' +
 			'<div class="oada-botones" id="' + id + 'bt"><button type="button" data-rango="todo" class="activo">1960 a hoy</button><button type="button" data-rango="crisis">Acercar: la crisis de 1980</button></div>' +
 			lienzo(id + 'a', 360) + nota('Colones por dólar, promedio anual. Las franjas marcan los regímenes cambiarios.') +
 			'<p>Por décadas, Costa Rica mantuvo un tipo de cambio fijo. Con la crisis de 1980 llegó una devaluación enorme: entre 1980 y 1986 el dólar pasó de ₡8.57 a casi ₡56. Después, por unos veinte años, el colón se fue depreciando poco a poco con las <strong>minidevaluaciones</strong>. En 2006 se pasó a un sistema de <strong>bandas</strong>, y desde febrero de 2015 rige la <strong>flotación administrada</strong>: el tipo de cambio lo definen la oferta y la demanda, pero el Banco Central puede intervenir para evitar movimientos bruscos. Después de llegar a ₡' + Math.round(num(g.tc_max_2022)) + ' en 2022, el colón se apreció: el ' + g.tc_reciente_fecha + ' el tipo de cambio era de ₡' + Math.round(num(g.tc_reciente)) + ' por dólar.</p>' +
 			'<h3>El índice Big Mac hoy</h3>' + lienzo(id + 'b', 420) + nota('Fuente: The Economist, Big Mac Index. La línea marca el precio en Estados Unidos.') +
-			'<p>En ' + g.bigmac_fecha + ', una Big Mac costaba ₡' + miles(g.bigmac_cr_colones) + ' en Costa Rica: $' + crU.toFixed(2) + ' al tipo de cambio de ese momento, frente a $' + us.toFixed(2) + ' en Estados Unidos. El tipo de cambio real en Big Macs era ε = ' + crU.toFixed(2) + ' / ' + us.toFixed(2) + ' = ' + (crU / us).toFixed(2) + ', y según el índice el colón estaría <strong>' + est + '</strong> en un ' + bmPct + '% frente al dólar. Pruebe esos números en el simulador de arriba. Claro que es solo una aproximación: el precio de una hamburguesa incluye salarios, alquileres e impuestos locales que no se comercian entre países.</p>';
+			'<p>En ' + g.bigmac_fecha + ', una Big Mac costaba ₡' + miles(g.bigmac_cr_colones) + ' en Costa Rica: $' + crU.toFixed(2) + ' al tipo de cambio de ese momento, frente a $' + us.toFixed(2) + ' en Estados Unidos. El tipo de cambio real en Big Macs era ε = ' + crU.toFixed(2) + ' / ' + us.toFixed(2) + ' = ' + (crU / us).toFixed(2) + ', y según el índice el colón estaría <strong>' + est + '</strong> en un ' + bmPct + '% frente al dólar. Pruebe esos números en el simulador de arriba.</p>' +
+			(H.length ? '<h3>El colón a lo largo del tiempo</h3>' + lienzo(id + 'c', 340) + nota('Fuente: The Economist, Big Mac Index. Barras: índice sin ajustar; línea: índice ajustado por PIB per cápita (disponible para Costa Rica desde 2021).') +
+			'<p>El índice ha cambiado varias veces de signo. Al final de las minidevaluaciones y en los primeros meses de las bandas (2005-2007), el colón aparecía subvaluado, hasta en 27%. Entre 2008 y mediados de 2014 pasó a estar levemente sobrevaluado. Desde mediados de 2014, y ya con la flotación administrada a partir de 2015, volvió a mostrarse subvaluado durante casi una década, con más de 20% entre 2019 y 2022. Con la fuerte apreciación desde 2023, en 2026 el índice mostró, por primera vez en más de una década, un colón claramente sobrevaluado.</p>' +
+			'<p>El episodio confirma que la PPA explica sobre todo el largo plazo. Entre julio de 2022 y julio de 2026, la Big Mac subió 19% en Costa Rica y 21% en Estados Unidos: casi lo mismo, así que según la PPA el tipo de cambio debería haberse mantenido estable. En cambio, pasó de ₡678 a ₡450 por dólar, empujado por los flujos de capital, el turismo, la inversión extranjera y la política del Banco Central.</p>' : '') +
+			'<p>Además, el índice es solo una aproximación: el precio de una hamburguesa incluye salarios, alquileres e impuestos locales que no se comercian entre países. En los países ricos esos costos son más altos, así que es normal que ahí la Big Mac sea más cara. Por eso The Economist publica también un <strong>índice ajustado por PIB per cápita</strong>' + (adj !== null ? ': con ese ajuste, el colón aparece <strong>' + (adj >= 0 ? 'sobrevaluado' : 'subvaluado') + ' en un ' + Math.round(Math.abs(adj)) + '%</strong>' : '') + '. Para profundizar: <a href="docs/Sequeira-Benavides (2026) - Indice Big Mac y PPA.pdf" target="_blank">nota técnica sobre el Índice Big Mac y la PPA (PDF)</a>.</p>';
 		var REG = [[1960, 1980.5, 'Fijo', 'rgba(31,52,92,0.05)'], [1980.5, 1984.5, 'Crisis', 'rgba(122,24,40,0.10)'], [1984.5, 2006.5, 'Minidevaluaciones', 'rgba(110,92,136,0.08)'], [2006.5, 2014.5, 'Bandas', 'rgba(0,67,80,0.08)'], [2014.5, 2100, 'Flotación', 'rgba(31,52,92,0.08)']], tcChart = null;
 		function pintarTC(rango) {
 			var datos = TC.filter(function (f) { return rango === 'todo' || (f[0] >= 1974 && f[0] <= 1992); }).map(function (f) { return { x: f[0], y: f[1] }; });
@@ -370,6 +375,13 @@
 				scales: { x: { beginAtZero: true, suggestedMax: 10, ticks: { callback: function (val) { return '$' + val; } } }, y: { ticks: { font: { size: 12 } } } } },
 			plugins: [{ id: 'bmLbl', afterDatasetsDraw: function (c) { var x = c.scales.x, y = c.scales.y, ctx = c.ctx; ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = NAVY; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x.getPixelForValue(us), y.top); ctx.lineTo(x.getPixelForValue(us), y.bottom); ctx.stroke(); ctx.setLineDash([]);
 				ctx.font = '11px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; c.getDatasetMeta(0).data.forEach(function (bar, j) { ctx.fillStyle = BM[j][0] === 'Costa Rica' ? VINO : '#23394a'; ctx.fillText('$' + BM[j][1].toFixed(2), bar.x + 5, bar.y); }); ctx.restore(); } }] });
+		if (H.length) grafico(id + 'c', { type: 'bar', data: { labels: H.map(function (f) { return f[0]; }), datasets: [
+				{ type: 'line', label: 'Índice ajustado por PIB per cápita', data: H.map(function (f) { return f[2]; }), borderColor: VINO, backgroundColor: VINO, borderWidth: 2, pointRadius: 2.5, order: 0 },
+				{ label: 'Índice Big Mac', data: H.map(function (f) { return f[1]; }), backgroundColor: H.map(function (f) { return f[1] >= 0 ? 'rgba(0, 67, 80, 0.75)' : 'rgba(110, 92, 136, 0.65)'; }), borderWidth: 0, order: 1 }] },
+			options: { maintainAspectRatio: false, plugins: { title: titulo('Costa Rica: sobrevaluación (+) o subvaluación (−) del colón'), legend: { position: 'bottom', labels: { boxWidth: 14, font: { size: 12 } } },
+					tooltip: { callbacks: { label: function (it) { return it.dataset.label + ': ' + (it.raw > 0 ? '+' : '') + it.raw.toFixed(1) + '%'; } } } },
+				scales: { x: { ticks: { autoSkip: false, maxRotation: 0, callback: function (val) { var y = H[val][0].slice(0, 4); return (val === 0 || H[val - 1][0].slice(0, 4) !== y) && +y % 4 === 0 ? y : ''; } }, grid: { display: false } },
+					y: { ticks: { callback: function (val) { return (val > 0 ? '+' : '') + val + '%'; } }, grid: { color: function (c) { return c.tick.value === 0 ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.08)'; } } } } } });
 	} };
 
 	// ---------- Arranque ----------
