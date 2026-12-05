@@ -2,7 +2,7 @@
 const d = require('docx');
 const C = { navy: '1F345C', vino: '7A1828', mor: '6E5C88', gris: '8A8A8A', claro: 'C9C9C9', texto: '3D4650', linea: 'D5D5D5' };
 const SERIF = 'Playfair Display', SANS = 'Karla';
-const t = (text, o = {}) => new d.TextRun({ text, font: SANS, size: 22, color: C.texto, ...o });
+const t = (text, o = {}) => new d.TextRun({ text: String(text).replace(/(\d) (?=\d{3}\b)/g, '$1\u00A0'), font: SANS, size: 22, color: C.texto, ...o });
 // Une las dos últimas palabras de un párrafo con un espacio duro (evita una palabra sola en la última línea)
 function amarrar(partes) {
   const a = (Array.isArray(partes) ? partes : [partes]).slice();
@@ -16,10 +16,10 @@ function parrafo(partes, o = {}) {
   const children = amarrar(partes).map(p => typeof p === 'string' ? t(p) : p);
   return new d.Paragraph({ children, widowControl: true, spacing: { after: 140, line: 320 }, alignment: d.AlignmentType.JUSTIFIED, ...o });
 }
-function seccion(num, titulo) {
-  return new d.Paragraph({ keepNext: true, spacing: { before: 320, after: 140 },
+function seccion(num, titulo, nuevaPagina = false) {
+  return new d.Paragraph({ keepNext: true, pageBreakBefore: nuevaPagina, spacing: { before: 320, after: 140 },
     border: { bottom: { style: d.BorderStyle.SINGLE, size: 4, color: C.linea, space: 4 } },
-    children: [new d.TextRun({ text: num + '   ', font: SERIF, size: 34, color: C.claro }), new d.TextRun({ text: titulo, font: SERIF, size: 30, color: '222222' })] });
+    children: [...(num ? [new d.TextRun({ text: num + '   ', font: SERIF, size: 34, color: C.claro })] : []), new d.TextRun({ text: titulo, font: SERIF, size: 30, color: '222222' })] });
 }
 function subtitulo(texto) {
   return new d.Paragraph({ keepNext: true, spacing: { before: 200, after: 80 }, children: [new d.TextRun({ text: texto, font: SERIF, size: 24, color: '222222' })] });
@@ -64,6 +64,32 @@ function resumen(titulo, filas, fuente) {
     new d.Table({ width: { size: 8800, type: d.WidthType.DXA }, columnWidths: [6200, 2600], alignment: d.AlignmentType.CENTER, rows: filas.map(fila) }),
     new d.Paragraph({ spacing: { before: 60, after: 200 }, children: [t(fuente, { size: 16, color: C.gris })] })];
 }
+
+// Recuadro (como los de la página): una celda con fondo suave y borde izquierdo de color
+function caja(hijos, o = {}) {
+  // hijos: párrafos o grupos (arreglos) de párrafos; cada grupo va en su propia fila para que el recuadro pueda partirse entre páginas
+  const nada = { style: d.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+  const grupos = hijos.map(h => Array.isArray(h) ? h : [h]);
+  return new d.Table({ width: { size: 9360, type: d.WidthType.DXA }, columnWidths: [9360], alignment: d.AlignmentType.CENTER,
+    rows: grupos.map((g, k) => new d.TableRow({ cantSplit: !!o.junto, children: [new d.TableCell({ width: { size: 9360, type: d.WidthType.DXA },
+      borders: { top: nada, bottom: nada, right: nada, left: { style: d.BorderStyle.SINGLE, size: 18, color: o.color || C.mor } },
+      shading: { type: d.ShadingType.CLEAR, fill: o.fondo || 'F6F5F9', color: 'auto' },
+      margins: { top: k === 0 ? 140 : 0, bottom: k === grupos.length - 1 ? 120 : 0, left: 220, right: 220 }, children: g })] })) });
+}
+function etiqueta(texto) { return new d.Paragraph({ spacing: { after: 80 }, children: [t(texto.toUpperCase(), { size: 15, bold: true, color: C.mor, characterSpacing: 30 })] }); }
+const separa = (pts = 160) => new d.Paragraph({ spacing: { before: 0, after: pts }, children: [] });
+function recuadro(titulo, hijos) { const h = hijos.slice(); h[0] = [etiqueta(titulo)].concat(h[0]); return [separa(60), caja(h), separa(200)]; }
+// Pregunta con su respuesta debajo, en gris
+function pregunta(num, texto, respuesta) {
+  return [caja([[
+    new d.Paragraph({ keepNext: true, spacing: { after: 100, line: 300 }, alignment: d.AlignmentType.JUSTIFIED, children: [t(num + '. ', { bold: true, color: C.mor }), ...amarrar([texto]).map(x => t(x))] }),
+    new d.Paragraph({ spacing: { line: 290 }, alignment: d.AlignmentType.JUSTIFIED, children: [t('Respuesta. ', { size: 20, bold: true, color: '9A9A9A' }), ...amarrar([respuesta]).map(x => t(x, { size: 20, color: '7F858C' }))] })]],
+    { junto: true, fondo: 'F8F8F8', color: C.claro }), separa(140)];
+}
+// Referencias con el mismo formato de sección (sin número)
+function referencias(lista) {
+  return [seccion('', 'Referencias'), ...lista.map(([a, r]) => new d.Paragraph({ spacing: { after: 90 }, indent: { left: 360, hanging: 360 }, children: [t(a, { bold: true, size: 19 }), t(r, { size: 19 })] }))];
+}
 function saltoPagina() { return new d.Paragraph({ children: [new d.PageBreak()] }); }
 function documento({ titulo, fecha, cuerpo, notas = {} }) {
   const cab = new d.Header({ children: [new d.Paragraph({ border: { bottom: { style: d.BorderStyle.SINGLE, size: 4, color: C.linea, space: 4 } },
@@ -86,4 +112,4 @@ function documento({ titulo, fecha, cuerpo, notas = {} }) {
     sections: [{ properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1300, bottom: 1200, left: 1440, right: 1440 } } },
       headers: { default: cab }, footers: { default: pie }, children: portada.concat(cuerpo) }] });
 }
-module.exports = { d, C, SERIF, SANS, t, amarrar, resumen, saltoPagina, parrafo, seccion, subtitulo, vinetas, ecuacion, mr, frac, figura, tabla, documento };
+module.exports = { caja, etiqueta, recuadro, pregunta, referencias, d, C, SERIF, SANS, t, amarrar, resumen, saltoPagina, parrafo, seccion, subtitulo, vinetas, ecuacion, mr, frac, figura, tabla, documento };

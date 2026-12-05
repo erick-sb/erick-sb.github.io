@@ -2,7 +2,7 @@
 // Uso: node nota_bigmac.js datos.json g1.png g2.png salida.docx
 const fs = require('fs');
 const E = require('./estilo.js');
-const { d, C, t, parrafo, seccion, subtitulo, vinetas, ecuacion, figura, resumen, saltoPagina } = E;
+const { d, C, t, parrafo, seccion, subtitulo, vinetas, ecuacion, figura, resumen, pregunta, referencias } = E;
 const [, , rutaDatos, g1, g2, salida] = process.argv;
 const D = JSON.parse(fs.readFileSync(rutaDatos, 'utf8'));
 const n = (v, k = 2) => v.toFixed(k).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -74,23 +74,17 @@ const cuerpo = [
     [b('Para comparar niveles de vida. '), 'El Banco Mundial y el FMI convierten el PIB de los países con tipos de cambio de PPA, calculados con canastas mucho más amplias que una hamburguesa, para comparar el poder de compra real de los ingresos. Por eso el PIB per cápita de Costa Rica "en PPA" es mucho mayor que en dólares corrientes.'],
     [b('Como señal de alerta. '), 'Una moneda muy sobrevaluada durante mucho tiempo puede afectar la competitividad de las exportaciones y del turismo, y una muy subvaluada, encarecer las importaciones y alimentar la inflación.']]),
 
-  saltoPagina(),
-  seccion('08', 'Para practicar'),
-  new d.Paragraph({ numbering: { reference: 'num', level: 0 }, spacing: { after: 100, line: 300 }, children: [t('Con los precios de la tabla de la sección 03, suponga que el tipo de cambio de mercado fuera de ₡550 por dólar. ¿El colón estaría sobrevaluado o subvaluado según el índice? ¿En qué porcentaje?')] }),
-  new d.Paragraph({ numbering: { reference: 'num', level: 0 }, spacing: { after: 100, line: 300 }, children: [t('Durante un año, la inflación es de 1% en Costa Rica y de 3% en Estados Unidos. ¿Qué predice la PPA relativa para el tipo de cambio? ¿Se apreciaría o se depreciaría el colón?')] }),
-  new d.Paragraph({ numbering: { reference: 'num', level: 0 }, spacing: { after: 160, line: 300 }, children: [t('Un corte de pelo cuesta mucho menos en India que en Suiza, aun convertido a la misma moneda. ¿Contradice eso la ley de un solo precio? Explique.')] }),
-  new d.Paragraph({ spacing: { before: 120, after: 80 }, children: [t('Respuestas', { bold: true, color: C.mor })] }),
-  parrafo([b('1. '), 'El tipo de cambio de PPA es ' + col(D.ppa) + '. Como 550 está por encima, el colón estaría subvaluado: ' + n(D.ppa) + ' / 550 − 1 = ' + n((D.ppa / 550 - 1) * 100, 1) + '%, es decir, una subvaluación de ' + n(Math.abs((D.ppa / 550 - 1) * 100), 1) + '%.'], { spacing: { after: 80, line: 300 } }),
-  parrafo([b('2. '), 'El tipo de cambio debería bajar alrededor de 2% (1% − 3% = −2%): el colón se apreciaría.'], { spacing: { after: 80, line: 300 } }),
-  parrafo([b('3. '), 'No, porque un corte de pelo no se puede comerciar entre países: nadie puede comprarlo en India y venderlo en Suiza. La ley de un solo precio solo se sostiene cuando el arbitraje es posible.'], { spacing: { after: 200, line: 300 } }),
+  seccion('08', 'Para practicar', true),
+  ...pregunta(1, 'Con los precios de la tabla de la sección 03, suponga que el tipo de cambio de mercado fuera de ₡550 por dólar. ¿El colón estaría sobrevaluado o subvaluado según el índice? ¿En qué porcentaje?', 'El tipo de cambio de PPA es ' + col(D.ppa) + '. Como 550 está por encima, el colón estaría subvaluado: ' + n(D.ppa) + ' / 550 − 1 = ' + n((D.ppa / 550 - 1) * 100, 1) + '%, es decir, una subvaluación de ' + n(Math.abs((D.ppa / 550 - 1) * 100), 1) + '%.'),
+  ...pregunta(2, 'Durante un año, la inflación es de 1% en Costa Rica y de 3% en Estados Unidos. ¿Qué predice la PPA relativa para el tipo de cambio? ¿Se apreciaría o se depreciaría el colón?', 'El tipo de cambio debería bajar alrededor de 2% (1% − 3% = −2%): el colón se apreciaría.'),
+  ...pregunta(3, 'Un corte de pelo cuesta mucho menos en India que en Suiza, aun convertido a la misma moneda. ¿Contradice eso la ley de un solo precio? Explique.', 'No, porque un corte de pelo no se puede comerciar entre países: nadie puede comprarlo en India y venderlo en Suiza. La ley de un solo precio solo se sostiene cuando el arbitraje es posible.'),
 
-  new d.Paragraph({ spacing: { before: 300, after: 120 }, border: { top: { style: d.BorderStyle.SINGLE, size: 4, color: C.linea, space: 8 } }, children: [new d.TextRun({ text: 'Referencias', font: E.SERIF, size: 26, color: '222222' })] }),
-  ...[
+  ...referencias([
     ['Balassa, B. (1964). ', 'The purchasing-power parity doctrine: a reappraisal. Journal of Political Economy, 72(6), 584-596.'],
     ['Mankiw, N. G. (2017). ', 'Principios de economía (7.ª ed.). Cengage Learning. Capítulo 31.'],
     ['Rogoff, K. (1996). ', 'The purchasing power parity puzzle. Journal of Economic Literature, 34(2), 647-668.'],
     ['The Economist (2026). ', 'The Big Mac index. https://www.economist.com/big-mac-index. Datos: github.com/TheEconomist/big-mac-data.']
-  ].map(([a, r]) => new d.Paragraph({ spacing: { after: 80 }, indent: { left: 360, hanging: 360 }, children: [t(a, { bold: true, size: 19 }), t(r, { size: 19 })] })),
+  ]),
 ];
 
 const notas = {
