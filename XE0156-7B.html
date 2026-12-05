@@ -39,7 +39,7 @@
 	<!-- Magnific Popup -->
 	<link rel="stylesheet" href="css/magnific-popup.css">
 
-	<link rel="stylesheet" href="css/style.css?v=53">
+	<link rel="stylesheet" href="css/style.css?v=54">
 
 
 	<!-- Modernizr JS -->
@@ -494,14 +494,14 @@
 								// Big Mac
 								var BM = D.bigmac, us = num(g.bigmac_us_usd);
 								new Chart(document.getElementById('bigmacChart').getContext('2d'), {
-									type: 'bar', data: { labels: BM.map(function (f) { return f[0]; }), datasets: [{ data: BM.map(function (f) { return f[1]; }), backgroundColor: BM.map(function (f) { return f[0] === 'Costa Rica' ? VINO : (f[0] === 'Estados Unidos' ? NAVY : 'rgba(31, 52, 92, 0.3)'); }), borderWidth: 0 }] },
+									type: 'bar', data: { labels: BM.map(function (f) { return f[0]; }), datasets: [{ data: BM.map(function (f) { return f[1]; }), backgroundColor: BM.map(function (f) { return f[0] === 'Costa Rica' ? '#A8606F' : (f[0] === 'Estados Unidos' ? '#5E7395' : '#E2E5E9'); }), borderWidth: 0 }] },
 									options: { indexAxis: 'y', maintainAspectRatio: false,
 										plugins: { title: titulo('Precio de una Big Mac en dólares (' + g.bigmac_fecha + ')'), legend: { display: false }, tooltip: { callbacks: { label: function (it) { return '$' + it.raw.toFixed(2); } } } },
 										scales: { x: { beginAtZero: true, suggestedMax: 10, ticks: { callback: function (val) { return '$' + val; } } }, y: { ticks: { font: function (c) { var t = BM[c.index] && BM[c.index][0]; return { size: 12, weight: (t === 'Costa Rica' || t === 'Estados Unidos') ? 'bold' : 'normal' }; } } } } },
 									plugins: [{ id: 'bmLbl', afterDatasetsDraw: function (c) { var x = c.scales.x, y = c.scales.y, ctx = c.ctx; ctx.save();
-										ctx.setLineDash([5, 4]); ctx.strokeStyle = NAVY; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x.getPixelForValue(us), y.top); ctx.lineTo(x.getPixelForValue(us), y.bottom); ctx.stroke(); ctx.setLineDash([]);
+										ctx.setLineDash([5, 4]); ctx.strokeStyle = '#5E7395'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x.getPixelForValue(us), y.top); ctx.lineTo(x.getPixelForValue(us), y.bottom); ctx.stroke(); ctx.setLineDash([]);
 										ctx.font = '11px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-										c.getDatasetMeta(0).data.forEach(function (bar, j) { ctx.fillStyle = BM[j][0] === 'Costa Rica' ? VINO : '#23394a'; ctx.fillText('$' + BM[j][1].toFixed(2), bar.x + 5, bar.y); });
+										c.getDatasetMeta(0).data.forEach(function (bar, j) { ctx.fillStyle = BM[j][0] === 'Costa Rica' ? '#8A4A57' : '#444'; ctx.fillText('$' + BM[j][1].toFixed(2), bar.x + 5, bar.y); });
 										ctx.restore(); } }]
 								});
 								// Big Mac en el tiempo

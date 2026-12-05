@@ -2123,3 +2123,5 @@ body.visor-sin-scroll { overflow: hidden; }
 #colorlib-main-nav ul.nav-ed a.activo, #colorlib-main-nav ul.nav-ed li.activo a { color: #6E5C88; font-weight: 600; }
 #colorlib-main-nav ul.nav-ed a.activo .nav-cod { color: #6E5C88; }
 @media screen and (max-width: 768px) { #colorlib-main-nav ul.nav-ed { padding-top: 10px; } #colorlib-main-nav ul.nav-ed .nav-cuerpo a { font-size: 14px; } }
+#colorlib-work .ipm-def { font-size: 13px; line-height: 1.6; margin: 0 0 10px; padding: 8px 12px; background: #F8FAFB; border-left: 2px solid #D3DCE4; color: #555; }
+#colorlib-work .ipm-def:empty { display: none; }
