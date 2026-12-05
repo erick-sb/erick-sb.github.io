@@ -13,8 +13,8 @@ const fn = k => new d.FootnoteReferenceRun(k);
 
 // ---------- Cuadros ----------
 function cuadro(titulo, tablaObj, fuente) {
-  return [new d.Paragraph({ keepNext: true, spacing: { before: 200, after: 80 }, children: [t(titulo, { size: 20, bold: true, color: C.navy })] }),
-    tablaObj, new d.Paragraph({ spacing: { before: 60, after: 200 }, children: [t(fuente, { size: 16, color: C.gris })] })];
+  return [new d.Paragraph({ keepNext: true, spacing: { before: 340, after: 80 }, children: [t(titulo, { size: 20, bold: true, color: C.navy })] }),
+    tablaObj, new d.Paragraph({ spacing: { before: 60, after: 320 }, children: [t(fuente, { size: 16, color: C.gris })] })];
 }
 // Cuadro de indicadores del IPM (definiciones del INEC)
 const IND = [

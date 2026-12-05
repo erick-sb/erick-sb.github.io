@@ -9,7 +9,7 @@ import openpyxl
 wb=openpyxl.load_workbook('/home/claude/erick-sb.github.io/datos/7B-datos.xlsx',data_only=True)
 bm=[(r[0],r[1]) for r in wb['BigMac'].iter_rows(min_row=2,values_only=True) if r[0] and isinstance(r[1],(int,float))]
 us=[v for n,v in bm if n=='Estados Unidos'][0]
-fig,ax=plt.subplots(figsize=(6.3,3.9),dpi=200)
+fig,ax=plt.subplots(figsize=(6.3,3.9),dpi=400)
 cols=['#A8606F' if n=='Costa Rica' else ('#5E7395' if n=='Estados Unidos' else '#E2E5E9') for n,v in bm]
 ax.barh([n for n,v in bm],[v for n,v in bm],color=cols,height=0.62)
 for i,(n,v) in enumerate(bm): ax.text(v+0.08,i,f'{v:.2f}',va='center',fontsize=9,color='#8A4A57' if n=='Costa Rica' else '#444')
@@ -23,7 +23,7 @@ a={x['date']:x for x in csv.DictReader(open('/tmp/bm/adj.csv')) if x['iso_a3']==
 import datetime as dt
 d=[dt.date.fromisoformat(x['date']) for x in r]; v=[float(x['USD'])*100 for x in r]
 da=[dt.date.fromisoformat(k) for k in sorted(a)]; va=[float(a[k]['USD'])*100 for k in sorted(a)]
-fig,ax=plt.subplots(figsize=(6.3,3.4),dpi=200)
+fig,ax=plt.subplots(figsize=(6.3,3.4),dpi=400)
 ax.bar(d,v,width=120,color=[TURQ if x>=0 else MOR for x in v],alpha=0.85,label='Índice Big Mac')
 ax.plot(da,va,color=VINO,lw=1.8,marker='o',ms=3,label='Índice ajustado por PIB per cápita')
 ax.axhline(0,color='#555',lw=0.8)

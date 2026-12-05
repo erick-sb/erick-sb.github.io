@@ -40,9 +40,9 @@ const frac = (n, m) => new d.MathFraction({ numerator: n, denominator: m });
 function figura(ruta, ancho, alto, titulo, fuente) {
   const fs = require('fs');
   return [
-    new d.Paragraph({ keepNext: true, spacing: { before: 200, after: 60 }, children: [new d.TextRun({ text: titulo, font: SANS, size: 20, bold: true, color: C.navy })] }),
+    new d.Paragraph({ keepNext: true, spacing: { before: 340, after: 80 }, children: [new d.TextRun({ text: titulo, font: SANS, size: 20, bold: true, color: C.navy })] }),
     new d.Paragraph({ keepNext: true, alignment: d.AlignmentType.CENTER, children: [new d.ImageRun({ type: 'png', data: fs.readFileSync(ruta), transformation: { width: ancho, height: alto } })] }),
-    new d.Paragraph({ spacing: { after: 200 }, children: [new d.TextRun({ text: fuente, font: SANS, size: 16, color: C.gris })] })];
+    new d.Paragraph({ spacing: { before: 40, after: 320 }, children: [new d.TextRun({ text: fuente, font: SANS, size: 16, color: C.gris })] })];
 }
 function tabla(filas, anchos) {
   const borde = { style: d.BorderStyle.SINGLE, size: 4, color: C.linea }, nada = { style: d.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
@@ -50,7 +50,7 @@ function tabla(filas, anchos) {
   return new d.Table({ width: { size: total, type: d.WidthType.DXA }, columnWidths: anchos, alignment: d.AlignmentType.CENTER,
     rows: filas.map((f, i) => new d.TableRow({ children: f.map((c, j) => new d.TableCell({ width: { size: anchos[j], type: d.WidthType.DXA },
       borders: { top: i === 0 ? borde : nada, bottom: borde, left: nada, right: nada }, margins: { top: 70, bottom: 70, left: 100, right: 100 },
-      children: [new d.Paragraph({ alignment: j === 0 ? d.AlignmentType.LEFT : d.AlignmentType.RIGHT,
+      children: [new d.Paragraph({ keepNext: true, alignment: j === 0 ? d.AlignmentType.LEFT : d.AlignmentType.RIGHT,
         children: [new d.TextRun({ text: c, font: SANS, size: 20, bold: i === 0, color: i === 0 ? C.navy : C.texto })] })] })) })) });
 }
 function resumen(titulo, filas, fuente) {
@@ -60,9 +60,9 @@ function resumen(titulo, filas, fuente) {
       children: [new d.Paragraph({ children: [t(f[0], { size: 21, bold: !!f[3] }), ...(f[2] ? [new d.FootnoteReferenceRun(f[2])] : [])] })] }),
     new d.TableCell({ width: { size: 2600, type: d.WidthType.DXA }, borders: { top: k === 0 ? borde : nada, bottom: borde, left: nada, right: nada }, margins: { top: 90, bottom: 90, left: 100, right: 60 },
       children: [new d.Paragraph({ alignment: d.AlignmentType.RIGHT, children: [t(f[1], { size: 21, bold: !!f[3], color: f[3] ? C.navy : C.texto })] })] })] });
-  return [new d.Paragraph({ keepNext: true, spacing: { before: 200, after: 80 }, children: [t(titulo, { size: 20, bold: true, color: C.navy })] }),
+  return [new d.Paragraph({ keepNext: true, spacing: { before: 340, after: 80 }, children: [t(titulo, { size: 20, bold: true, color: C.navy })] }),
     new d.Table({ width: { size: 8800, type: d.WidthType.DXA }, columnWidths: [6200, 2600], alignment: d.AlignmentType.CENTER, rows: filas.map(fila) }),
-    new d.Paragraph({ spacing: { before: 60, after: 200 }, children: [t(fuente, { size: 16, color: C.gris })] })];
+    new d.Paragraph({ spacing: { before: 60, after: 320 }, children: [t(fuente, { size: 16, color: C.gris })] })];
 }
 
 // Recuadro (como los de la página): una celda con fondo suave y borde izquierdo de color
@@ -72,8 +72,8 @@ function caja(hijos, o = {}) {
   const grupos = hijos.map(h => Array.isArray(h) ? h : [h]);
   return new d.Table({ width: { size: 9360, type: d.WidthType.DXA }, columnWidths: [9360], alignment: d.AlignmentType.CENTER,
     rows: grupos.map((g, k) => new d.TableRow({ cantSplit: !!o.junto, children: [new d.TableCell({ width: { size: 9360, type: d.WidthType.DXA },
-      borders: { top: nada, bottom: nada, right: nada, left: { style: d.BorderStyle.SINGLE, size: 10, color: o.color || 'A9B6C8' } },
-      shading: { type: d.ShadingType.CLEAR, fill: o.fondo || 'F2F6F7', color: 'auto' },
+      borders: { top: nada, bottom: nada, right: nada, left: { style: d.BorderStyle.SINGLE, size: 10, color: o.color || 'D3DCE4' } },
+      shading: { type: d.ShadingType.CLEAR, fill: o.fondo || 'F8FAFB', color: 'auto' },
       margins: { top: k === 0 ? (o.junto ? 110 : 140) : 0, bottom: k === grupos.length - 1 ? (o.junto ? 90 : 120) : 0, left: 220, right: 220 }, children: g })] })) });
 }
 function etiqueta(texto) { return new d.Paragraph({ spacing: { after: 80 }, children: [t(texto.toUpperCase(), { size: 15, bold: true, color: C.navy, characterSpacing: 30 })] }); }
