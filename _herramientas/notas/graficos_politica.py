@@ -1,5 +1,5 @@
 # Gráficos de la nota técnica de política monetaria. Uso: python3 graficos_politica.py datos.json carpeta_salida
-import json, sys, matplotlib
+import json, sys, matplotlib, matplotlib.ticker
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
@@ -19,28 +19,40 @@ for (a, b, n, d), c in zip(tramos, cols):
     ax.barh(1, b - a, left=a, height=0.42, color=c, edgecolor='white', lw=1.5)
     ax.text((a + b) / 2, 1, n, ha='center', va='center', fontsize=7.6, color='white' if c == MED else NAVY, weight='bold')
     ax.text((a + b) / 2, 0.72, d, ha='center', va='top', fontsize=6.8, color='#555', linespacing=1.15)
-ax.barh(1.62, 2027 - 2018, left=2018, height=0.3, color=NAVY)
-ax.text(2022.5, 1.62, 'Metas de inflación', ha='center', va='center', fontsize=7.6, color='white', weight='bold')
-ax.text(2017.6, 1.62, 'Régimen monetario', ha='right', va='center', fontsize=7, color=NAVY)
+for a, b, n, c, tc in [(1984, 2006.8, 'Ancla cambiaria y agregados monetarios', MUYCLARO, NAVY), (2006.8, 2018, 'Transición', CLARO, NAVY), (2018, 2027, 'Metas de inflación', NAVY, 'white')]:
+    ax.barh(1.62, b - a, left=a, height=0.3, color=c, edgecolor='white', lw=1.5)
+    ax.text((a + b) / 2, 1.62, n, ha='center', va='center', fontsize=7.2, color=tc, weight='bold')
+ax.text(1983.6, 1.62, 'Régimen\nmonetario', ha='right', va='center', fontsize=7, color=NAVY, linespacing=1.1)
 ax.text(1983.6, 1, 'Régimen\ncambiario', ha='right', va='center', fontsize=7, color=NAVY, linespacing=1.1)
-for y in [1984, 2006.8, 2015.1, 2018]:
-    ax.text(y, 1.27 if y != 2018 else 1.83, {1984: '1984', 2006.8: 'oct. 2006', 2015.1: 'feb. 2015', 2018: '2018'}[y], ha='center', va='bottom', fontsize=7, color='#333')
+for y in [1984, 2006.8, 2015.1]:
+    ax.text(y, 1.25, {1984: '1984', 2006.8: 'oct. 2006', 2015.1: 'feb. 2015'}[y], ha='center', va='bottom', fontsize=7, color='#333')
+ax.text(2018, 1.8, '2018', ha='center', va='bottom', fontsize=7, color='#333')
 ax.set_xlim(1975, 2027.5); ax.set_ylim(0.1, 2.0); ax.axis('off')
 plt.tight_layout(pad=0.2); plt.savefig(OUT + '/g1.png'); plt.close()
 
-# ---------- Gráfico 2: el corredor de tasas ----------
+# ---------- Gráfico 2: el corredor de tasas (ilustrativo) ----------
+import numpy as np
 tpm, fpc, fpd = float(g['tpm_actual']), float(g['facilidad_credito']), float(g['facilidad_deposito'])
-fig, ax = plt.subplots(figsize=(6.4, 2.0), dpi=400)
-ax.axhspan(fpd, fpc, color=MUYCLARO)
-ax.axhline(fpc, color=MED, lw=1.4); ax.axhline(fpd, color=MED, lw=1.4); ax.axhline(tpm, color=NAVY, lw=2.2)
-fmt = lambda v: f'{v:.2f}%'
-ax.text(0.01, fpc + 0.06, 'Facilidad permanente de crédito (techo): ' + fmt(fpc), transform=ax.get_yaxis_transform(), fontsize=8, color=MED, va='bottom')
-ax.text(0.01, tpm + 0.06, 'Tasa de política monetaria: ' + fmt(tpm), transform=ax.get_yaxis_transform(), fontsize=8.5, color=NAVY, va='bottom', weight='bold')
-ax.text(0.01, fpd - 0.06, 'Facilidad permanente de depósito (piso): ' + fmt(fpd), transform=ax.get_yaxis_transform(), fontsize=8, color=MED, va='top')
-ax.text(0.99, (tpm + fpc) / 2, 'Si a un banco le falta liquidez,\nla pide aquí al BCCR', transform=ax.get_yaxis_transform(), ha='right', va='center', fontsize=7, color='#555', linespacing=1.1)
-ax.text(0.99, (tpm + fpd) / 2, 'Si le sobra, la deposita aquí\nen el BCCR', transform=ax.get_yaxis_transform(), ha='right', va='center', fontsize=7, color='#555', linespacing=1.1)
-ax.set_ylim(fpd - 0.55, fpc + 0.45); ax.set_xlim(0, 1); ax.axis('off')
-plt.tight_layout(pad=0.2); plt.savefig(OUT + '/g2.png'); plt.close()
+arriba, abajo = fpc - tpm, tpm - fpd
+dias = np.arange(0, 61); sube = 30; nueva = tpm + 0.5
+T = np.where(dias < sube, tpm, nueva)
+rng = np.random.default_rng(7); e = rng.normal(0, 0.05, len(dias)); ruido = np.zeros(len(dias))
+for k in range(1, len(dias)): ruido[k] = 0.6 * ruido[k - 1] + e[k]
+mil = T + np.clip(ruido, -abajo * 0.8, arriba * 0.8)
+fig, ax = plt.subplots(figsize=(6.4, 2.7), dpi=400)
+ax.fill_between(dias, T - abajo, T + arriba, step='post', color=MUYCLARO, lw=0)
+ax.step(dias, T + arriba, where='post', color=MED, lw=1.1); ax.step(dias, T - abajo, where='post', color=MED, lw=1.1)
+ax.step(dias, T, where='post', color=NAVY, lw=2)
+ax.plot(dias, mil, color=VINO, lw=1.1)
+ax.text(1, tpm + arriba + 0.05, 'Techo: facilidad de crédito (TPM + ' + f'{arriba:.2f}'.rstrip('0').rstrip('.') + ')', fontsize=7.5, color=MED, va='bottom')
+ax.text(1, tpm - abajo - 0.05, 'Piso: facilidad de depósito (TPM − ' + f'{abajo:.2f}'.rstrip('0').rstrip('.') + ')', fontsize=7.5, color=MED, va='top')
+ax.text(sube + 1, nueva + 0.08, 'TPM', fontsize=8, color=NAVY, weight='bold', va='bottom')
+ax.text(13, tpm - 0.42, 'Tasa a un día en el MIL', fontsize=7.5, color=VINO)
+ax.annotate('El BCCR sube la TPM\ny todo el corredor\nse desplaza', xy=(sube, nueva + arriba), xytext=(40, nueva + arriba + 0.55), fontsize=7.2, color='#444', ha='left', va='center', linespacing=1.1, arrowprops=dict(arrowstyle='-|>', color='#8A96AA', lw=0.9))
+ax.set_xlim(0, 60); ax.set_ylim(tpm - abajo - 0.55, nueva + arriba + 0.95)
+ax.set_xticks([]); ax.set_xlabel('Días', fontsize=8.5); ax.set_ylabel('Tasa anual (%)', fontsize=8.5)
+ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, p: f'{v:.2f}'))
+plt.tight_layout(pad=0.4); plt.savefig(OUT + '/g2.png'); plt.close()
 
 # ---------- Gráfico 3: el mecanismo de transmisión ----------
 fig, ax = plt.subplots(figsize=(6.6, 2.7), dpi=400); ax.set_xlim(0, 10); ax.set_ylim(0, 4.3); ax.axis('off')
