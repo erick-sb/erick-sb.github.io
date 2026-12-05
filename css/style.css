@@ -2053,3 +2053,22 @@ body.visor-sin-scroll { overflow: hidden; }
 #colorlib-work .indice-editorial .tema-cab .tema-titulo { margin: 0 !important; padding: 0; }
 #colorlib-work .indice-editorial .tema-cab { min-height: 0; }
 #colorlib-work .indice-editorial .tema-num { margin: 0 !important; display: inline-block; }
+/* Índice editorial: una columna con el número en el margen */
+#colorlib-work .indice-editorial { display: block; max-width: 860px; margin: 10px auto 0; }
+#colorlib-work .indice-editorial .tema-bloque { display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 20px; padding: 28px 0; border-top: 1px solid rgba(0, 0, 0, 0.15); margin: 0; }
+#colorlib-work .indice-editorial .tema-bloque:first-child { border-top: 0; padding-top: 0; }
+#colorlib-work .indice-editorial .tema-cab { display: contents; }
+#colorlib-work .indice-editorial .tema-num { grid-column: 1; grid-row: 1 / span 2; font-size: 60px; line-height: 0.85; color: #d0d0d0; }
+#colorlib-work .indice-editorial .tema-cab .tema-titulo { grid-column: 2; grid-row: 1; font-size: 23px; margin: 0 0 16px !important; }
+#colorlib-work .indice-editorial .clases-grid { grid-column: 2; grid-row: 2; }
+#colorlib-work .indice-editorial .clase-card, #colorlib-work .indice-editorial .clase-card:hover { margin: 0 0 16px; }
+#colorlib-work .indice-editorial .clase-card:last-child { margin-bottom: 0; }
+#colorlib-work .indice-editorial .tema-repaso .clases-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 30px; }
+@media (max-width: 768px) {
+  #colorlib-work .indice-editorial .tema-bloque { grid-template-columns: 54px minmax(0, 1fr); column-gap: 12px; padding: 24px 0; }
+  #colorlib-work .indice-editorial .tema-num { font-size: 36px; }
+  #colorlib-work .indice-editorial .tema-cab .tema-titulo { font-size: 19px; margin-bottom: 12px !important; }
+  #colorlib-work .indice-editorial .tema-repaso .clases-grid { grid-template-columns: 1fr; }
+  #colorlib-work .indice-editorial .clase-link { grid-template-columns: 32px minmax(0, 1fr); }
+  #colorlib-work .indice-editorial .clase-extra { padding-left: 32px; }
+}
