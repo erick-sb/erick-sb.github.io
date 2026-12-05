@@ -2109,3 +2109,17 @@ body.visor-sin-scroll { overflow: hidden; }
 @media (max-width: 768px) { #colorlib-work .indice-editorial .tema-repaso .repaso-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; } }
 #colorlib-work .indice-editorial .tema-repaso .clase-tit { white-space: nowrap; }
 @media (max-width: 768px) { #colorlib-work .indice-editorial .tema-repaso .clase-link { grid-template-columns: 24px minmax(0, 1fr); } #colorlib-work .indice-editorial .tema-repaso .clase-tit { font-size: 14px; } }
+/* Menú lateral en estilo editorial */
+#colorlib-main-nav { text-align: left; padding: 4.5em 34px 40px 34px; }
+#colorlib-main-nav ul.nav-ed { margin: 0 0 2em; padding: 0; }
+#colorlib-main-nav ul.nav-ed li.nav-top a { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #555; padding: 5px 0; }
+#colorlib-main-nav ul.nav-ed li.nav-top:last-of-type { margin-bottom: 14px; }
+#colorlib-main-nav ul.nav-ed li.nav-grupo { display: grid; grid-template-columns: 38px minmax(0, 1fr); border-top: 1px solid rgba(0, 0, 0, 0.1); padding: 12px 0 8px; }
+#colorlib-main-nav ul.nav-ed .nav-num { font-family: "Playfair Display", Georgia, serif; font-size: 24px; line-height: 1; color: #c9c9c9; margin: 0; }
+#colorlib-main-nav ul.nav-ed .nav-tema { font-family: "Playfair Display", Georgia, serif; font-size: 16px; line-height: 1.3; color: #222; margin: 0 0 6px; }
+#colorlib-main-nav ul.nav-ed .nav-cuerpo a { display: grid; grid-template-columns: 26px minmax(0, 1fr); font-size: 14px; line-height: 1.45; text-transform: none; color: #4a5866; padding: 4px 0; }
+#colorlib-main-nav ul.nav-ed .nav-cod { font-size: 10px; color: #aaa; letter-spacing: 1px; padding-top: 3px; margin: 0; }
+#colorlib-main-nav ul.nav-ed a:hover { color: #6E5C88; }
+#colorlib-main-nav ul.nav-ed a.activo, #colorlib-main-nav ul.nav-ed li.activo a { color: #6E5C88; font-weight: 600; }
+#colorlib-main-nav ul.nav-ed a.activo .nav-cod { color: #6E5C88; }
+@media screen and (max-width: 768px) { #colorlib-main-nav ul.nav-ed { padding-top: 10px; } #colorlib-main-nav ul.nav-ed .nav-cuerpo a { font-size: 14px; } }
