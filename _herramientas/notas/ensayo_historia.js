@@ -73,21 +73,20 @@ const cuerpo = [
     'Bismarck creó los seguros sociales en parte para frenar el socialismo, y la Revolución Rusa empujó reformas laborales en Occidente. ¿Qué papel juegan el conflicto y las alternativas en la evolución del capitalismo?',
     '¿Por qué la Gran Depresión de los treinta y la crisis de 2008 tuvieron consecuencias tan distintas? ¿Qué se había aprendido?',
     'Según la curva del elefante, la segunda globalización tuvo ganadores y perdedores muy distintos. ¿Quiénes ganaron y quiénes perdieron en Costa Rica?',
-    'El trilema de Rodrik dice que no se puede tener a la vez integración económica profunda, soberanía nacional y democracia. ¿A cuál ha renunciado más Costa Rica en las últimas décadas?',
   ].map((q, k) => new d.Paragraph({ spacing: { after: 120, line: 300 }, alignment: d.AlignmentType.JUSTIFIED, indent: { left: 360, hanging: 360 }, children: [t((k + 1) + '.  ', { bold: true, color: C.navy }), ...E.amarrar([q]).map(x => t(x))] })),
 
   ...referencias([
     ['Acemoglu, D. y Robinson, J. (2012). ', 'Por qué fracasan los países. Barcelona: Deusto.'],
     ['Bairoch, P. (1993). ', 'Economics and World History: Myths and Paradoxes. Chicago: University of Chicago Press.'],
-    ['Bolt, J. y van Zanden, J. L. (2020). ', 'Maddison style estimates of the evolution of the world economy: a new 2020 update. Maddison Project Working Paper WP-15.'],
+    ['Bolt, J. y van Zanden, J. L. (2020). ', 'Maddison style estimates of the evolution of the world economy: a new 2020 update. Maddison Project Working Paper WP-15, Universidad de Groningen.'],
     ['Bulmer-Thomas, V. (2014). ', 'The Economic History of Latin America since Independence (3.ª ed.). Cambridge: Cambridge University Press.'],
     ['Chang, H.-J. (2002). ', 'Kicking Away the Ladder: Development Strategy in Historical Perspective. Londres: Anthem Press.'],
     ['Chang, H.-J. (2015). ', 'Economía para el 99% de la población. Barcelona: Debate.'],
     ['Hobsbawm, E. (1995). ', 'Historia del siglo XX. Barcelona: Crítica.'],
     ['Milanovic, B. (2016). ', 'Global Inequality: A New Approach for the Age of Globalization. Cambridge, MA: Harvard University Press.'],
-    ['Molina, I. y Palmer, S. (2007). ', 'Historia de Costa Rica (2.ª ed.). San José: Editorial UCR.'],
+    ['Molina, I. y Palmer, S. (2007). ', 'Historia de Costa Rica: breve, actualizada y con ilustraciones (2.ª ed.). San José: Editorial de la Universidad de Costa Rica.'],
     ['Polanyi, K. (1944). ', 'La gran transformación. Varias ediciones.'],
-    ['Rodrik, D. (2011). ', 'The Globalization Paradox: Democracy and the Future of the World Economy. Nueva York: W. W. Norton.']]),
+    ['Rodrik, D. (2011). ', 'The Globalization Paradox: Democracy and the Future of the World Economy. Nueva York: W. W. Norton.']], 'Bibliografía'),
 ];
 
 d.Packer.toBuffer(E.documento({ titulo: 'Historia del capitalismo y la globalización', fecha: 'diciembre de 2026', cuerpo, notas, etiqueta: 'LECTURA COMPLEMENTARIA' })).then(buf => { fs.writeFileSync(salida, buf); console.log('ok', salida); });

@@ -87,8 +87,8 @@ function pregunta(num, texto, respuesta) {
     { junto: true, fondo: 'F8F8F8', color: 'D2D2D2' }), separa(90)];
 }
 // Referencias con el mismo formato de sección (sin número)
-function referencias(lista) {
-  return [seccion('', 'Referencias'), ...lista.map(([a, r]) => new d.Paragraph({ spacing: { after: 90 }, indent: { left: 360, hanging: 360 }, children: [t(a, { bold: true, size: 19 }), t(r, { size: 19 })] }))];
+function referencias(lista, titulo = 'Referencias') {
+  return [seccion('', titulo), ...lista.map(([a, r]) => new d.Paragraph({ spacing: { after: 90 }, indent: { left: 360, hanging: 360 }, children: [t(a, { bold: true, size: 19 }), t(r, { size: 19 })] }))];
 }
 function saltoPagina() { return new d.Paragraph({ children: [new d.PageBreak()] }); }
 function documento({ titulo, fecha, cuerpo, notas = {}, etiqueta = 'NOTA TÉCNICA' }) {
