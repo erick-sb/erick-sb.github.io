@@ -91,10 +91,10 @@ function referencias(lista) {
   return [seccion('', 'Referencias'), ...lista.map(([a, r]) => new d.Paragraph({ spacing: { after: 90 }, indent: { left: 360, hanging: 360 }, children: [t(a, { bold: true, size: 19 }), t(r, { size: 19 })] }))];
 }
 function saltoPagina() { return new d.Paragraph({ children: [new d.PageBreak()] }); }
-function documento({ titulo, fecha, cuerpo, notas = {} }) {
+function documento({ titulo, fecha, cuerpo, notas = {}, etiqueta = 'NOTA TÉCNICA' }) {
   const cab = new d.Header({ children: [new d.Paragraph({ border: { bottom: { style: d.BorderStyle.SINGLE, size: 4, color: C.linea, space: 4 } },
     tabStops: [{ type: d.TabStopType.RIGHT, position: 9360 }],
-    children: [new d.TextRun({ text: 'NOTA TÉCNICA · INTRODUCCIÓN A LA ECONOMÍA', font: SANS, size: 15, color: C.gris, characterSpacing: 30 }),
+    children: [new d.TextRun({ text: etiqueta + ' · INTRODUCCIÓN A LA ECONOMÍA', font: SANS, size: 15, color: C.gris, characterSpacing: 30 }),
       new d.TextRun({ text: '\tUNIVERSIDAD DE COSTA RICA', font: SANS, size: 15, color: C.gris, characterSpacing: 30 })] })] });
   const pie = new d.Footer({ children: [new d.Paragraph({ tabStops: [{ type: d.TabStopType.RIGHT, position: 9360 }],
     children: [new d.TextRun({ text: 'Erick Sequeira-Benavides', font: SANS, size: 16, color: C.gris }), new d.TextRun({ children: ['\t', d.PageNumber.CURRENT], font: SANS, size: 16, color: C.gris })] })] });
