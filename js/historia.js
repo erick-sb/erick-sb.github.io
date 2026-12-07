@@ -1,0 +1,44 @@
+/* Carrera del PIB per cápita (lectura "Historia del capitalismo y la globalización").
+   Datos: Maddison Project Database 2020 (Bolt y van Zanden, 2020), dólares internacionales de 2011.
+   Son datos históricos: si sale una edición nueva, se actualizan a mano aquí. Se usa en XE0156-7A y EC1100-27. */
+(function () {
+	var D = {"Reino Unido": {"1500": 1697, "1600": 1691, "1700": 2412, "1750": 2702, "1800": 3343, "1820": 3306, "1830": 3550, "1840": 4018, "1850": 4332, "1860": 5086, "1870": 5829, "1880": 5997, "1890": 6845, "1900": 7594, "1910": 7718, "1920": 7017, "1930": 8673, "1940": 10928, "1950": 11061, "1960": 13780, "1970": 17162, "1980": 20612, "1990": 26189, "2000": 31946, "2010": 34754, "2018": 38058}, "Estados Unidos": {"1800": 2545, "1820": 2674, "1830": 3039, "1840": 3319, "1850": 3632, "1860": 4402, "1870": 4803, "1880": 6256, "1890": 6665, "1900": 8038, "1910": 9637, "1920": 10153, "1930": 10695, "1940": 12005, "1950": 15240, "1960": 18057, "1970": 23958, "1980": 29611, "1990": 36982, "2000": 45886, "2010": 49267, "2018": 55335}, "Alemania": {"1500": 1827, "1600": 1286, "1700": 1497, "1750": 1674, "1800": 1572, "1820": 1572, "1850": 2276, "1860": 2613, "1870": 2931, "1880": 3174, "1890": 3870, "1900": 4758, "1910": 5337, "1920": 4457, "1930": 6333, "1940": 8612, "1950": 6186, "1960": 12282, "1970": 17277, "1980": 22497, "1990": 25391, "2000": 33367, "2010": 41110, "2018": 46178}, "Japón": {"1600": 1061, "1700": 1073, "1750": 953, "1800": 1317, "1820": 1317, "1850": 1436, "1870": 1580, "1890": 1854, "1900": 2123, "1910": 2317, "1920": 2974, "1930": 3334, "1940": 4882, "1950": 3062, "1960": 6354, "1970": 15484, "1980": 21404, "1990": 29949, "2000": 33211, "2010": 35011, "2018": 38674}, "Corea del Sur": {"1820": 816, "1870": 820, "1920": 1429, "1930": 1637, "1940": 1975, "1950": 998, "1960": 1548, "1970": 2975, "1980": 6064, "1990": 13874, "2000": 23108, "2010": 31538, "2018": 37928}, "China": {"1500": 1207, "1600": 1217, "1700": 1543, "1750": 1061, "1800": 926, "1820": 882, "1830": 846, "1840": 849, "1850": 858, "1870": 945, "1890": 964, "1900": 972, "1930": 1012, "1950": 799, "1960": 1057, "1970": 1398, "1980": 1930, "1990": 2982, "2000": 4730, "2010": 9658, "2018": 13102}, "India": {"1600": 1264, "1700": 1162, "1750": 1068, "1850": 947, "1870": 850, "1890": 931, "1900": 955, "1910": 1111, "1920": 1012, "1930": 1157, "1940": 1093, "1950": 987, "1960": 1200, "1970": 1384, "1980": 1495, "1990": 2087, "2000": 2753, "2010": 4526, "2018": 6806}, "Argentina": {"1800": 1484, "1820": 1591, "1850": 1994, "1860": 2160, "1870": 2340, "1880": 2557, "1890": 3851, "1900": 4583, "1910": 6092, "1920": 5536, "1930": 6503, "1940": 6633, "1950": 7949, "1960": 8861, "1970": 11639, "1980": 13080, "1990": 10254, "2000": 14369, "2010": 18980, "2018": 18556}, "Brasil": {"1800": 867, "1820": 867, "1850": 867, "1860": 991, "1870": 1084, "1880": 1058, "1890": 1084, "1900": 874, "1910": 990, "1920": 1242, "1930": 1350, "1940": 1610, "1950": 2236, "1960": 3398, "1970": 4635, "1980": 8249, "1990": 7842, "2000": 9834, "2010": 14216, "2018": 14034}, "Costa Rica": {"1920": 2589, "1930": 2592, "1940": 2810, "1950": 3129, "1960": 4328, "1970": 5984, "1980": 7828, "1990": 7567, "2000": 9320, "2010": 12032, "2018": 14686}, "México": {"1600": 799, "1700": 1476, "1750": 1296, "1800": 1305, "1820": 1007, "1850": 1054, "1860": 921, "1870": 1046, "1890": 1568, "1900": 1822, "1910": 2240, "1920": 2552, "1930": 2233, "1940": 2560, "1950": 3510, "1960": 4723, "1970": 6873, "1980": 9929, "1990": 9699, "2000": 12613, "2010": 14697, "2018": 16494}, "Chile": {"1800": 853, "1820": 824, "1830": 925, "1840": 1081, "1850": 1352, "1860": 1588, "1870": 1868, "1880": 2418, "1890": 2907, "1900": 3386, "1910": 4485, "1920": 4248, "1930": 4876, "1940": 5177, "1950": 5880, "1960": 6781, "1970": 8195, "1980": 9024, "1990": 10203, "2000": 15212, "2010": 18910, "2018": 22105}};
+	var COL = {"Reino Unido":"#1F345C","Estados Unidos":"#5E7395","Alemania":"#8A96AA","Japón":"#3E8E7E","Corea del Sur":"#6E5C88","China":"#C08A2E","India":"#B9A27A","Argentina":"#4F9BC7","Brasil":"#7FA75A","Costa Rica":"#A8606F","México":"#C46A48","Chile":"#9C7BB0"};
+	var INI = ["Reino Unido", "Estados Unidos", "China", "Corea del Sur", "Argentina", "Costa Rica"];
+	function anios(p) { return Object.keys(D[p]).map(Number).sort(function (a, b) { return a - b; }); }
+	function val(p, y) { var ks = anios(p); if (y < ks[0]) return null; var a = ks[0]; ks.forEach(function (k) { if (k <= y) a = k; }); var i = ks.indexOf(a); if (a === y || i === ks.length - 1) return D[p][a]; var b = ks[i + 1], va = D[p][a], vb = D[p][b]; return Math.exp(Math.log(va) + (Math.log(vb) - Math.log(va)) * (y - a) / (b - a)); }
+	function serie(p, y) { var s = anios(p).filter(function (k) { return k <= y; }).map(function (k) { return { x: k, y: D[p][k] }; }); var v = val(p, y); if (v && !(y in D[p])) s.push({ x: y, y: v }); return s; }
+	function miles(v) { return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+	function montar(el) {
+		if (typeof Chart === 'undefined') return;
+		var sel = INI.slice(), tm = null, id = 'hist' + Math.random().toString(36).slice(2, 7);
+		el.innerHTML = '<div class="hist-chips"></div><div class="hist-lienzo"><canvas id="' + id + '" role="img" aria-label="PIB per cápita de varios países entre 1500 y 2018, escala logarítmica"></canvas></div>' +
+			'<div class="hist-control"><button type="button" class="hist-play" aria-label="Reproducir">▶</button><input type="range" min="1500" max="2018" step="1" value="2018"><span class="hist-anio">2018</span></div>' +
+			'<div class="hist-rank"></div><p class="hist-nota">PIB per cápita en dólares internacionales de 2011 (escala logarítmica). Escoja los países y presione ▶ para ver cómo cambia el orden en el tiempo. Fuente: Maddison Project Database 2020; entre años con dato, la serie se interpola.</p>';
+		var chips = el.querySelector('.hist-chips'), rango = el.querySelector('input'), btn = el.querySelector('.hist-play');
+		Object.keys(D).forEach(function (p) {
+			var b = document.createElement('button'); b.type = 'button'; b.className = 'hist-chip' + (sel.indexOf(p) >= 0 ? ' on' : '');
+			b.innerHTML = '<i style="background:' + COL[p] + '"></i>' + p;
+			b.onclick = function () { var k = sel.indexOf(p); if (k >= 0) sel.splice(k, 1); else sel.push(p); b.classList.toggle('on'); pintar(+rango.value); };
+			chips.appendChild(b);
+		});
+		var ch = new Chart(document.getElementById(id), { type: 'line', data: { datasets: [] }, options: { responsive: true, maintainAspectRatio: false, animation: false, parsing: false,
+			plugins: { legend: { display: false }, tooltip: { enabled: false } }, elements: { point: { radius: 0 } },
+			scales: { x: { type: 'linear', min: 1500, max: 2018, grid: { display: false }, ticks: { stepSize: 100, callback: function (v) { return String(v); } } },
+				y: { type: 'logarithmic', min: 600, max: 60000, grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { callback: function (v) { return [1000, 2000, 5000, 10000, 20000, 50000].indexOf(v) >= 0 ? miles(v) : ''; } } } } } });
+		function pintar(y) {
+			el.querySelector('.hist-anio').textContent = y; rango.value = y;
+			ch.data.datasets = sel.map(function (p) { var s = serie(p, y); return { data: s, borderColor: COL[p], backgroundColor: COL[p], borderWidth: p === 'Costa Rica' ? 2.8 : 1.8, tension: 0.15, pointRadius: s.map(function (_, i) { return i === s.length - 1 ? 4 : 0; }) }; });
+			ch.update();
+			var r = sel.map(function (p) { return [p, val(p, y)]; }).filter(function (x) { return x[1]; }).sort(function (a, b) { return b[1] - a[1]; });
+			var mx = Math.log(60000), mn = Math.log(600);
+			el.querySelector('.hist-rank').innerHTML = r.length ? r.map(function (x, i) { return '<div class="hist-fila"><span class="hist-pos">' + (i + 1) + '</span><span class="hist-pais">' + x[0] + '</span><span class="hist-pista"><span class="hist-barra" style="background:' + COL[x[0]] + ';width:' + Math.max(3, (Math.log(x[1]) - mn) / (mx - mn) * 68) + '%"></span><span class="hist-val">' + miles(x[1]) + '</span></span></div>'; }).join('') : '<p class="hist-nota">Ninguno de los países escogidos tiene datos para ese año.</p>';
+		}
+		function parar() { if (tm) { clearInterval(tm); tm = null; } btn.textContent = '▶'; }
+		btn.onclick = function () { if (tm) { parar(); return; } var y = +rango.value; if (y >= 2018) y = 1500; btn.textContent = '❚❚'; tm = setInterval(function () { y += y < 1800 ? 10 : 2; if (y >= 2018) { y = 2018; parar(); } pintar(y); }, 60); };
+		rango.oninput = function () { parar(); pintar(+rango.value); };
+		pintar(2018);
+	}
+	function iniciar() { document.querySelectorAll('[data-historia]').forEach(montar); }
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();

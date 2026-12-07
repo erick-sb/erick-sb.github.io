@@ -79,13 +79,13 @@ const cuerpo = [
   ...referencias([
     ['Acemoglu, D. y Robinson, J. (2012). ', 'Por qué fracasan los países. Barcelona: Deusto.'],
     ['Bairoch, P. (1993). ', 'Economics and World History: Myths and Paradoxes. Chicago: University of Chicago Press.'],
-    ['Bolt, J. y van Zanden, J. L. (2020). ', 'Maddison style estimates of the evolution of the world economy: a new 2020 update. Maddison Project Working Paper WP-15, Universidad de Groningen.'],
+    ['Bolt, J. y van Zanden, J. L. (2020). ', 'Maddison style estimates of the evolution of the world economy: a new 2020 update. Maddison Project Working Paper WP-15.'],
     ['Bulmer-Thomas, V. (2014). ', 'The Economic History of Latin America since Independence (3.ª ed.). Cambridge: Cambridge University Press.'],
     ['Chang, H.-J. (2002). ', 'Kicking Away the Ladder: Development Strategy in Historical Perspective. Londres: Anthem Press.'],
     ['Chang, H.-J. (2015). ', 'Economía para el 99% de la población. Barcelona: Debate.'],
     ['Hobsbawm, E. (1995). ', 'Historia del siglo XX. Barcelona: Crítica.'],
     ['Milanovic, B. (2016). ', 'Global Inequality: A New Approach for the Age of Globalization. Cambridge, MA: Harvard University Press.'],
-    ['Molina, I. y Palmer, S. (2007). ', 'Historia de Costa Rica: breve, actualizada y con ilustraciones (2.ª ed.). San José: Editorial de la Universidad de Costa Rica.'],
+    ['Molina, I. y Palmer, S. (2007). ', 'Historia de Costa Rica (2.ª ed.). San José: Editorial UCR.'],
     ['Polanyi, K. (1944). ', 'La gran transformación. Varias ediciones.'],
     ['Rodrik, D. (2011). ', 'The Globalization Paradox: Democracy and the Future of the World Economy. Nueva York: W. W. Norton.']]),
 ];
