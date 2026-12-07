@@ -105,7 +105,7 @@ function documento({ titulo, fecha, cuerpo, notas = {} }) {
         new d.TextRun({ text: '  ·  Escuela de Economía, Universidad de Costa Rica  ·  ' + fecha, font: SANS, size: 20, color: C.gris })] })];
   return new d.Document({
     creator: 'Erick Sequeira-Benavides', title: titulo,
-    footnotes: Object.fromEntries(Object.entries(notas).map(([k, v]) => [k, { children: [new d.Paragraph({ children: [t(v, { size: 16 })] })] }])),
+    footnotes: Object.fromEntries(Object.entries(notas).map(([k, v]) => [k, { children: [new d.Paragraph({ alignment: d.AlignmentType.JUSTIFIED, children: [t(v, { size: 16 })] })] }])),
     styles: { default: { document: { run: { font: SANS, size: 22, color: C.texto } } } },
     numbering: { config: [{ reference: 'vin', levels: [{ level: 0, format: d.LevelFormat.BULLET, text: '–', alignment: d.AlignmentType.LEFT, style: { paragraph: { indent: { left: 400, hanging: 260 } }, run: { color: C.mor } } }] },
       { reference: 'num', levels: [{ level: 0, format: d.LevelFormat.DECIMAL, text: '%1.', alignment: d.AlignmentType.LEFT, style: { paragraph: { indent: { left: 400, hanging: 300 } }, run: { color: C.mor, bold: true } } }] }] },
