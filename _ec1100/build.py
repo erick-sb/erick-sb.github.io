@@ -197,7 +197,7 @@ def main():
         comp = ''
         if vids:
             comp = '\t\t\t\t\t\t<div class="profundizar">\n\t\t\t\t\t\t\t<p class="profundizar-tit">Para profundizar</p>\n\t\t\t\t\t\t\t<ul>\n' + '\n'.join('\t\t\t\t\t\t\t\t<li><a href="%s" target="_blank">%s</a> <span>· %s</span></li>' % (v['url'], html.escape(v['titulo']), html.escape(v['fuente'])) for v in vids) + '\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</div>\n'
-        pagina = CABEZA.format(xlsx=(('\t<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>\n' if ('<!-- xlsx -->' in cuerpo or 'data-cr=' in cuerpo) else '') + ('\t<script src="js/ec-datos.js?v=4" defer></script>\n' if 'data-cr=' in cuerpo else '') + ('\t<script src="js/ipm.js?v=4" defer></script>\n' if 'data-ipm' in cuerpo else '')), n=n, titulo=titulo, corto=corto, css=css, js=js, menu=menu_ec('EC1100-%02d.html' % n, titulos)) + cuerpo + PIE.format(complementos=comp, biblio=biblio, ant=ant, sig=sig, pdf=pdf, script=script)
+        pagina = CABEZA.format(xlsx=(('\t<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>\n' if ('<!-- xlsx -->' in cuerpo or 'data-cr=' in cuerpo) else '') + ('\t<script src="js/ec-datos.js?v=5" defer></script>\n' if 'data-cr=' in cuerpo else '') + ('\t<script src="js/ipm.js?v=4" defer></script>\n' if 'data-ipm' in cuerpo else '')), n=n, titulo=titulo, corto=corto, css=css, js=js, menu=menu_ec('EC1100-%02d.html' % n, titulos)) + cuerpo + PIE.format(complementos=comp, biblio=biblio, ant=ant, sig=sig, pdf=pdf, script=script)
         open(os.path.join(RAIZ, 'EC1100-%02d.html' % n), 'w', encoding='utf-8').write(pagina)
         print('EC1100-%02d.html' % n)
 

@@ -2125,3 +2125,15 @@ body.visor-sin-scroll { overflow: hidden; }
 @media screen and (max-width: 768px) { #colorlib-main-nav ul.nav-ed { padding-top: 10px; } #colorlib-main-nav ul.nav-ed .nav-cuerpo a { font-size: 14px; } }
 #colorlib-work .ipm-def { font-size: 13px; line-height: 1.6; margin: 0 0 10px; padding: 8px 12px; background: #F8FAFB; border-left: 2px solid #D3DCE4; color: #555; }
 #colorlib-work .ipm-def:empty { display: none; }
+#colorlib-work .regimen-tl { margin: 18px 0 22px; font-size: 13px; }
+#colorlib-work .rt-fila { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+#colorlib-work .rt-et { flex: 0 0 120px; color: #1F345C; font-weight: 600; font-size: 12px; text-align: right; }
+#colorlib-work .rt-barra { flex: 1; display: flex; gap: 2px; }
+#colorlib-work .rt-barra span { position: relative; padding: 8px 6px; text-align: center; line-height: 1.25; border-radius: 3px; min-width: 0; }
+#colorlib-work .rt-barra small { position: absolute; left: 4px; top: -15px; font-size: 10.5px; color: #777; }
+#colorlib-work .rt-1 { background: #E8EBF0; color: #1F345C; }
+#colorlib-work .rt-2 { background: #C8D2E2; color: #1F345C; }
+#colorlib-work .rt-3 { background: #5E7395; color: #fff; }
+#colorlib-work .rt-4 { background: #1F345C; color: #fff; }
+#colorlib-work .rt-fila + .rt-fila { margin-top: 20px; }
+@media (max-width: 600px) { #colorlib-work .rt-fila { flex-direction: column; align-items: stretch; gap: 18px; } #colorlib-work .rt-et { text-align: left; flex: none; } #colorlib-work .rt-barra span { font-size: 11px; padding: 7px 3px; } }
