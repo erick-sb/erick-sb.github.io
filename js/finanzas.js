@@ -45,41 +45,45 @@
 
 	/* ---------- 2. La corrida bancaria ---------- */
 	function corrida(el) {
-		var DEP = 1000, CAP = 80, RES = 100, PRE = DEP + CAP - RES; // millones de colones
-		el.innerHTML = '<p class="fin-tit">¿Qué pasa en el Banco Ejemplo?</p><div class="fin-btns fin-b1"></div><p class="fin-sub">Y si hay pánico, ¿qué lo detiene?</p><div class="fin-btns fin-b2"></div>' +
-			'<div class="fin-balance"></div><p class="fin-texto"></p><p class="fin-nota">Cifras en millones de colones, ilustrativas. Si el banco tiene que vender préstamos de urgencia, se supone que solo consigue 70% de su valor.</p>';
+		var DEP = 1000, CAP = 100, RES = 100, PRE = DEP + CAP - RES, REMATE = 0.75; // millones de colones
+		el.innerHTML = '<div class="fin-reglas"><span>Depósitos: <b>₡1 000 millones</b></span><span>Reserva: <b>10%</b> de los depósitos (₡100 millones)</span><span>Capital de los dueños: <b>₡100 millones</b></span></div>' +
+			'<p class="fin-tit">Paso 1. ¿Cuántos clientes llegan a retirar su dinero?</p><div class="fin-btns fin-b1"></div>' +
+			'<p class="fin-sub">Paso 2. Con el pánico, ¿qué lo habría detenido? <span class="fin-aviso">(primero escoja «Pánico»)</span></p><div class="fin-btns fin-b2"></div>' +
+			'<div class="fin-balance"></div><p class="fin-texto"></p><p class="fin-nota">Cifras en millones de colones, ilustrativas. Si el banco tiene que vender préstamos de urgencia, se supone que solo consigue 75% de su valor.</p>';
 		var bal = el.querySelector('.fin-balance'), texto = el.querySelector('.fin-texto');
 		function pintar(s) {
-			var esc = 920; // escala de las barras
-			var activos = [['Reservas', s.res, 'res'], ['Préstamos', s.pre, 'pre']].concat(s.bccr ? [] : []);
-			var pasivos = [['Depósitos', s.dep, 'dep']].concat(s.bccr ? [['Préstamo del Banco Central', s.bccr, 'bccr']] : []).concat([['Capital de los dueños', Math.max(s.cap, 0), s.cap > 0 ? 'cap' : 'cap cero']]);
+			var esc = 1000;
+			var activos = [['Reservas', s.res, 'res'], ['Préstamos', s.pre, 'pre']];
+			var pasivos = [['Depósitos', s.dep, 'dep']].concat(s.bccr ? [['Préstamo del Banco Central', s.bccr, 'bccr']] : []).concat([['Capital de los dueños', Math.max(s.cap, 0), 'cap']]);
 			function col2(tit, filas) {
 				return '<div class="fin-col"><p class="fin-coltit">' + tit + '</p>' + filas.map(function (f) {
-					return '<div class="fin-fila2"><span class="fin-nom2">' + f[0] + '</span><span class="fin-pista2"><span class="fin-barra2 ' + f[2] + '" style="width:' + Math.max(f[1] > 0 ? 1.5 : 0, f[1] / esc * 100) + '%"></span></span><span class="fin-val2">' + miles(f[1]) + '</span></div>';
+					return '<div class="fin-fila2"><span class="fin-nom2">' + f[0] + '</span><span class="fin-pista2"><span class="fin-barra2 ' + f[2] + '" style="width:' + (f[1] > 0 ? Math.max(1.5, f[1] / esc * 100) : 0) + '%"></span></span><span class="fin-val2">' + miles(f[1]) + '</span></div>';
 				}).join('') + '</div>';
 			}
-			bal.innerHTML = '<div class="fin-estado ' + s.est + '">' + s.titulo + '</div><div class="fin-cuentas">' + col2('Lo que tiene el banco', activos) + col2('Lo que debe (y lo de sus dueños)', pasivos) + '</div>' +
-				(s.retiro ? '<p class="fin-retiro">Retiros del día: <strong>' + miles(s.retiro) + '</strong> de ' + miles(DEP) + ' (' + Math.round(s.retiro / DEP * 100) + '% de los depósitos)</p>' : '');
+			bal.innerHTML = '<div class="fin-estado ' + s.est + '">' + s.titulo + '</div>' +
+				(s.retiro ? '<p class="fin-retiro">Retiros del día: <strong>' + miles(s.retiro) + '</strong>, el ' + Math.round(s.retiro / DEP * 100) + '% de los depósitos. Las reservas cubren hasta el 10%.</p>' : '') +
+				'<div class="fin-cuentas">' + col2('Lo que tiene el banco', activos) + col2('Lo que debe (y lo de sus dueños)', pasivos) + '</div>';
 			texto.innerHTML = s.texto;
 		}
-		var inicio = { dep: DEP, res: RES, pre: PRE, cap: CAP, est: 'ok', titulo: 'Un banco sano', texto: 'El banco recibió ₡1 000 millones en depósitos y sus dueños pusieron ₡80 millones de capital. Guarda ₡100 millones como reserva y prestó el resto: ₡980 millones en préstamos a familias y empresas que pagan sin problema. <strong>El dinero de los depositantes no está en la bóveda: está prestado.</strong> Y como quien recibió esos préstamos los deposita en otros bancos, que también prestan, el sistema crea dinero.' };
-		function sacar(r) { // paga retiros r; si no alcanzan las reservas, vende préstamos al 70%
-			var falta = Math.max(0, r - RES), vende = falta / 0.7, perdida = vende - falta;
-			return { dep: DEP - r, res: Math.max(0, RES - r), pre: PRE - vende, cap: CAP - perdida, falta: falta, perdida: perdida };
+		function sacar(r) { // paga retiros r; si no alcanzan las reservas, vende préstamos con descuento
+			var falta = Math.max(0, r - RES), vende = falta / REMATE, perdida = vende - falta;
+			return { dep: DEP - r, res: Math.max(0, RES - r), pre: PRE - vende, cap: CAP - perdida, retiro: r };
 		}
+		var inicio = { dep: DEP, res: RES, pre: PRE, cap: CAP, est: 'ok', titulo: 'Un banco sano', texto: 'Los clientes depositaron ₡1 000 millones. El banco guarda el 10% como reserva (₡100 millones) y presta el resto, junto con los ₡100 millones de sus dueños: ₡1 000 millones en préstamos a familias y empresas que pagan sin problema. <strong>El dinero de los depositantes no está en la bóveda: está prestado.</strong> Y como quien recibe un préstamo lo deposita en otro banco, que también presta, el sistema crea dinero. Escoja un escenario.' };
 		var e1 = [
-			{ txt: 'Un día normal', f: function () { var s = sacar(30); return Object.assign(s, { retiro: 30, est: 'ok', titulo: 'Todo en orden', texto: 'Algunos clientes retiran dinero, otros depositan. Los ₡30 millones de retiros se pagan sin problema con las reservas. Así funciona casi todos los días: nunca todos piden su dinero a la vez.' }); } },
-			{ txt: 'Corre un rumor', f: function () { var s = sacar(100); return Object.assign(s, { retiro: 100, est: 'alerta', titulo: 'Las reservas se agotaron', texto: 'Un rumor falso hace que se retiren ₡100 millones. El banco paga, pero se queda sin reservas: si mañana llegan más clientes, ya no tiene efectivo. Fue lo que vivió el BAC San José en 2004. Abrió más horas y pagó a todos, y cuando la gente vio que el dinero estaba ahí, la fila se deshizo.' }); } },
-			{ txt: 'Pánico', f: function () { var s = sacar(300); return Object.assign(s, { retiro: 300, est: 'mal', titulo: 'Un banco sano quebró', texto: 'Se retiran ₡300 millones. Las reservas alcanzan para ₡100 millones; para los otros ₡200, el banco tiene que vender préstamos de urgencia, y nadie los compra a su valor completo. Para conseguir ₡200 millones vende préstamos por ₡' + miles(200 / 0.7) + ' millones y pierde ₡' + miles(200 / 0.7 - 200) + ' millones, más que todo su capital. <strong>Sus préstamos eran buenos; lo hundió la desconfianza.</strong>' }); } }
+			{ txt: 'Un día normal (5%)', f: function () { return Object.assign(sacar(50), { est: 'ok', titulo: 'Todo en orden', texto: 'Se retira el 5% de los depósitos, ₡50 millones, y las reservas alcanzan de sobra. Así funciona casi todos los días: nunca todos piden su dinero a la vez, y lo que unos retiran otros lo depositan.' }); } },
+			{ txt: 'Corre un rumor (10%)', f: function () { return Object.assign(sacar(100), { est: 'alerta', titulo: 'Las reservas se agotaron', texto: 'Un rumor falso hace que se retire el 10% de los depósitos, ₡100 millones: justo lo que había en reserva. El banco paga a todos, pero se queda sin efectivo; si mañana llegan más clientes, ya no le alcanza. Fue lo que vivió el BAC San José en 2004: abrió más horas, pagó a todos y, cuando la gente vio que el dinero estaba ahí, la fila se deshizo.' }); } },
+			{ txt: 'Pánico (40%)', f: function () { return Object.assign(sacar(400), { est: 'mal', titulo: 'Un banco sano quebró', texto: 'Se retira el 40% de los depósitos, ₡400 millones. Las reservas cubren ₡100 millones; para los otros ₡300 el banco tiene que vender préstamos de urgencia, y nadie los compra a su valor completo. Vende préstamos por ₡400 millones, consigue ₡300 y pierde ₡100 millones: todo el capital de sus dueños. <strong>Sus préstamos eran buenos; lo hundió la desconfianza.</strong>' }); } }
 		];
 		var e2 = [
-			{ txt: 'Préstamo del Banco Central', f: function () { return { dep: DEP - 300, res: 0, pre: PRE, cap: CAP, bccr: 200, retiro: 300, est: 'ok', titulo: 'El banco sobrevive', texto: 'El Banco Central actúa como <strong>prestamista de última instancia</strong>: le presta ₡200 millones con sus préstamos como garantía. El banco paga a todos sin rematar nada, no pierde capital y, al ver que el dinero aparece, los depositantes dejan de correr.' }; } },
-			{ txt: 'Seguro de depósitos', f: function () { var s = sacar(40); return Object.assign(s, { retiro: 40, est: 'ok', titulo: 'No hay corrida', texto: 'Con un <strong>seguro de depósitos</strong>, la mayoría de los ahorrantes sabe que recupera su dinero aunque el banco quiebre; en Costa Rica, el Fondo de Garantía de Depósitos cubre hasta ₡6 millones por persona. Sin razones para correr, los retiros se quedan en ₡40 millones y las reservas alcanzan.' }); } }
+			{ txt: 'Préstamo del Banco Central', f: function () { return { dep: DEP - 400, res: 0, pre: PRE, cap: CAP, bccr: 300, retiro: 400, est: 'ok', titulo: 'El banco sobrevive', texto: 'Ante el mismo pánico, el Banco Central actúa como <strong>prestamista de última instancia</strong>: le presta ₡300 millones con sus préstamos como garantía. El banco paga a todos sin rematar nada y no pierde capital; al ver que el dinero aparece, los depositantes dejan de correr.' }; } },
+			{ txt: 'Seguro de depósitos', f: function () { return Object.assign(sacar(50), { est: 'ok', titulo: 'No hay corrida', texto: 'Con un <strong>seguro de depósitos</strong>, la mayoría de los ahorrantes sabe que recupera su dinero aunque el banco quiebre; en Costa Rica, el Fondo de Garantía de Depósitos cubre hasta ₡6 millones por persona. Sin razones para correr, el rumor no se convierte en pánico: los retiros se quedan en el 5% normal y las reservas alcanzan.' }); } }
 		];
-		var b1 = el.querySelector('.fin-b1'), b2 = el.querySelector('.fin-b2');
-		function limpiar(c) { c.querySelectorAll('.fin-btn').forEach(function (x) { x.classList.remove('on'); }); }
-		botones(b1, e1, function (it) { limpiar(b2); pintar(it.f()); }, -1);
-		botones(b2, e2, function (it) { limpiar(b1); pintar(it.f()); }, -1);
+		var b1 = el.querySelector('.fin-b1'), b2 = el.querySelector('.fin-b2'), aviso = el.querySelector('.fin-aviso');
+		function activar2(si) { b2.querySelectorAll('.fin-btn').forEach(function (x) { x.disabled = !si; if (!si) x.classList.remove('on'); }); aviso.style.display = si ? 'none' : ''; }
+		botones(b1, e1, function (it, k) { b2.querySelectorAll('.fin-btn').forEach(function (x) { x.classList.remove('on'); }); activar2(k === 2); pintar(it.f()); }, -1);
+		botones(b2, e2, function (it) { pintar(it.f()); }, -1);
+		activar2(false);
 		pintar(inicio);
 	}
 
