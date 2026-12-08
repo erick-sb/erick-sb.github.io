@@ -2161,3 +2161,66 @@ body.visor-sin-scroll { overflow: hidden; }
 #colorlib-work .hist-pista { flex: 1; max-width: 520px; display: flex; align-items: center; gap: 6px; min-width: 0; }
 #colorlib-work .hist-rank span, #colorlib-work .hist-chip, #colorlib-work .hist-anio { margin: 0; }
 #colorlib-work .hist-rank span { font-size: 12.5px; line-height: 1.3; }
+/* Interactivos de activos financieros (js/finanzas.js) */
+#colorlib-work .fin-tit, #colorlib-work .fin-sub { font-size: 13px; font-weight: 600; color: #23394a; margin: 4px 0 6px; }
+#colorlib-work .fin-sub { margin-top: 10px; }
+#colorlib-work .fin-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+#colorlib-work .fin-btn { font-size: 12.5px; padding: 5px 12px; border-radius: 4px; border: 1px solid #c9d1dc; background: #fff; color: #23394a; cursor: pointer; transition: all .15s; }
+#colorlib-work .fin-btn:hover { border-color: #5E7395; }
+#colorlib-work .fin-btn.on { background: #1F345C; border-color: #1F345C; color: #fff; }
+#colorlib-work .fin-texto { font-size: 14px; line-height: 1.6; margin: 12px 0 4px; text-align: left; }
+#colorlib-work .fin-nota { font-size: 12px; color: #888; margin: 6px 0 14px; line-height: 1.5; text-align: left; }
+#colorlib-work .fin-bono { position: relative; padding: 4px 0; --nom: 110px; --val: 150px; }
+#colorlib-work .fin-fila { display: grid; grid-template-columns: var(--nom) 1fr var(--val); align-items: center; margin: 8px 0; line-height: 1.2; }
+#colorlib-work .fin-nom, #colorlib-work .fin-nom2 { font-size: 13px; color: #333; }
+#colorlib-work .fin-pista { height: 16px; background: #F1F4F7; border-radius: 3px; overflow: hidden; }
+#colorlib-work .fin-barra { display: block; height: 100%; background: #8A96AA; border-radius: 3px; transition: width .5s ease, background .3s; }
+#colorlib-work .fin-barra.gana { background: #1F345C; }
+#colorlib-work .fin-barra.pierde { background: #A8606F; }
+#colorlib-work .fin-ref { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed #555; opacity: .45; z-index: 1; transition: left .3s; }
+#colorlib-work .fin-val { font-size: 14px; font-weight: 600; color: #23394a; padding-left: 10px; font-variant-numeric: tabular-nums; }
+#colorlib-work .fin-val small { display: block; font-size: 11.5px; font-weight: 400; color: #888; }
+#colorlib-work .fin-val small.gana { color: #1F345C; }
+#colorlib-work .fin-val small.pierde { color: #A8606F; }
+#colorlib-work .fin-estado { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; margin-bottom: 8px; }
+#colorlib-work .fin-estado.ok { background: #E3EAF3; color: #1F345C; }
+#colorlib-work .fin-estado.alerta { background: #F3EEE0; color: #8a6a1f; }
+#colorlib-work .fin-estado.mal { background: #F4E4E7; color: #8E3B4C; }
+#colorlib-work .fin-cuentas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+#colorlib-work .fin-coltit { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; color: #888; margin: 0 0 4px; }
+#colorlib-work .fin-fila2 { display: grid; grid-template-columns: 1fr; margin: 6px 0; line-height: 1.2; }
+#colorlib-work .fin-fila2 .fin-pista2 { display: block; height: 14px; background: #F1F4F7; border-radius: 3px; overflow: hidden; margin: 3px 0 1px; }
+#colorlib-work .fin-barra2 { display: block; height: 100%; border-radius: 3px; transition: width .6s ease; }
+#colorlib-work .fin-barra2.res { background: #3E8E7E; }
+#colorlib-work .fin-barra2.pre { background: #5E7395; }
+#colorlib-work .fin-barra2.dep { background: #1F345C; }
+#colorlib-work .fin-barra2.bccr { background: #C08A2E; }
+#colorlib-work .fin-barra2.cap { background: #8A96AA; }
+#colorlib-work .fin-val2 { font-size: 12.5px; color: #555; font-variant-numeric: tabular-nums; }
+#colorlib-work .fin-retiro { font-size: 13px; color: #555; margin: 8px 0 0; }
+#colorlib-work .hip-cadena { display: flex; align-items: stretch; gap: 0; margin: 4px 0 10px; position: relative; }
+#colorlib-work .hip-nodo { flex: 1; background: #EEF2F7; border-radius: 6px; padding: 9px 8px; text-align: center; transition: background .4s, color .4s; min-width: 0; }
+#colorlib-work .hip-nodo.hip-aig { margin-left: 10px; border: 1px dashed #8A96AA; background: #fff; }
+#colorlib-work .hip-nodo.mal { background: #F4E4E7; }
+#colorlib-work .hip-nom { display: block; font-size: 12.5px; font-weight: 600; color: #1F345C; margin-bottom: 4px; }
+#colorlib-work .hip-nodo.mal .hip-nom { color: #8E3B4C; }
+#colorlib-work .hip-est { display: block; font-size: 11.5px; line-height: 1.35; color: #555; transition: opacity .3s; }
+#colorlib-work .hip-flecha { align-self: center; width: 14px; height: 2px; background: #c9d1dc; position: relative; flex: none; }
+#colorlib-work .hip-flecha::after { content: ''; position: absolute; right: -1px; top: -3px; border-left: 5px solid #c9d1dc; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+#colorlib-work .hip-cadena.fluye .hip-flecha { background: linear-gradient(90deg, #5E7395 50%, #c9d1dc 50%); background-size: 8px 2px; animation: hipFlujo .8s linear infinite; }
+@keyframes hipFlujo { from { background-position: 0 0; } to { background-position: 8px 0; } }
+#colorlib-work .hip-cr { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; text-align: left; border-radius: 6px; padding: 8px 12px; background: #F6F7F9; color: #999; transition: all .5s; }
+#colorlib-work .hip-cr.on { background: #F4E4E7; color: #8E3B4C; }
+#colorlib-work .hip-cr-tit { font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+#colorlib-work .hip-cr-txt { font-size: 12.5px; }
+@media (max-width: 700px) {
+  #colorlib-work .hip-cadena { flex-direction: column; }
+  #colorlib-work .hip-flecha { width: 2px; height: 10px; margin: 0 auto; }
+  #colorlib-work .hip-flecha::after { right: -3px; top: auto; bottom: -2px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #c9d1dc; border-bottom: 0; }
+  #colorlib-work .hip-cadena.fluye .hip-flecha { background: linear-gradient(180deg, #5E7395 50%, #c9d1dc 50%); background-size: 2px 8px; animation: hipFlujoV .8s linear infinite; }
+  #colorlib-work .hip-nodo.hip-aig { margin: 8px 0 0; }
+  #colorlib-work .fin-bono { --nom: 76px; --val: 112px; }
+  #colorlib-work .fin-cuentas { grid-template-columns: 1fr; gap: 6px; }
+}
+@keyframes hipFlujoV { from { background-position: 0 0; } to { background-position: 0 8px; } }
+#colorlib-work [data-bono] span, #colorlib-work [data-corrida] span, #colorlib-work [data-hipoteca] span { margin: 0; line-height: 1.3; }
