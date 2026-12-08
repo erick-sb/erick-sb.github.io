@@ -71,14 +71,14 @@ function caja(hijos, o = {}) {
   const nada = { style: d.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
   const grupos = hijos.map(h => Array.isArray(h) ? h : [h]);
   return new d.Table({ width: { size: 9360, type: d.WidthType.DXA }, columnWidths: [9360], alignment: d.AlignmentType.CENTER,
-    rows: grupos.map((g, k) => new d.TableRow({ cantSplit: !!o.junto, children: [new d.TableCell({ width: { size: 9360, type: d.WidthType.DXA },
+    rows: grupos.map((g, k) => new d.TableRow({ cantSplit: !!(o.junto || o.filas), children: [new d.TableCell({ width: { size: 9360, type: d.WidthType.DXA },
       borders: { top: nada, bottom: nada, right: nada, left: { style: d.BorderStyle.SINGLE, size: 10, color: o.color || 'D3DCE4' } },
       shading: { type: d.ShadingType.CLEAR, fill: o.fondo || 'F8FAFB', color: 'auto' },
       margins: { top: k === 0 ? (o.junto ? 110 : 140) : 0, bottom: k === grupos.length - 1 ? (o.junto ? 90 : 120) : 0, left: 220, right: 220 }, children: g })] })) });
 }
 function etiqueta(texto) { return new d.Paragraph({ spacing: { after: 80 }, children: [t(texto.toUpperCase(), { size: 15, bold: true, color: C.navy, characterSpacing: 30 })] }); }
 const separa = (pts = 160) => new d.Paragraph({ spacing: { before: 0, after: pts }, children: [] });
-function recuadro(titulo, hijos) { const h = hijos.slice(); h[0] = [etiqueta(titulo)].concat(h[0]); return [separa(60), caja(h), separa(200)]; }
+function recuadro(titulo, hijos, o = {}) { const h = hijos.slice(); h[0] = [etiqueta(titulo)].concat(h[0]); return [separa(60), caja(h, o), separa(200)]; }
 // Pregunta con su respuesta debajo, en gris
 function pregunta(num, texto, respuesta) {
   return [caja([[
