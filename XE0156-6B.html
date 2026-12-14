@@ -250,7 +250,7 @@
 									</div>
 
 									<h3>El señoreaje</h3>
-									<p>Como es el único que puede emitir dinero, el Banco Central gana algo que nadie más puede ganar: la diferencia entre lo que le cuesta fabricar un billete y su valor. Un billete de ₡10 000 le costó unos ₡<span data-dato="costo_billete_10000">72.8</span>, y uno de ₡1 000 de polímero, ₡<span data-dato="costo_billete_1000">48.28</span>. Esa diferencia se llama <strong>señoreaje</strong>. A veces pasa lo contrario: fabricar una moneda de ₡5 cuesta ₡<span data-dato="costo_moneda_5">6.31</span>, más de lo que vale.</p>
+									<p>Como es el único que puede emitir dinero, el Banco Central gana algo que nadie más puede ganar: la diferencia entre lo que le cuesta fabricar un billete y su valor. Un billete de ₡10 000 le costó unos ₡<span data-dato="costo_billete_10000">72.86</span>, y uno de ₡1 000 de polímero, ₡<span data-dato="costo_billete_1000">48.28</span>. Esa diferencia se llama <strong>señoreaje</strong>. A veces pasa lo contrario: fabricar una moneda de ₡5 cuesta ₡<span data-dato="costo_moneda_5">6.31</span>, más de lo que vale.</p>
 									<p>El Banco Central cambia la cantidad de dinero cuando le presta al gobierno (algo poco frecuente), cuando ofrece recursos en el MIL, cuando compra dólares para estabilizar el tipo de cambio, cuando paga sus propios gastos y cuando tiene pérdidas. Y conviene recordar que el Banco Central no es "el nervio y motor de la economía": puede facilitar o frenar, pero no crea por sí solo la capacidad productiva.</p>
 
 									<h2>La política monetaria en Costa Rica</h2>
@@ -265,7 +265,7 @@
 										<p style="font-size: 12px; color: #888; margin: 4px 0 0;">La franja es el rango meta del BCCR (3% ± 1 punto). *Último año: TPM vigente e inflación interanual más reciente.</p>
 									</div>
 									<p>En 2020, durante la pandemia, el Banco Central bajó la TPM hasta 0.75% para abaratar el crédito. En 2022 la inflación se disparó, por el alza internacional del petróleo y los alimentos, y llegó a 12.13% en agosto; el Banco Central subió la TPM hasta 9%. Subir la tasa no iba a bajar el precio del petróleo: el objetivo era evitar una espiral en la que el público esperara más inflación, pidiera mayores aumentos salariales y las empresas subieran precios por anticipado. Al encarecer el crédito y mostrar que estaba dispuesto a actuar, el Banco Central buscaba mantener ancladas las expectativas. Desde marzo de 2023 la ha venido bajando, y hoy está en <strong><span data-dato="tpm_actual">2.75%</span></strong> (desde el <span data-dato="tpm_fecha">27 de noviembre de 2026</span>).</p>
-									<p>Pero la inflación cayó más de lo esperado: a <span data-dato="inflacion_ultima_mes">octubre de 2026</span> acumulaba <span data-dato="meses_bajo_meta">42</span> meses por debajo del rango meta, con varios meses de deflación. Esto abrió un debate. Algunos analistas, y el propio FMI, han considerado que la política monetaria se mantuvo demasiado restrictiva y que las tasas debieron bajar más rápido. El Banco Central ha argumentado que buena parte de la baja inflación se debió a choques externos, como la caída de los precios de las materias primas y la apreciación del colón, sobre los que la política monetaria tiene poca capacidad de acción, y que su postura ha estado cerca de la neutralidad.</p>
+									<p>Pero la inflación cayó más de lo esperado: a <span data-dato="inflacion_ultima_mes">noviembre de 2026</span> acumulaba <span data-dato="meses_bajo_meta">43</span> meses por debajo del rango meta, con varios meses de deflación. Esto abrió un debate. Algunos analistas, y el propio FMI, han considerado que la política monetaria se mantuvo demasiado restrictiva y que las tasas debieron bajar más rápido. El Banco Central ha argumentado que buena parte de la baja inflación se debió a choques externos, como la caída de los precios de las materias primas y la apreciación del colón, sobre los que la política monetaria tiene poca capacidad de acción, y que su postura ha estado cerca de la neutralidad.</p>
 
 									<h3>La política monetaria frente a las brechas</h3>
 									<p>La política monetaria afecta la demanda agregada a través de una cadena:</p>
@@ -415,8 +415,8 @@
 
 							// ---------- Datos del Excel ----------
 							var RESPALDO = {
-								general: { tpm_actual: 2.75, tpm_fecha: '27 de noviembre de 2026', facilidad_credito: 3.50, facilidad_deposito: 2.00, meta_inflacion: 3, inflacion_ultima: 0.55, inflacion_ultima_mes: 'octubre de 2026', meses_bajo_meta: 42, encaje_colones: 15, encaje_dolares: 15, garantia_monto: 6000000, costo_billete_10000: 72.8, costo_billete_1000: 48.28, costo_moneda_5: 6.31 },
-								serie: [['2019',2.75,1.52],['2020',0.75,0.89],['2021',1.25,3.30],['2022',9.00,7.88],['2023',6.00,-1.77],['2024',4.00,0.84],['2025',3.25,-1.23],['2026*',2.75,0.55]]
+								general: { tpm_actual: 2.75, tpm_fecha: '27 de noviembre de 2026', facilidad_credito: 3.50, facilidad_deposito: 2.00, meta_inflacion: 3, inflacion_ultima: 0.78, inflacion_ultima_mes: 'noviembre de 2026', meses_bajo_meta: 43, encaje_colones: 15, encaje_dolares: 15, garantia_monto: 6000000, costo_billete_10000: 72.86, costo_billete_1000: 48.28, costo_moneda_5: 6.31 },
+								serie: [['2019',2.75,1.52],['2020',0.75,0.89],['2021',1.25,3.30],['2022',9.00,7.88],['2023',6.00,-1.77],['2024',4.00,0.84],['2025',3.25,-1.23],['2026*',2.75,0.78]]
 							};
 							function num(v) { if (v === null || v === undefined || v === '') return null; var n = (typeof v === 'number') ? v : parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
 							function pct(v, d) { var n = num(v); return n === null ? '–' : n.toFixed(d === undefined ? 2 : d) + '%'; }
