@@ -2245,3 +2245,11 @@ body.visor-sin-scroll { overflow: hidden; }
 #colorlib-work .hip-est { font-size: 14px; }
 #colorlib-work .hip-cr-tit, #colorlib-work .hip-cr-txt { font-size: 15px !important; }
 #colorlib-work .fin-retiro { margin: 0 0 8px; }
+
+/* ===== Celular: texto alineado a la izquierda y márgenes laterales algo menores ===== */
+@media (max-width: 600px) {
+  #colorlib-work .container { padding-left: 5px; padding-right: 5px; }
+  #colorlib-work p, #colorlib-work li, #colorlib-work .work-entry,
+  #colorlib-work .exercise-section .exercise-content,
+  #colorlib-work .principles-section .principles-content { text-align: left; }
+}
