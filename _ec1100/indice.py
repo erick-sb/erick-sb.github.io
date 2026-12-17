@@ -50,7 +50,7 @@ def tarjeta(n, tit, desc, pdf, extras):
     pagina = os.path.exists(os.path.join(SRC, '%02d.html' % n))
     i = T * 11
     if pagina:
-        a = '<a class="clase-link" title="%s" href="EC1100-%02d.html">' % (html.escape(desc), n)
+        a = '<a class="clase-link" href="EC1100-%02d.html">' % n
         extras = []
         t = html.escape(tit)
     else:
