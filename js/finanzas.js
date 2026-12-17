@@ -92,7 +92,7 @@
 		var nodos = ['Familia', 'Prestamista', 'Banco de inversión', 'Calificadora', 'Inversionistas', 'AIG'];
 		var pasos = [
 			{ txt: '1. Los buenos tiempos', anio: '2004-2006', flujo: true, cr: false,
-				est: ['Compra casa con una hipoteca que quizá no pueda pagar', 'Presta y vende la hipoteca de inmediato', 'Junta miles de hipotecas y las vende en títulos', 'Les pone AAA a los tramos "seguros"', 'Compran títulos AAA que pagan bien', 'Cobra por asegurarlos contra el impago'],
+				est: ['Compra casa con una hipoteca que quizá no pueda pagar', 'Presta y vende la hipoteca de inmediato', 'Junta miles de hipotecas y las vende en títulos', 'Les pone AAA a los tramos que considera seguros', 'Compran títulos AAA que pagan bien', 'Cobra por asegurarlos contra el impago'],
 				mal: [], texto: 'Las tasas están bajas y el precio de las casas sube sin parar. Cada eslabón cobra una comisión y le pasa el riesgo al siguiente. Si una familia no paga, se piensa, la casa valdrá más y alcanzará para cubrir la deuda.' },
 			{ txt: '2. Los impagos', anio: '2007', flujo: true, cr: false,
 				est: ['Deja de pagar: el precio de su casa cayó', 'Los que se quedaron con hipotecas quiebran', 'Tiene títulos que ya nadie quiere comprar', 'Rebaja las notas, demasiado tarde', 'Pérdidas... pero ¿cuántas y dónde?', 'Tiene que pagar seguros sin reservas'],

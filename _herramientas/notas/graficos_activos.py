@@ -15,7 +15,7 @@ ax.set_xlim(0, 100); ax.set_ylim(0, 36); ax.axis('off')
 cajas = [(1, 'Familia', 'pide una hipoteca\nque quizá no\npueda pagar', MUYCLARO, NAVY),
          (21, 'Prestamista', 'la otorga y la vende:\nya no le importa\nsi se paga', MUYCLARO, NAVY),
          (41, 'Banco de inversión', 'junta miles de\nhipotecas y las corta\nen títulos', CLARO, NAVY),
-         (61, 'Calificadora', 'les pone AAA a\nlos tramos "seguros"', CLARO, NAVY),
+         (61, 'Calificadora', 'les pone AAA a los\ntramos que\nconsidera seguros', CLARO, NAVY),
          (81, 'Inversionistas', 'bancos, fondos de\npensiones y\naseguradoras del\nmundo los compran', MED, 'white')]
 w, h, y0 = 18, 15.5, 15
 for x, tit, sub, c, tc in cajas:
